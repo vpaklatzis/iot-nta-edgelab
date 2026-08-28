@@ -1,0 +1,13 @@
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+server
+capture
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+**/*.log
+coverage*
+tmp/

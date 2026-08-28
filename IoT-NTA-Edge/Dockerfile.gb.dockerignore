@@ -1,0 +1,49 @@
+# Dockerfile-specific ignore file for `docker build -f Dockerfile.gb .`.
+# Keep the context to the exact dependency closure of the classical sidecar; adapters, data, cached results,
+# and other model artifacts must never be copied into this lightweight CPU image.
+# In particular this excludes the large GGUF/base-model trees even if a future build context grows.
+base/
+models_base/
+models_extra/
+*.gguf
+*
+!Dockerfile.gb
+!Dockerfile.gb.dockerignore
+!requirements.gb-sidecar.txt
+!src/
+!src/gb_sidecar.py
+!src/gb_baseline.py
+!src/gb_features.py
+!src/metrics.py
+!src/stats.py
+!src/fix_v3_targets.py
+!src/prompts.py
+!artifacts/
+!artifacts/gb/
+!artifacts/gb/parity_v1/
+!artifacts/gb/parity_v1/manifest.json
+!artifacts/gb/parity_v1/coap_gb.joblib
+!artifacts/gb/parity_v1/mqtt_gb.joblib
+!artifacts/gb/parity_v1/tcp_gb.joblib
+!artifacts/gb/robust_v2_dev/
+!artifacts/gb/robust_v2_dev/manifest.json
+!artifacts/gb/robust_v2_dev/coap_gb.joblib
+!artifacts/gb/robust_v2_dev/mqtt_gb.joblib
+!artifacts/gb/robust_v2_dev/tcp_gb.joblib
+!artifacts/gb/robust_v2/
+!artifacts/gb/robust_v2/manifest.json
+!artifacts/gb/robust_v2/coap_gb.joblib
+!artifacts/gb/robust_v2/mqtt_gb.joblib
+!artifacts/gb/robust_v2/tcp_gb.joblib
+!artifacts/rf/
+!artifacts/rf/robust_v2_dev/
+!artifacts/rf/robust_v2_dev/manifest.json
+!artifacts/rf/robust_v2_dev/coap_rf.joblib
+!artifacts/rf/robust_v2_dev/mqtt_rf.joblib
+!artifacts/rf/robust_v2_dev/tcp_rf.joblib
+!artifacts/nb/
+!artifacts/nb/robust_v2_dev/
+!artifacts/nb/robust_v2_dev/manifest.json
+!artifacts/nb/robust_v2_dev/coap_nb.joblib
+!artifacts/nb/robust_v2_dev/mqtt_nb.joblib
+!artifacts/nb/robust_v2_dev/tcp_nb.joblib

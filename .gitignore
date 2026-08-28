@@ -1,0 +1,143 @@
+# Public repository top-level allowlist. New root entries stay private until
+# they are deliberately reviewed and added here.
+/*
+!/.gitignore
+!/.gitattributes
+!/.env.example
+!/LICENSE
+!/README.md
+!/SECURITY.md
+!/CONTRIBUTING.md
+!/Makefile
+!/go.work
+!/.github/
+!/docs/
+!/scripts/
+!/repro/
+!/third_party/
+!/docker-compose.yml
+!/mosquitto/
+!/coap-iot-simulator/
+!/coap-mqtt-gateway/
+!/iot-dashboard/
+!/IoT-NTA-Edge/
+
+# Explicitly private, external, archived, or deferred top-level content.
+/FineTuning_RLVF/
+/GothamDataset2025/
+/MQTTEEB-D - IoT-DIAD 2024 Dataset - Mendeley Data/
+/models_base/
+/models_extra/
+/TrafficLLM/
+/gotham-network-packet-labeller/
+/paper_final_new/
+/paper_final_old/
+/Additional Content - IoT NTA Paper-*/
+/results_chapter6/
+/mqtt-multimechanism-simulator/
+/mqtt-observer/
+/IoT-NTA-Gemma4
+/IoT-NTA-Gemma4.ARCHIVED/
+
+# Local configuration and secrets.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor, operating-system, cache, and test output.
+**/.DS_Store
+**/Thumbs.db
+**/.idea/
+**/.vscode/
+**/*.swp
+**/*~
+**/.cache/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+**/venv/
+**/.venv/
+**/node_modules/
+**/dist/
+**/*.tsbuildinfo
+**/*.py[cod]
+**/*.log
+**/*.pid
+**/*.tmp
+
+# Large generated data, captures, model weights, and archives.
+**/*.gguf
+**/*.safetensors
+**/*.pt
+**/*.pth
+**/*.ckpt
+**/*.onnx
+**/*.pcap
+**/*.pcapng
+**/*.zip
+**/*.tar
+**/*.tar.gz
+**/*.tgz
+
+# Locally built service binaries.
+/coap-iot-simulator/simulator
+/coap-mqtt-gateway/gateway
+/iot-dashboard/server
+/iot-dashboard/capture
+
+# Edge-lab local environments, generated data, and deployment state.
+/IoT-NTA-Edge/.e2b_base_meta/
+/IoT-NTA-Edge/base/
+/IoT-NTA-Edge/venv/
+/IoT-NTA-Edge/NTA-Final-GGUF/
+/IoT-NTA-Edge/NTA-E2B-Adapter_*/
+/IoT-NTA-Edge/NTA-E2B-Merged*/
+/IoT-NTA-Edge/data/
+/IoT-NTA-Edge/results/
+/IoT-NTA-Edge/paper/
+/IoT-NTA-Edge/paper.zip
+/IoT-NTA-Edge/config/
+/IoT-NTA-Edge/systemd/
+
+# Publish only the reviewed classical-model bundles. Other artifact trees stay
+# local until their provenance and redistribution terms are documented.
+/IoT-NTA-Edge/artifacts/**
+!/IoT-NTA-Edge/artifacts/gb/
+!/IoT-NTA-Edge/artifacts/gb/parity_v1/
+!/IoT-NTA-Edge/artifacts/gb/parity_v1/**
+!/IoT-NTA-Edge/artifacts/gb/robust_v2_dev/
+!/IoT-NTA-Edge/artifacts/gb/robust_v2_dev/**
+!/IoT-NTA-Edge/artifacts/rf/
+!/IoT-NTA-Edge/artifacts/rf/robust_v2_dev/
+!/IoT-NTA-Edge/artifacts/rf/robust_v2_dev/**
+!/IoT-NTA-Edge/artifacts/nb/
+!/IoT-NTA-Edge/artifacts/nb/robust_v2_dev/
+!/IoT-NTA-Edge/artifacts/nb/robust_v2_dev/**
+
+# Deferred robust-v3 and MQTT multi-mechanism experiments.
+/IoT-NTA-Edge/docker-compose.mqtt-multimechanism-v1.yml
+/IoT-NTA-Edge/docker-compose.robust-v3-*.yml
+/IoT-NTA-Edge/run_classical_v3*.sh
+/IoT-NTA-Edge/run_mqtt_rate_calibration*.sh
+/IoT-NTA-Edge/*ROBUST_V3*.md
+/IoT-NTA-Edge/GB_ROBUST_V3*.md
+/IoT-NTA-Edge/MQTT_FULL_PARITY_V3*.md
+/IoT-NTA-Edge/MQTT_MULTIMECHANISM_V1*.md
+/IoT-NTA-Edge/MQTT_RATE_CALIBRATION*.md
+/IoT-NTA-Edge/src/classical_robust_v3*.py
+/IoT-NTA-Edge/src/classical_v3_*.py
+/IoT-NTA-Edge/src/gb_robust_v3.py
+/IoT-NTA-Edge/src/mqtt_full_parity_v3.py
+/IoT-NTA-Edge/src/mqtt_multimechanism_v1_*.py
+/IoT-NTA-Edge/tests/mqtt_multimechanism_v1_test_helpers.py
+/IoT-NTA-Edge/tests/test_classical_robust_v3*.py
+/IoT-NTA-Edge/tests/test_classical_v3_*.py
+/IoT-NTA-Edge/tests/test_gb_robust_v3.py
+/IoT-NTA-Edge/tests/test_mqtt_full_parity_v3.py
+/IoT-NTA-Edge/tests/test_mqtt_multimechanism_v1_*.py
+/IoT-NTA-Edge/tests/test_mqtt_semantic_v2_go_parity.py

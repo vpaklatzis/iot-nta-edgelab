@@ -1,0 +1,10 @@
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+simulator
+*.log
+*.csv
+coverage*
+tmp/

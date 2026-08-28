@@ -1,0 +1,9 @@
+.git
+.gitignore
+.dockerignore
+.env
+.env.*
+gateway
+*.log
+coverage*
+tmp/
