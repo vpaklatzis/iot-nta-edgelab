@@ -1,0 +1,5 @@
+# Source-only test-suite dependency (the metrics core itself is dependency-free). Usage:
+#   pip install -r requirements-dev.txt
+#   pytest tests/ -m offline          # deterministic, no data/GPU/stack
+#   pytest tests/ -m live             # needs the running docker stack
+pytest>=8.0
