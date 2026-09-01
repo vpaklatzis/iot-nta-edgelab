@@ -1,0 +1,387 @@
+services:
+
+  # ── MQTT Broker ─────────────────────────────────────────────────────────────
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto
+    ports:
+      - "${BIND_IP:-127.0.0.1}:1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "localhost", "-t", "health/ping", "-m", "1", "-q", "0"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  # ── TimescaleDB ──────────────────────────────────────────────────────────────
+  # PostgreSQL + time-series extension. Stores every CoAP packet envelope
+  # partitioned by timestamp (hourly chunks) with compression on older data.
+  timescaledb:
+    image: timescale/timescaledb:latest-pg17
+    container_name: timescaledb
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-postgres}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-password}"
+      POSTGRES_DB: "${POSTGRES_DB:-iotdb}"
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${TIMESCALEDB_HOST_PORT:-5432}:5432"
+    volumes:
+      - timescaledb-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-iotdb}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # ── CoAP-MQTT Gateway ────────────────────────────────────────────────────────
+  # Receives CoAP UDP packets, wraps them in JSON envelopes,
+  # and publishes to mosquitto on iot/coap/traffic/#.
+  gateway:
+    build:
+      context: ./coap-mqtt-gateway
+    container_name: iot-gateway
+    command:
+      - -listen-ip=0.0.0.0
+      - -listen-port=5683
+      - -mqtt-broker=tcp://mosquitto:1883
+      - -mqtt-topic=iot/coap/traffic
+      - -mqtt-qos=1
+      - -verbose
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${GATEWAY_HOST_PORT:-5683}:5683/udp"
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── IoT Dashboard ────────────────────────────────────────────────────────────
+  # Go backend that subscribes to MQTT, bulk-inserts packets into TimescaleDB,
+  # and serves a React SPA + REST API on port 8080.
+  dashboard:
+    build:
+      context: ./iot-dashboard
+    container_name: iot-dashboard
+    environment:
+      HTTP_ADDR: ":8080"
+      DATABASE_URL: "postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-password}@timescaledb:5432/${POSTGRES_DB:-iotdb}?sslmode=disable"
+      MQTT_BROKER: "tcp://mosquitto:1883"
+      MQTT_CLIENT_ID: "iot-dashboard"
+      MQTT_TOPIC_FILTER: "iot/coap/traffic/#"
+      MQTT_DROPPED_TOPIC: "iot/coap/dropped"
+      BATCH_SIZE: "500"
+      BATCH_INTERVAL: "100ms"
+      STATIC_DIR: "/app/frontend/dist"
+      # Default path remains the deployed llama.cpp classifier.  The GB live-suite
+      # overrides these two values while starting dashboard with --no-deps, so its
+      # profile never pulls in llama-cpp or a GPU.
+      CLASSIFIER_BACKEND: "${CLASSIFIER_BACKEND:-llm}"
+      GB_CLASSIFIER_URL: "${GB_CLASSIFIER_URL:-http://gb-classifier:8090}"
+      LLM_ENABLED: "${LLM_ENABLED:-true}"
+      LLM_BASE_URL: "http://llama-cpp:8080/v1"
+      LLM_MODEL: "gemma-4-e2b-it"
+      CLASSIFY_INTERVAL: "5s"
+      CLASSIFY_BATCH_SIZE: "10"
+      VERBOSE: "true"
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${DASHBOARD_HOST_PORT:-8085}:8080"
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      mosquitto:
+        condition: service_healthy
+      llama-cpp:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── LLM Inference Server (+ built-in web UI) ─────────────────────────────────
+  # llama.cpp serving the Gemma 4 E2B GGUF for traffic classification. Port 8080
+  # exposes BOTH the OpenAI-compatible API (/v1, used by the dashboard) and
+  # llama.cpp's built-in web chat UI (at /). Browse http://localhost:8080/ to chat
+  # with the model directly — this replaces the old Open WebUI service.
+  llama-cpp:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    container_name: nta-llama-server
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${LLAMA_HOST_PORT:-8080}:8080"
+    volumes:
+      - ./models_base:/models_base
+      - ./models_extra:/models_extra
+      - ./IoT-NTA-Edge/NTA-Final-GGUF:/models_edge
+    command: >
+      -m /models_edge/${EDGE_MODEL_FILE:-NTA-Gemma4-E2B-PerProto-v5-q4_k_m.gguf}
+      --host 0.0.0.0
+      --port 8080
+      --n-gpu-layers 999
+      --flash-attn on
+      --threads 8
+      --ctx-size 16384
+      --parallel 4
+      --jinja
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 180s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, utility, compute]
+    restart: unless-stopped
+
+  # ── Classical classifier sidecar (GB default; reviewed RF/NB opt-in) ───────
+  # This is intentionally profile-gated: a normal `docker compose up` preserves
+  # the existing llama.cpp/GPU deployment.  The GB suite starts this service and
+  # recreates `dashboard` with `CLASSIFIER_BACKEND=gb --no-deps`, so the dashboard
+  # uses this CPU HTTP endpoint without starting llama-cpp.
+  gb-classifier:
+    build:
+      context: ./IoT-NTA-Edge
+      dockerfile: Dockerfile.gb
+      args:
+        # Source-relative reviewed bundle and exact estimator key. The image
+        # validates their pair; GB parity_v1 remains the default deployment.
+        GB_BUNDLE_DIR: "${GB_BUNDLE_DIR:-artifacts/gb/parity_v1}"
+        CLASSICAL_ALGORITHM: "${CLASSICAL_ALGORITHM:-gb}"
+    container_name: nta-gb-classifier
+    profiles:
+      - gb
+    environment:
+      # The selected immutable bundle is copied to this stable runtime path.
+      # Rebuild the profile image after selecting a new, reviewed bundle.
+      CLASSICAL_MODEL_DIR: "/app/artifacts/classical/deployed"
+      # Backward-compatible alias consumed by older GB-only images.
+      GB_MODEL_DIR: "/app/artifacts/classical/deployed"
+      CLASSICAL_ALGORITHM: "${CLASSICAL_ALGORITHM:-gb}"
+      PYTHONUNBUFFERED: "1"
+    expose:
+      - "8090"
+    restart: unless-stopped
+
+  # ── LLM Eval Server (multi-arm paper evaluation) ─────────────────────────────
+  # Dedicated dockerized llama.cpp server for the offline multi-arm eval. Uses the
+  # OFFICIAL CUDA image (much faster than the local unsloth build), swaps the model
+  # per arm via the EVAL_MODEL env (recreate the service), serves on host port 8081
+  # so it coexists with the live llama-cpp. profile `eval` keeps it out of the normal
+  # stack. Tuned for big-prompt throughput: flash-attn, full GPU offload, large ubatch.
+  # llama-eval:
+  #   image: ghcr.io/ggml-org/llama.cpp:server-cuda
+  #   container_name: nta-llama-eval
+  #   profiles: [eval]
+  #   volumes:
+  #     - ./models_base:/models_base
+  #     - ./models_extra:/models_extra
+  #   command: >
+  #     -m ${EVAL_MODEL:-/models/NTA-Gemma4-E4B-Combined8-q4_k_m.gguf}
+  #     --host 0.0.0.0
+  #     --port 8080
+  #     --n-gpu-layers 999
+  #     --flash-attn on
+  #     --threads 16
+  #     --ctx-size 16384
+  #     --parallel 4
+  #     --ubatch-size 2048
+  #     --jinja
+  #   ports:
+  #     - "8081:8080"
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "curl -sf http://localhost:8080/health || exit 1"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 40
+  #     start_period: 120s
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [gpu, utility, compute]
+  #   restart: "no"
+
+  # ── Chat UI ──────────────────────────────────────────────────────────────────
+  # No separate service needed: llama.cpp's server ships its own web chat UI,
+  # served by the llama-cpp service above at http://localhost:8080/ (replaces the
+  # old Open WebUI container). Disable it by adding `--no-webui` to that command.
+
+  # ── Sensor Simulator (benign traffic) ───────────────────────────────────────
+  # Simulates 4 Raspberry Pi sensors (temperature, humidity, pressure, motion)
+  # sending CoAP GET requests to the gateway every 2 seconds.
+  simulator:
+    build:
+      context: ./coap-iot-simulator
+    container_name: coap-iot-simulator
+    command:
+      - -mode=sensors
+      - -server-ip=gateway
+      - -server-port=5683
+      - -sensors=4
+      - -interval=2s
+      - -log=/data/traffic.csv
+      - -verbose
+    volumes:
+      - simulator-logs:/data
+    depends_on:
+      - gateway
+    restart: unless-stopped
+
+  # ── Attack Simulator (CoAP Amplification) ───────────────────────────────────
+  # Optional: simulates a CoAP Amplification burst targeting the gateway.
+  # Enable with: docker compose --profile attack up --force-recreate simulator-attack
+  simulator-attack:
+    build:
+      context: ./coap-iot-simulator
+    container_name: coap-iot-simulator-attack
+    command:
+      - -mode=attack
+      - -victim-ip=gateway
+      - -victim-port=5683
+      - -reflectors=10
+      - -rate=1000
+      - -duration=30s
+      - -log=/data/attack.csv
+      - -verbose
+    volumes:
+      - simulator-attack-logs:/data
+    depends_on:
+      - gateway
+    restart: "no"
+    profiles:
+      - attack
+
+  # ── Chaos Simulator (sustained varied attacks) ──────────────────────────────
+  # Optional: runs indefinitely, cycling through random attack scenarios
+  # (probe, short burst, full flood, ramp-up, micro-pulses, slow drain)
+  # with quiet periods in between. Designed to stress-test the LLM classifier.
+  # Enable with: docker compose --profile chaos up simulator-chaos
+  simulator-chaos:
+    build:
+      context: ./coap-iot-simulator
+    container_name: coap-iot-simulator-chaos
+    command:
+      - -mode=chaos
+      - -victim-ip=gateway
+      - -victim-port=5683
+      - -chaos-min-pause=10s
+      - -chaos-max-pause=60s
+      - -log=/data/chaos.csv
+      - -verbose
+    volumes:
+      - simulator-chaos-logs:/data
+    depends_on:
+      - gateway
+    restart: "no"
+    profiles:
+      - chaos
+
+  # ── MQTT Flood Simulator ─────────────────────────────────────────────────────
+  # Optional: simulates MQTT attack traffic by publishing attack envelopes
+  # directly to the dashboard's ingest topic. The dashboard classifies them
+  # using the 7-class LLM model.
+  # Enable with: docker compose --profile mqtt-flood up simulator-mqtt-flood
+  # attack-type=dos -> "MQTT DoS" (a class the deployed Combined3 model detects).
+  simulator-mqtt-flood:
+    build:
+      context: ./coap-iot-simulator
+    container_name: coap-iot-simulator-mqtt-flood
+    command:
+      - -mode=mqtt-flood
+      - -mqtt-broker=tcp://mosquitto:1883
+      - -mqtt-attack-type=dos
+      - -mqtt-clients=5
+      - -mqtt-rate=2000
+      - -mqtt-duration=30s
+      - -verbose
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: "no"
+    profiles:
+      - mqtt-flood
+
+  # ── Benign MQTT Simulator ────────────────────────────────────────────────────
+  # Realistic pub/sub MQTT traffic (CONNECT+SUBSCRIBE+PUBLISH+PINGREQ) so the live
+  # system sees normal MQTT, not only attacks. Overlaps DoS on rate; differs on
+  # connection pattern. Enable with: docker compose --profile mqtt-benign up simulator-mqtt-benign
+  simulator-mqtt-benign:
+    build:
+      context: ./coap-iot-simulator
+    container_name: coap-iot-simulator-mqtt-benign
+    command:
+      - -mode=mqtt-benign
+      - -mqtt-broker=tcp://mosquitto:1883
+      - -mqtt-clients=5
+      - -mqtt-rate=35
+      - -mqtt-duration=0s
+      - -verbose
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: unless-stopped
+    profiles:
+      - mqtt-benign
+
+  # ── TCP / Network Scan Simulator ─────────────────────────────────────────────
+  # Optional: one source SYN-sweeping many hosts on ports 23/2323 (masscan / Mirai
+  # telnet sweep). Publishes synthetic TCP envelopes directly to the dashboard
+  # ingest topic (iot/coap/traffic/scan), bypassing the CoAP UDP gateway. The
+  # dashboard routes the window to its TCP prompt; label "TCP Scan".
+  # Enable with: docker compose --profile tcp-scan up simulator-tcp-scan
+  simulator-tcp-scan:
+    build:
+      context: ./coap-iot-simulator
+    container_name: coap-iot-simulator-tcp-scan
+    command:
+      - -mode=tcp-scan
+      - -mqtt-broker=tcp://mosquitto:1883
+      - -scan-subnet=192.168.20
+      - -scan-ports=23,2323
+      - -scan-rate=200
+      - -scan-targets=254
+      - -scan-duration=30s
+      - -verbose
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: "no"
+    profiles:
+      - tcp-scan
+
+  # ── Telnet Brute Force Simulator ─────────────────────────────────────────────
+  # Optional: one attacker hammering ONE victim on TCP/23 with repeated login
+  # sessions (SYN/SYN-ACK/ACK + PSH-ACK telnet credential pushes + FIN), each from
+  # a new ephemeral port. Publishes directly to iot/coap/traffic/telnet; the
+  # dashboard routes the window to its TCP prompt; label "Telnet Brute Force".
+  # Enable with: docker compose --profile telnet-bf up simulator-telnet-bf
+  simulator-telnet-bf:
+    build:
+      context: ./coap-iot-simulator
+    container_name: coap-iot-simulator-telnet-bf
+    command:
+      - -mode=telnet-bf
+      - -mqtt-broker=tcp://mosquitto:1883
+      - -telnet-attempts=5
+      - -telnet-duration=30s
+      - -verbose
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: "no"
+    profiles:
+      - telnet-bf
+
+volumes:
+  mosquitto-data:
+  mosquitto-log:
+  timescaledb-data:
+  simulator-logs:
+  simulator-attack-logs:
+  simulator-chaos-logs:

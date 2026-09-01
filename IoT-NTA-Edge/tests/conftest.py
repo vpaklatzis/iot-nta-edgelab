@@ -7,6 +7,7 @@ Markers (declared in pytest.ini; select with `-m`):
 
 The metrics core is dependency-free, so `pytest -m offline` runs under plain python3 with only pytest.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -19,4 +20,4 @@ sys.path.insert(0, str(SRC))
 
 @pytest.fixture(scope="session")
 def dashboard_url():
-    return "http://localhost:8085"
+    return os.environ.get("NTA_DASHBOARD_URL", "http://localhost:8085").rstrip("/")
