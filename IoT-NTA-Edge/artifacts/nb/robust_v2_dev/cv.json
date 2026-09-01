@@ -1,0 +1,4537 @@
+{
+  "mqtt": {
+    "proto": "mqtt",
+    "algorithm": "nb",
+    "seed": 42,
+    "folds": 5,
+    "deduplication": {
+      "input_rows": 951,
+      "unique_rows": 951,
+      "duplicate_copies_removed": 0,
+      "contents_repeated_across_campaigns": 0
+    },
+    "grouping": {
+      "strategy": "content_sha256",
+      "development_only": true,
+      "publishable": false,
+      "headline_eligible": false,
+      "reason": "legacy rows lack immutable campaign IDs; adjacent windows may cross folds",
+      "missing_campaign_rows": 951,
+      "n_groups": 951,
+      "folds": 5,
+      "class_group_counts": {
+        "Benign": 319,
+        "MQTT DoS": 314,
+        "MQTT Malformed Data": 318
+      }
+    },
+    "class_counts": {
+      "Benign": 319,
+      "MQTT Malformed Data": 318,
+      "MQTT DoS": 314
+    },
+    "selection_rule": "highest mean macro-F1, then highest worst mean per-class recall, then a deterministic regularisation-first algorithm-specific tie break",
+    "chosen": {
+      "params": {
+        "var_smoothing": 1e-06
+      },
+      "folds": [
+        {
+          "macro_f1": 0.4644409810515954,
+          "balanced_accuracy": 0.5910394265232974,
+          "mcc": 0.42782249950815837,
+          "per_class": {
+            "Benign": {
+              "p": 0.0,
+              "r": 0.0,
+              "f1": 0.0,
+              "n": 69
+            },
+            "MQTT DoS": {
+              "p": 0.6744186046511628,
+              "r": 0.9666666666666667,
+              "f1": 0.7945205479452054,
+              "n": 60
+            },
+            "MQTT Malformed Data": {
+              "p": 0.47619047619047616,
+              "r": 0.8064516129032258,
+              "f1": 0.5988023952095808,
+              "n": 62
+            }
+          },
+          "fold": 1,
+          "n_train": 760,
+          "n_val": 191,
+          "retained_features": [
+            "duration_s",
+            "tcp_len_min",
+            "tcp_len_max",
+            "tiny_pct",
+            "rate_ELEVATED",
+            "rate_HIGH",
+            "payload_SMALL",
+            "payload_LARGE",
+            "tiny_HIGH",
+            "msg_CONNECT_HEAVY",
+            "keepalive_present"
+          ]
+        },
+        {
+          "macro_f1": 0.5104931521116493,
+          "balanced_accuracy": 0.6208236208236209,
+          "mcc": 0.5208884055387664,
+          "per_class": {
+            "Benign": {
+              "p": 0.0,
+              "r": 0.0,
+              "f1": 0.0,
+              "n": 59
+            },
+            "MQTT DoS": {
+              "p": 0.7560975609756098,
+              "r": 0.9393939393939394,
+              "f1": 0.8378378378378378,
+              "n": 66
+            },
+            "MQTT Malformed Data": {
+              "p": 0.5555555555555556,
+              "r": 0.9230769230769231,
+              "f1": 0.6936416184971098,
+              "n": 65
+            }
+          },
+          "fold": 2,
+          "n_train": 761,
+          "n_val": 190,
+          "retained_features": [
+            "duration_s",
+            "tcp_len_min",
+            "tcp_len_max",
+            "tiny_pct",
+            "rate_ELEVATED",
+            "rate_HIGH",
+            "payload_SMALL",
+            "payload_LARGE",
+            "tiny_HIGH",
+            "msg_CONNECT_HEAVY",
+            "keepalive_present"
+          ]
+        },
+        {
+          "macro_f1": 0.49116071428571423,
+          "balanced_accuracy": 0.6368487131198995,
+          "mcc": 0.4976332160896106,
+          "per_class": {
+            "Benign": {
+              "p": 0.0,
+              "r": 0.0,
+              "f1": 0.0,
+              "n": 77
+            },
+            "MQTT DoS": {
+              "p": 0.8260869565217391,
+              "r": 0.9661016949152542,
+              "f1": 0.890625,
+              "n": 59
+            },
+            "MQTT Malformed Data": {
+              "p": 0.4214876033057851,
+              "r": 0.9444444444444444,
+              "f1": 0.5828571428571429,
+              "n": 54
+            }
+          },
+          "fold": 3,
+          "n_train": 761,
+          "n_val": 190,
+          "retained_features": [
+            "duration_s",
+            "tcp_len_min",
+            "tiny_pct",
+            "rate_ELEVATED",
+            "rate_HIGH",
+            "payload_SMALL",
+            "payload_LARGE",
+            "tiny_HIGH",
+            "msg_CONNECT_HEAVY",
+            "keepalive_present"
+          ]
+        },
+        {
+          "macro_f1": 0.5033414422727399,
+          "balanced_accuracy": 0.6284427966101694,
+          "mcc": 0.5067160709229723,
+          "per_class": {
+            "Benign": {
+              "p": 0.0,
+              "r": 0.0,
+              "f1": 0.0,
+              "n": 67
+            },
+            "MQTT DoS": {
+              "p": 0.7638888888888888,
+              "r": 0.9322033898305084,
+              "f1": 0.8396946564885496,
+              "n": 59
+            },
+            "MQTT Malformed Data": {
+              "p": 0.5169491525423728,
+              "r": 0.953125,
+              "f1": 0.6703296703296703,
+              "n": 64
+            }
+          },
+          "fold": 4,
+          "n_train": 761,
+          "n_val": 190,
+          "retained_features": [
+            "duration_s",
+            "tcp_len_min",
+            "tcp_len_max",
+            "tiny_pct",
+            "rate_ELEVATED",
+            "rate_HIGH",
+            "payload_SMALL",
+            "payload_LARGE",
+            "tiny_HIGH",
+            "msg_CONNECT_HEAVY",
+            "keepalive_present"
+          ]
+        },
+        {
+          "macro_f1": 0.54673721340388,
+          "balanced_accuracy": 0.6289628180039138,
+          "mcc": 0.5954811866026825,
+          "per_class": {
+            "Benign": {
+              "p": 0.0,
+              "r": 0.0,
+              "f1": 0.0,
+              "n": 47
+            },
+            "MQTT DoS": {
+              "p": 0.8648648648648649,
+              "r": 0.9142857142857143,
+              "f1": 0.8888888888888888,
+              "n": 70
+            },
+            "MQTT Malformed Data": {
+              "p": 0.6120689655172413,
+              "r": 0.9726027397260274,
+              "f1": 0.7513227513227513,
+              "n": 73
+            }
+          },
+          "fold": 5,
+          "n_train": 761,
+          "n_val": 190,
+          "retained_features": [
+            "duration_s",
+            "tcp_len_min",
+            "tcp_len_max",
+            "tiny_pct",
+            "rate_ELEVATED",
+            "rate_HIGH",
+            "payload_SMALL",
+            "payload_LARGE",
+            "tiny_HIGH",
+            "msg_CONNECT_HEAVY",
+            "keepalive_present"
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.5032347006251158,
+      "sd_macro_f1": 0.02998290744032855,
+      "mean_balanced_accuracy": 0.6212234750161802,
+      "mean_mcc": 0.509708275732438,
+      "mean_per_class_recall": {
+        "Benign": 0.0,
+        "MQTT DoS": 0.9437302810184167,
+        "MQTT Malformed Data": 0.919940144030124
+      },
+      "worst_mean_class_recall": 0.0
+    },
+    "candidates": [
+      {
+        "params": {
+          "var_smoothing": 1e-06
+        },
+        "folds": [
+          {
+            "macro_f1": 0.4644409810515954,
+            "balanced_accuracy": 0.5910394265232974,
+            "mcc": 0.42782249950815837,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 69
+              },
+              "MQTT DoS": {
+                "p": 0.6744186046511628,
+                "r": 0.9666666666666667,
+                "f1": 0.7945205479452054,
+                "n": 60
+              },
+              "MQTT Malformed Data": {
+                "p": 0.47619047619047616,
+                "r": 0.8064516129032258,
+                "f1": 0.5988023952095808,
+                "n": 62
+              }
+            },
+            "fold": 1,
+            "n_train": 760,
+            "n_val": 191,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5104931521116493,
+            "balanced_accuracy": 0.6208236208236209,
+            "mcc": 0.5208884055387664,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 59
+              },
+              "MQTT DoS": {
+                "p": 0.7560975609756098,
+                "r": 0.9393939393939394,
+                "f1": 0.8378378378378378,
+                "n": 66
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5555555555555556,
+                "r": 0.9230769230769231,
+                "f1": 0.6936416184971098,
+                "n": 65
+              }
+            },
+            "fold": 2,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.49116071428571423,
+            "balanced_accuracy": 0.6368487131198995,
+            "mcc": 0.4976332160896106,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 77
+              },
+              "MQTT DoS": {
+                "p": 0.8260869565217391,
+                "r": 0.9661016949152542,
+                "f1": 0.890625,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4214876033057851,
+                "r": 0.9444444444444444,
+                "f1": 0.5828571428571429,
+                "n": 54
+              }
+            },
+            "fold": 3,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5033414422727399,
+            "balanced_accuracy": 0.6284427966101694,
+            "mcc": 0.5067160709229723,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 67
+              },
+              "MQTT DoS": {
+                "p": 0.7638888888888888,
+                "r": 0.9322033898305084,
+                "f1": 0.8396946564885496,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5169491525423728,
+                "r": 0.953125,
+                "f1": 0.6703296703296703,
+                "n": 64
+              }
+            },
+            "fold": 4,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.54673721340388,
+            "balanced_accuracy": 0.6289628180039138,
+            "mcc": 0.5954811866026825,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 47
+              },
+              "MQTT DoS": {
+                "p": 0.8648648648648649,
+                "r": 0.9142857142857143,
+                "f1": 0.8888888888888888,
+                "n": 70
+              },
+              "MQTT Malformed Data": {
+                "p": 0.6120689655172413,
+                "r": 0.9726027397260274,
+                "f1": 0.7513227513227513,
+                "n": 73
+              }
+            },
+            "fold": 5,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          }
+        ],
+        "mean_macro_f1": 0.5032347006251158,
+        "sd_macro_f1": 0.02998290744032855,
+        "mean_balanced_accuracy": 0.6212234750161802,
+        "mean_mcc": 0.509708275732438,
+        "mean_per_class_recall": {
+          "Benign": 0.0,
+          "MQTT DoS": 0.9437302810184167,
+          "MQTT Malformed Data": 0.919940144030124
+        },
+        "worst_mean_class_recall": 0.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-05
+        },
+        "folds": [
+          {
+            "macro_f1": 0.4637455637455637,
+            "balanced_accuracy": 0.5912186379928315,
+            "mcc": 0.4272100186283822,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 69
+              },
+              "MQTT DoS": {
+                "p": 0.6704545454545454,
+                "r": 0.9833333333333333,
+                "f1": 0.7972972972972973,
+                "n": 60
+              },
+              "MQTT Malformed Data": {
+                "p": 0.47572815533980584,
+                "r": 0.7903225806451613,
+                "f1": 0.593939393939394,
+                "n": 62
+              }
+            },
+            "fold": 1,
+            "n_train": 760,
+            "n_val": 191,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5046011872359178,
+            "balanced_accuracy": 0.6155400155400156,
+            "mcc": 0.507959629006915,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 59
+              },
+              "MQTT DoS": {
+                "p": 0.7272727272727273,
+                "r": 0.9696969696969697,
+                "f1": 0.8311688311688312,
+                "n": 66
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5588235294117647,
+                "r": 0.8769230769230769,
+                "f1": 0.6826347305389222,
+                "n": 65
+              }
+            },
+            "fold": 2,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4849859196680006,
+            "balanced_accuracy": 0.6306758736137267,
+            "mcc": 0.4847011195689469,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 77
+              },
+              "MQTT DoS": {
+                "p": 0.8028169014084507,
+                "r": 0.9661016949152542,
+                "f1": 0.8769230769230769,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.42016806722689076,
+                "r": 0.9259259259259259,
+                "f1": 0.5780346820809249,
+                "n": 54
+              }
+            },
+            "fold": 3,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5116402116402116,
+            "balanced_accuracy": 0.6397422316384181,
+            "mcc": 0.5233116266877322,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 67
+              },
+              "MQTT DoS": {
+                "p": 0.7702702702702703,
+                "r": 0.9661016949152542,
+                "f1": 0.8571428571428571,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5258620689655172,
+                "r": 0.953125,
+                "f1": 0.6777777777777778,
+                "n": 64
+              }
+            },
+            "fold": 4,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5463580201694626,
+            "balanced_accuracy": 0.6291585127201565,
+            "mcc": 0.5930219036129345,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 47
+              },
+              "MQTT DoS": {
+                "p": 0.8552631578947368,
+                "r": 0.9285714285714286,
+                "f1": 0.8904109589041096,
+                "n": 70
+              },
+              "MQTT Malformed Data": {
+                "p": 0.6140350877192983,
+                "r": 0.958904109589041,
+                "f1": 0.7486631016042781,
+                "n": 73
+              }
+            },
+            "fold": 5,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          }
+        ],
+        "mean_macro_f1": 0.5022661804918312,
+        "sd_macro_f1": 0.03090250949063895,
+        "mean_balanced_accuracy": 0.6212670543010297,
+        "mean_mcc": 0.5072408595009822,
+        "mean_per_class_recall": {
+          "Benign": 0.0,
+          "MQTT DoS": 0.9627610242864482,
+          "MQTT Malformed Data": 0.9010401386166411
+        },
+        "worst_mean_class_recall": 0.0
+      },
+      {
+        "params": {
+          "var_smoothing": 0.0001
+        },
+        "folds": [
+          {
+            "macro_f1": 0.4637455637455637,
+            "balanced_accuracy": 0.5912186379928315,
+            "mcc": 0.4272100186283822,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 69
+              },
+              "MQTT DoS": {
+                "p": 0.6704545454545454,
+                "r": 0.9833333333333333,
+                "f1": 0.7972972972972973,
+                "n": 60
+              },
+              "MQTT Malformed Data": {
+                "p": 0.47572815533980584,
+                "r": 0.7903225806451613,
+                "f1": 0.593939393939394,
+                "n": 62
+              }
+            },
+            "fold": 1,
+            "n_train": 760,
+            "n_val": 191,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.49572649572649574,
+            "balanced_accuracy": 0.6052836052836054,
+            "mcc": 0.4889174465829337,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 59
+              },
+              "MQTT DoS": {
+                "p": 0.7111111111111111,
+                "r": 0.9696969696969697,
+                "f1": 0.8205128205128205,
+                "n": 66
+              },
+              "MQTT Malformed Data": {
+                "p": 0.55,
+                "r": 0.8461538461538461,
+                "f1": 0.6666666666666666,
+                "n": 65
+              }
+            },
+            "fold": 2,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4849859196680006,
+            "balanced_accuracy": 0.6306758736137267,
+            "mcc": 0.4847011195689469,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 77
+              },
+              "MQTT DoS": {
+                "p": 0.8028169014084507,
+                "r": 0.9661016949152542,
+                "f1": 0.8769230769230769,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.42016806722689076,
+                "r": 0.9259259259259259,
+                "f1": 0.5780346820809249,
+                "n": 54
+              }
+            },
+            "fold": 3,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5019354125193541,
+            "balanced_accuracy": 0.6297669491525424,
+            "mcc": 0.5011711983044779,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 67
+              },
+              "MQTT DoS": {
+                "p": 0.7435897435897436,
+                "r": 0.9830508474576272,
+                "f1": 0.8467153284671532,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5178571428571429,
+                "r": 0.90625,
+                "f1": 0.6590909090909091,
+                "n": 64
+              }
+            },
+            "fold": 4,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5572313296903461,
+            "balanced_accuracy": 0.6434442270058708,
+            "mcc": 0.6169410541393608,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 47
+              },
+              "MQTT DoS": {
+                "p": 0.85,
+                "r": 0.9714285714285714,
+                "f1": 0.9066666666666666,
+                "n": 70
+              },
+              "MQTT Malformed Data": {
+                "p": 0.6363636363636364,
+                "r": 0.958904109589041,
+                "f1": 0.7650273224043715,
+                "n": 73
+              }
+            },
+            "fold": 5,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          }
+        ],
+        "mean_macro_f1": 0.5007249442699521,
+        "sd_macro_f1": 0.03476568996111991,
+        "mean_balanced_accuracy": 0.6200778586097153,
+        "mean_mcc": 0.5037881674448202,
+        "mean_per_class_recall": {
+          "Benign": 0.0,
+          "MQTT DoS": 0.9747222833663512,
+          "MQTT Malformed Data": 0.8855112924627949
+        },
+        "worst_mean_class_recall": 0.0
+      },
+      {
+        "params": {
+          "var_smoothing": 0.001
+        },
+        "folds": [
+          {
+            "macro_f1": 0.4637455637455637,
+            "balanced_accuracy": 0.5912186379928315,
+            "mcc": 0.4272100186283822,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 69
+              },
+              "MQTT DoS": {
+                "p": 0.6704545454545454,
+                "r": 0.9833333333333333,
+                "f1": 0.7972972972972973,
+                "n": 60
+              },
+              "MQTT Malformed Data": {
+                "p": 0.47572815533980584,
+                "r": 0.7903225806451613,
+                "f1": 0.593939393939394,
+                "n": 62
+              }
+            },
+            "fold": 1,
+            "n_train": 760,
+            "n_val": 191,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.49512049908104894,
+            "balanced_accuracy": 0.6052059052059052,
+            "mcc": 0.4883873682925811,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 59
+              },
+              "MQTT DoS": {
+                "p": 0.7065217391304348,
+                "r": 0.9848484848484849,
+                "f1": 0.8227848101265823,
+                "n": 66
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5510204081632653,
+                "r": 0.8307692307692308,
+                "f1": 0.6625766871165644,
+                "n": 65
+              }
+            },
+            "fold": 2,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4849859196680006,
+            "balanced_accuracy": 0.6306758736137267,
+            "mcc": 0.4847011195689469,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 77
+              },
+              "MQTT DoS": {
+                "p": 0.8028169014084507,
+                "r": 0.9661016949152542,
+                "f1": 0.8769230769230769,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.42016806722689076,
+                "r": 0.9259259259259259,
+                "f1": 0.5780346820809249,
+                "n": 54
+              }
+            },
+            "fold": 3,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5059765355417529,
+            "balanced_accuracy": 0.6354166666666666,
+            "mcc": 0.5097252779806057,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 67
+              },
+              "MQTT DoS": {
+                "p": 0.7468354430379747,
+                "r": 1.0,
+                "f1": 0.855072463768116,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5225225225225225,
+                "r": 0.90625,
+                "f1": 0.6628571428571428,
+                "n": 64
+              }
+            },
+            "fold": 4,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5477105231364021,
+            "balanced_accuracy": 0.6345075016307894,
+            "mcc": 0.5948452973676568,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 47
+              },
+              "MQTT DoS": {
+                "p": 0.8117647058823529,
+                "r": 0.9857142857142858,
+                "f1": 0.8903225806451613,
+                "n": 70
+              },
+              "MQTT Malformed Data": {
+                "p": 0.638095238095238,
+                "r": 0.9178082191780822,
+                "f1": 0.7528089887640449,
+                "n": 73
+              }
+            },
+            "fold": 5,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          }
+        ],
+        "mean_macro_f1": 0.4995078082345536,
+        "sd_macro_f1": 0.031122411606918785,
+        "mean_balanced_accuracy": 0.6194049170219839,
+        "mean_mcc": 0.5009738163676346,
+        "mean_per_class_recall": {
+          "Benign": 0.0,
+          "MQTT DoS": 0.9839995597622717,
+          "MQTT Malformed Data": 0.87421519130368
+        },
+        "worst_mean_class_recall": 0.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-07
+        },
+        "folds": [
+          {
+            "macro_f1": 0.4846272948462729,
+            "balanced_accuracy": 0.6121863799283154,
+            "mcc": 0.4700558233442849,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 69
+              },
+              "MQTT DoS": {
+                "p": 0.7272727272727273,
+                "r": 0.9333333333333333,
+                "f1": 0.8175182481751825,
+                "n": 60
+              },
+              "MQTT Malformed Data": {
+                "p": 0.49122807017543857,
+                "r": 0.9032258064516129,
+                "f1": 0.6363636363636364,
+                "n": 62
+              }
+            },
+            "fold": 1,
+            "n_train": 760,
+            "n_val": 191,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5065290484009696,
+            "balanced_accuracy": 0.6157731157731158,
+            "mcc": 0.512510619001852,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 59
+              },
+              "MQTT DoS": {
+                "p": 0.7530864197530864,
+                "r": 0.9242424242424242,
+                "f1": 0.8299319727891157,
+                "n": 66
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5504587155963303,
+                "r": 0.9230769230769231,
+                "f1": 0.6896551724137931,
+                "n": 65
+              }
+            },
+            "fold": 2,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.49116071428571423,
+            "balanced_accuracy": 0.6368487131198995,
+            "mcc": 0.4976332160896106,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 77
+              },
+              "MQTT DoS": {
+                "p": 0.8260869565217391,
+                "r": 0.9661016949152542,
+                "f1": 0.890625,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4214876033057851,
+                "r": 0.9444444444444444,
+                "f1": 0.5828571428571429,
+                "n": 54
+              }
+            },
+            "fold": 3,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4829787234042553,
+            "balanced_accuracy": 0.600194209039548,
+            "mcc": 0.4668744957304308,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 67
+              },
+              "MQTT DoS": {
+                "p": 0.7575757575757576,
+                "r": 0.847457627118644,
+                "f1": 0.8,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.49193548387096775,
+                "r": 0.953125,
+                "f1": 0.648936170212766,
+                "n": 64
+              }
+            },
+            "fold": 4,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5254769921436587,
+            "balanced_accuracy": 0.6003913894324854,
+            "mcc": 0.55255626574922,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 47
+              },
+              "MQTT DoS": {
+                "p": 0.8923076923076924,
+                "r": 0.8285714285714286,
+                "f1": 0.8592592592592593,
+                "n": 70
+              },
+              "MQTT Malformed Data": {
+                "p": 0.568,
+                "r": 0.9726027397260274,
+                "f1": 0.7171717171717171,
+                "n": 73
+              }
+            },
+            "fold": 5,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          }
+        ],
+        "mean_macro_f1": 0.49815455461617414,
+        "sd_macro_f1": 0.01788053516409591,
+        "mean_balanced_accuracy": 0.6130787614586729,
+        "mean_mcc": 0.49992608398307964,
+        "mean_per_class_recall": {
+          "Benign": 0.0,
+          "MQTT DoS": 0.8999413016362169,
+          "MQTT Malformed Data": 0.9392949827398015
+        },
+        "worst_mean_class_recall": 0.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-08
+        },
+        "folds": [
+          {
+            "macro_f1": 0.4846272948462729,
+            "balanced_accuracy": 0.6121863799283154,
+            "mcc": 0.4700558233442849,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 69
+              },
+              "MQTT DoS": {
+                "p": 0.7272727272727273,
+                "r": 0.9333333333333333,
+                "f1": 0.8175182481751825,
+                "n": 60
+              },
+              "MQTT Malformed Data": {
+                "p": 0.49122807017543857,
+                "r": 0.9032258064516129,
+                "f1": 0.6363636363636364,
+                "n": 62
+              }
+            },
+            "fold": 1,
+            "n_train": 760,
+            "n_val": 191,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.49886068987192583,
+            "balanced_accuracy": 0.6057498057498057,
+            "mcc": 0.4978826543057646,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 59
+              },
+              "MQTT DoS": {
+                "p": 0.7532467532467533,
+                "r": 0.8787878787878788,
+                "f1": 0.8111888111888111,
+                "n": 66
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5398230088495575,
+                "r": 0.9384615384615385,
+                "f1": 0.6853932584269663,
+                "n": 65
+              }
+            },
+            "fold": 2,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.47331456422365514,
+            "balanced_accuracy": 0.6086001255492781,
+            "mcc": 0.4633141379751793,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 77
+              },
+              "MQTT DoS": {
+                "p": 0.8387096774193549,
+                "r": 0.8813559322033898,
+                "f1": 0.859504132231405,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.3984375,
+                "r": 0.9444444444444444,
+                "f1": 0.5604395604395604,
+                "n": 54
+              }
+            },
+            "fold": 3,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.44636934375740345,
+            "balanced_accuracy": 0.5493467514124294,
+            "mcc": 0.4006503809806971,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 67
+              },
+              "MQTT DoS": {
+                "p": 0.7735849056603774,
+                "r": 0.6949152542372882,
+                "f1": 0.7321428571428571,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.44525547445255476,
+                "r": 0.953125,
+                "f1": 0.6069651741293532,
+                "n": 64
+              }
+            },
+            "fold": 4,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.5132669983416253,
+            "balanced_accuracy": 0.586105675146771,
+            "mcc": 0.529220257493035,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 47
+              },
+              "MQTT DoS": {
+                "p": 0.8870967741935484,
+                "r": 0.7857142857142857,
+                "f1": 0.8333333333333334,
+                "n": 70
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5546875,
+                "r": 0.9726027397260274,
+                "f1": 0.7064676616915423,
+                "n": 73
+              }
+            },
+            "fold": 5,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          }
+        ],
+        "mean_macro_f1": 0.48328777820817653,
+        "sd_macro_f1": 0.02552204596911039,
+        "mean_balanced_accuracy": 0.5923977475573199,
+        "mean_mcc": 0.4722246508197922,
+        "mean_per_class_recall": {
+          "Benign": 0.0,
+          "MQTT DoS": 0.8348213368552351,
+          "MQTT Malformed Data": 0.9423719058167246
+        },
+        "worst_mean_class_recall": 0.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-09
+        },
+        "folds": [
+          {
+            "macro_f1": 0.4680590364800891,
+            "balanced_accuracy": 0.5899641577060932,
+            "mcc": 0.4367598603379089,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 69
+              },
+              "MQTT DoS": {
+                "p": 0.7123287671232876,
+                "r": 0.8666666666666667,
+                "f1": 0.7819548872180451,
+                "n": 60
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4745762711864407,
+                "r": 0.9032258064516129,
+                "f1": 0.6222222222222222,
+                "n": 62
+              }
+            },
+            "fold": 1,
+            "n_train": 760,
+            "n_val": 191,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.49202835533770783,
+            "balanced_accuracy": 0.5956487956487956,
+            "mcc": 0.4839691189530378,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 59
+              },
+              "MQTT DoS": {
+                "p": 0.7671232876712328,
+                "r": 0.8484848484848485,
+                "f1": 0.8057553956834532,
+                "n": 66
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5213675213675214,
+                "r": 0.9384615384615385,
+                "f1": 0.6703296703296703,
+                "n": 65
+              }
+            },
+            "fold": 2,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.43534159159159164,
+            "balanced_accuracy": 0.5577526679221595,
+            "mcc": 0.3973641821851582,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 77
+              },
+              "MQTT DoS": {
+                "p": 0.8269230769230769,
+                "r": 0.7288135593220338,
+                "f1": 0.7747747747747747,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.3695652173913043,
+                "r": 0.9444444444444444,
+                "f1": 0.53125,
+                "n": 54
+              }
+            },
+            "fold": 3,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.42728937728937727,
+            "balanced_accuracy": 0.5263064971751413,
+            "mcc": 0.3749194140672273,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 67
+              },
+              "MQTT DoS": {
+                "p": 0.782608695652174,
+                "r": 0.6101694915254238,
+                "f1": 0.6857142857142857,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4305555555555556,
+                "r": 0.96875,
+                "f1": 0.5961538461538461,
+                "n": 64
+              }
+            },
+            "fold": 4,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4877295878993672,
+            "balanced_accuracy": 0.5573385518590998,
+            "mcc": 0.4876995671184642,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 47
+              },
+              "MQTT DoS": {
+                "p": 0.8888888888888888,
+                "r": 0.6857142857142857,
+                "f1": 0.7741935483870968,
+                "n": 70
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5294117647058824,
+                "r": 0.9863013698630136,
+                "f1": 0.6889952153110048,
+                "n": 73
+              }
+            },
+            "fold": 5,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          }
+        ],
+        "mean_macro_f1": 0.46208958971962666,
+        "sd_macro_f1": 0.029647443722289717,
+        "mean_balanced_accuracy": 0.5654021340622579,
+        "mean_mcc": 0.4361424285323593,
+        "mean_per_class_recall": {
+          "Benign": 0.0,
+          "MQTT DoS": 0.7479697703426517,
+          "MQTT Malformed Data": 0.9482366318441219
+        },
+        "worst_mean_class_recall": 0.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-10
+        },
+        "folds": [
+          {
+            "macro_f1": 0.44391489361702124,
+            "balanced_accuracy": 0.5566308243727599,
+            "mcc": 0.389650740286162,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 69
+              },
+              "MQTT DoS": {
+                "p": 0.7076923076923077,
+                "r": 0.7666666666666667,
+                "f1": 0.736,
+                "n": 60
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4444444444444444,
+                "r": 0.9032258064516129,
+                "f1": 0.5957446808510638,
+                "n": 62
+              }
+            },
+            "fold": 1,
+            "n_train": 760,
+            "n_val": 191,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.49053484775769207,
+            "balanced_accuracy": 0.5906759906759907,
+            "mcc": 0.48345534432318904,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 59
+              },
+              "MQTT DoS": {
+                "p": 0.8059701492537313,
+                "r": 0.8181818181818182,
+                "f1": 0.8120300751879699,
+                "n": 66
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5040650406504065,
+                "r": 0.9538461538461539,
+                "f1": 0.6595744680851063,
+                "n": 65
+              }
+            },
+            "fold": 2,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4260222579526467,
+            "balanced_accuracy": 0.5464532328939109,
+            "mcc": 0.38204773657980806,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 77
+              },
+              "MQTT DoS": {
+                "p": 0.82,
+                "r": 0.6949152542372882,
+                "f1": 0.7522935779816514,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.36428571428571427,
+                "r": 0.9444444444444444,
+                "f1": 0.5257731958762887,
+                "n": 54
+              }
+            },
+            "fold": 3,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4115788495492984,
+            "balanced_accuracy": 0.5093573446327683,
+            "mcc": 0.3502391956749894,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 67
+              },
+              "MQTT DoS": {
+                "p": 0.7674418604651163,
+                "r": 0.559322033898305,
+                "f1": 0.6470588235294118,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4217687074829932,
+                "r": 0.96875,
+                "f1": 0.5876777251184834,
+                "n": 64
+              }
+            },
+            "fold": 4,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4833139759969029,
+            "balanced_accuracy": 0.552576647097195,
+            "mcc": 0.48006745556828156,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 47
+              },
+              "MQTT DoS": {
+                "p": 0.8867924528301887,
+                "r": 0.6714285714285714,
+                "f1": 0.7642276422764228,
+                "n": 70
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5255474452554745,
+                "r": 0.9863013698630136,
+                "f1": 0.6857142857142857,
+                "n": 73
+              }
+            },
+            "fold": 5,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          }
+        ],
+        "mean_macro_f1": 0.4510729649747122,
+        "sd_macro_f1": 0.03476810336218288,
+        "mean_balanced_accuracy": 0.551138807934525,
+        "mean_mcc": 0.4170920944864861,
+        "mean_per_class_recall": {
+          "Benign": 0.0,
+          "MQTT DoS": 0.7021028688825298,
+          "MQTT Malformed Data": 0.951313554921045
+        },
+        "worst_mean_class_recall": 0.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-11
+        },
+        "folds": [
+          {
+            "macro_f1": 0.4403409090909091,
+            "balanced_accuracy": 0.5508960573476702,
+            "mcc": 0.3858451896803007,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 69
+              },
+              "MQTT DoS": {
+                "p": 0.7213114754098361,
+                "r": 0.7333333333333333,
+                "f1": 0.7272727272727273,
+                "n": 60
+              },
+              "MQTT Malformed Data": {
+                "p": 0.43846153846153846,
+                "r": 0.9193548387096774,
+                "f1": 0.59375,
+                "n": 62
+              }
+            },
+            "fold": 1,
+            "n_train": 760,
+            "n_val": 191,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.478843669250646,
+            "balanced_accuracy": 0.5755244755244755,
+            "mcc": 0.46179376965591695,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 59
+              },
+              "MQTT DoS": {
+                "p": 0.8095238095238095,
+                "r": 0.7727272727272727,
+                "f1": 0.7906976744186046,
+                "n": 66
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4881889763779528,
+                "r": 0.9538461538461539,
+                "f1": 0.6458333333333334,
+                "n": 65
+              }
+            },
+            "fold": 2,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.43721865721674175,
+            "balanced_accuracy": 0.5587989119062565,
+            "mcc": 0.41199284753365495,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 77
+              },
+              "MQTT DoS": {
+                "p": 0.8723404255319149,
+                "r": 0.6949152542372882,
+                "f1": 0.7735849056603774,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.3706293706293706,
+                "r": 0.9814814814814815,
+                "f1": 0.5380710659898477,
+                "n": 54
+              }
+            },
+            "fold": 3,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4115788495492984,
+            "balanced_accuracy": 0.5093573446327683,
+            "mcc": 0.3502391956749894,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 67
+              },
+              "MQTT DoS": {
+                "p": 0.7674418604651163,
+                "r": 0.559322033898305,
+                "f1": 0.6470588235294118,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4217687074829932,
+                "r": 0.96875,
+                "f1": 0.5876777251184834,
+                "n": 64
+              }
+            },
+            "fold": 4,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.46054394954670874,
+            "balanced_accuracy": 0.5287671232876713,
+            "mcc": 0.44176029815859796,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 47
+              },
+              "MQTT DoS": {
+                "p": 0.875,
+                "r": 0.6,
+                "f1": 0.711864406779661,
+                "n": 70
+              },
+              "MQTT Malformed Data": {
+                "p": 0.5070422535211268,
+                "r": 0.9863013698630136,
+                "f1": 0.6697674418604651,
+                "n": 73
+              }
+            },
+            "fold": 5,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          }
+        ],
+        "mean_macro_f1": 0.4457052069308608,
+        "sd_macro_f1": 0.025415307655226434,
+        "mean_balanced_accuracy": 0.5446687825397684,
+        "mean_mcc": 0.41032626014069196,
+        "mean_per_class_recall": {
+          "Benign": 0.0,
+          "MQTT DoS": 0.6720595788392398,
+          "MQTT Malformed Data": 0.9619467687800654
+        },
+        "worst_mean_class_recall": 0.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-12
+        },
+        "folds": [
+          {
+            "macro_f1": 0.4403409090909091,
+            "balanced_accuracy": 0.5508960573476702,
+            "mcc": 0.3858451896803007,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 69
+              },
+              "MQTT DoS": {
+                "p": 0.7213114754098361,
+                "r": 0.7333333333333333,
+                "f1": 0.7272727272727273,
+                "n": 60
+              },
+              "MQTT Malformed Data": {
+                "p": 0.43846153846153846,
+                "r": 0.9193548387096774,
+                "f1": 0.59375,
+                "n": 62
+              }
+            },
+            "fold": 1,
+            "n_train": 760,
+            "n_val": 191,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4789620369618746,
+            "balanced_accuracy": 0.5756021756021755,
+            "mcc": 0.46575371081544853,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 59
+              },
+              "MQTT DoS": {
+                "p": 0.819672131147541,
+                "r": 0.7575757575757576,
+                "f1": 0.7874015748031497,
+                "n": 66
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4883720930232558,
+                "r": 0.9692307692307692,
+                "f1": 0.6494845360824743,
+                "n": 65
+              }
+            },
+            "fold": 2,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.43721865721674175,
+            "balanced_accuracy": 0.5587989119062565,
+            "mcc": 0.41199284753365495,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 77
+              },
+              "MQTT DoS": {
+                "p": 0.8723404255319149,
+                "r": 0.6949152542372882,
+                "f1": 0.7735849056603774,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.3706293706293706,
+                "r": 0.9814814814814815,
+                "f1": 0.5380710659898477,
+                "n": 54
+              }
+            },
+            "fold": 3,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.40071987480438187,
+            "balanced_accuracy": 0.49805790960451973,
+            "mcc": 0.33350561168992865,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 67
+              },
+              "MQTT DoS": {
+                "p": 0.7560975609756098,
+                "r": 0.5254237288135594,
+                "f1": 0.62,
+                "n": 59
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4161073825503356,
+                "r": 0.96875,
+                "f1": 0.5821596244131455,
+                "n": 64
+              }
+            },
+            "fold": 4,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          },
+          {
+            "macro_f1": 0.4472482576303773,
+            "balanced_accuracy": 0.5144814090019569,
+            "mcc": 0.4216596164690907,
+            "per_class": {
+              "Benign": {
+                "p": 0.0,
+                "r": 0.0,
+                "f1": 0.0,
+                "n": 47
+              },
+              "MQTT DoS": {
+                "p": 0.8863636363636364,
+                "r": 0.5571428571428572,
+                "f1": 0.6842105263157895,
+                "n": 70
+              },
+              "MQTT Malformed Data": {
+                "p": 0.4931506849315068,
+                "r": 0.9863013698630136,
+                "f1": 0.6575342465753424,
+                "n": 73
+              }
+            },
+            "fold": 5,
+            "n_train": 761,
+            "n_val": 190,
+            "retained_features": [
+              "duration_s",
+              "tcp_len_min",
+              "tcp_len_max",
+              "tiny_pct",
+              "rate_ELEVATED",
+              "rate_HIGH",
+              "payload_SMALL",
+              "payload_LARGE",
+              "tiny_HIGH",
+              "msg_CONNECT_HEAVY",
+              "keepalive_present"
+            ]
+          }
+        ],
+        "mean_macro_f1": 0.44089794714085695,
+        "sd_macro_f1": 0.0279165109730139,
+        "mean_balanced_accuracy": 0.5395672926925158,
+        "mean_mcc": 0.4037513952376847,
+        "mean_per_class_recall": {
+          "Benign": 0.0,
+          "MQTT DoS": 0.653678186220559,
+          "MQTT Malformed Data": 0.9650236918569884
+        },
+        "worst_mean_class_recall": 0.0
+      }
+    ],
+    "final_deduplication": {
+      "input_rows": 951,
+      "unique_rows": 951,
+      "duplicate_copies_removed": 0,
+      "contents_repeated_across_campaigns": 0
+    }
+  },
+  "tcp": {
+    "proto": "tcp",
+    "algorithm": "nb",
+    "seed": 42,
+    "folds": 5,
+    "deduplication": {
+      "input_rows": 480,
+      "unique_rows": 480,
+      "duplicate_copies_removed": 0,
+      "contents_repeated_across_campaigns": 0
+    },
+    "grouping": {
+      "strategy": "content_sha256",
+      "development_only": true,
+      "publishable": false,
+      "headline_eligible": false,
+      "reason": "legacy rows lack immutable campaign IDs; adjacent windows may cross folds",
+      "missing_campaign_rows": 480,
+      "n_groups": 480,
+      "folds": 5,
+      "class_group_counts": {
+        "TCP Scan": 240,
+        "Telnet Brute Force": 240
+      }
+    },
+    "class_counts": {
+      "TCP Scan": 240,
+      "Telnet Brute Force": 240
+    },
+    "selection_rule": "highest mean macro-F1, then highest worst mean per-class recall, then a deterministic regularisation-first algorithm-specific tie break",
+    "chosen": {
+      "params": {
+        "var_smoothing": 0.001
+      },
+      "folds": [
+        {
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "per_class": {
+            "TCP Scan": {
+              "p": 1.0,
+              "r": 1.0,
+              "f1": 1.0,
+              "n": 45
+            },
+            "Telnet Brute Force": {
+              "p": 1.0,
+              "r": 1.0,
+              "f1": 1.0,
+              "n": 51
+            }
+          },
+          "fold": 1,
+          "n_train": 384,
+          "n_val": 96,
+          "retained_features": [
+            "duration_s",
+            "rate_pps",
+            "top_port",
+            "fanout_HIGH",
+            "probe_HIGH",
+            "data_HIGH",
+            "ports_FEW",
+            "ports_MANY",
+            "top_port_is_23",
+            "top_port_is_2323"
+          ]
+        },
+        {
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "per_class": {
+            "TCP Scan": {
+              "p": 1.0,
+              "r": 1.0,
+              "f1": 1.0,
+              "n": 47
+            },
+            "Telnet Brute Force": {
+              "p": 1.0,
+              "r": 1.0,
+              "f1": 1.0,
+              "n": 49
+            }
+          },
+          "fold": 2,
+          "n_train": 384,
+          "n_val": 96,
+          "retained_features": [
+            "duration_s",
+            "rate_pps",
+            "fanout_HIGH",
+            "probe_HIGH",
+            "data_HIGH",
+            "ports_FEW",
+            "ports_MANY",
+            "top_port_is_23",
+            "top_port_is_2323"
+          ]
+        },
+        {
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "per_class": {
+            "TCP Scan": {
+              "p": 1.0,
+              "r": 1.0,
+              "f1": 1.0,
+              "n": 51
+            },
+            "Telnet Brute Force": {
+              "p": 1.0,
+              "r": 1.0,
+              "f1": 1.0,
+              "n": 45
+            }
+          },
+          "fold": 3,
+          "n_train": 384,
+          "n_val": 96,
+          "retained_features": [
+            "duration_s",
+            "rate_pps",
+            "fanout_HIGH",
+            "probe_HIGH",
+            "data_HIGH",
+            "ports_FEW",
+            "ports_MANY",
+            "top_port_is_23",
+            "top_port_is_2323"
+          ]
+        },
+        {
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "per_class": {
+            "TCP Scan": {
+              "p": 1.0,
+              "r": 1.0,
+              "f1": 1.0,
+              "n": 49
+            },
+            "Telnet Brute Force": {
+              "p": 1.0,
+              "r": 1.0,
+              "f1": 1.0,
+              "n": 47
+            }
+          },
+          "fold": 4,
+          "n_train": 384,
+          "n_val": 96,
+          "retained_features": [
+            "duration_s",
+            "rate_pps",
+            "top_port",
+            "fanout_HIGH",
+            "probe_HIGH",
+            "data_HIGH",
+            "ports_FEW",
+            "ports_MANY",
+            "top_port_is_23",
+            "top_port_is_2323"
+          ]
+        },
+        {
+          "macro_f1": 1.0,
+          "balanced_accuracy": 1.0,
+          "mcc": 1.0,
+          "per_class": {
+            "TCP Scan": {
+              "p": 1.0,
+              "r": 1.0,
+              "f1": 1.0,
+              "n": 48
+            },
+            "Telnet Brute Force": {
+              "p": 1.0,
+              "r": 1.0,
+              "f1": 1.0,
+              "n": 48
+            }
+          },
+          "fold": 5,
+          "n_train": 384,
+          "n_val": 96,
+          "retained_features": [
+            "duration_s",
+            "rate_pps",
+            "top_port",
+            "fanout_HIGH",
+            "probe_HIGH",
+            "data_HIGH",
+            "ports_FEW",
+            "ports_MANY",
+            "top_port_is_23",
+            "top_port_is_2323"
+          ]
+        }
+      ],
+      "mean_macro_f1": 1.0,
+      "sd_macro_f1": 0.0,
+      "mean_balanced_accuracy": 1.0,
+      "mean_mcc": 1.0,
+      "mean_per_class_recall": {
+        "TCP Scan": 1.0,
+        "Telnet Brute Force": 1.0
+      },
+      "worst_mean_class_recall": 1.0
+    },
+    "candidates": [
+      {
+        "params": {
+          "var_smoothing": 0.001
+        },
+        "folds": [
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              }
+            },
+            "fold": 1,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              }
+            },
+            "fold": 2,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              }
+            },
+            "fold": 3,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              }
+            },
+            "fold": 4,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              }
+            },
+            "fold": 5,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          }
+        ],
+        "mean_macro_f1": 1.0,
+        "sd_macro_f1": 0.0,
+        "mean_balanced_accuracy": 1.0,
+        "mean_mcc": 1.0,
+        "mean_per_class_recall": {
+          "TCP Scan": 1.0,
+          "Telnet Brute Force": 1.0
+        },
+        "worst_mean_class_recall": 1.0
+      },
+      {
+        "params": {
+          "var_smoothing": 0.0001
+        },
+        "folds": [
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              }
+            },
+            "fold": 1,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              }
+            },
+            "fold": 2,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              }
+            },
+            "fold": 3,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              }
+            },
+            "fold": 4,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              }
+            },
+            "fold": 5,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          }
+        ],
+        "mean_macro_f1": 1.0,
+        "sd_macro_f1": 0.0,
+        "mean_balanced_accuracy": 1.0,
+        "mean_mcc": 1.0,
+        "mean_per_class_recall": {
+          "TCP Scan": 1.0,
+          "Telnet Brute Force": 1.0
+        },
+        "worst_mean_class_recall": 1.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-05
+        },
+        "folds": [
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              }
+            },
+            "fold": 1,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              }
+            },
+            "fold": 2,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              }
+            },
+            "fold": 3,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              }
+            },
+            "fold": 4,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              }
+            },
+            "fold": 5,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          }
+        ],
+        "mean_macro_f1": 1.0,
+        "sd_macro_f1": 0.0,
+        "mean_balanced_accuracy": 1.0,
+        "mean_mcc": 1.0,
+        "mean_per_class_recall": {
+          "TCP Scan": 1.0,
+          "Telnet Brute Force": 1.0
+        },
+        "worst_mean_class_recall": 1.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-06
+        },
+        "folds": [
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              }
+            },
+            "fold": 1,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              }
+            },
+            "fold": 2,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              }
+            },
+            "fold": 3,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              }
+            },
+            "fold": 4,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              }
+            },
+            "fold": 5,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          }
+        ],
+        "mean_macro_f1": 1.0,
+        "sd_macro_f1": 0.0,
+        "mean_balanced_accuracy": 1.0,
+        "mean_mcc": 1.0,
+        "mean_per_class_recall": {
+          "TCP Scan": 1.0,
+          "Telnet Brute Force": 1.0
+        },
+        "worst_mean_class_recall": 1.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-07
+        },
+        "folds": [
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              }
+            },
+            "fold": 1,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              }
+            },
+            "fold": 2,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              }
+            },
+            "fold": 3,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              }
+            },
+            "fold": 4,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              }
+            },
+            "fold": 5,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          }
+        ],
+        "mean_macro_f1": 1.0,
+        "sd_macro_f1": 0.0,
+        "mean_balanced_accuracy": 1.0,
+        "mean_mcc": 1.0,
+        "mean_per_class_recall": {
+          "TCP Scan": 1.0,
+          "Telnet Brute Force": 1.0
+        },
+        "worst_mean_class_recall": 1.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-08
+        },
+        "folds": [
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              }
+            },
+            "fold": 1,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              }
+            },
+            "fold": 2,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              }
+            },
+            "fold": 3,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              }
+            },
+            "fold": 4,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              }
+            },
+            "fold": 5,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          }
+        ],
+        "mean_macro_f1": 1.0,
+        "sd_macro_f1": 0.0,
+        "mean_balanced_accuracy": 1.0,
+        "mean_mcc": 1.0,
+        "mean_per_class_recall": {
+          "TCP Scan": 1.0,
+          "Telnet Brute Force": 1.0
+        },
+        "worst_mean_class_recall": 1.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-09
+        },
+        "folds": [
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              }
+            },
+            "fold": 1,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              }
+            },
+            "fold": 2,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              }
+            },
+            "fold": 3,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              }
+            },
+            "fold": 4,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              }
+            },
+            "fold": 5,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          }
+        ],
+        "mean_macro_f1": 1.0,
+        "sd_macro_f1": 0.0,
+        "mean_balanced_accuracy": 1.0,
+        "mean_mcc": 1.0,
+        "mean_per_class_recall": {
+          "TCP Scan": 1.0,
+          "Telnet Brute Force": 1.0
+        },
+        "worst_mean_class_recall": 1.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-10
+        },
+        "folds": [
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              }
+            },
+            "fold": 1,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              }
+            },
+            "fold": 2,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              }
+            },
+            "fold": 3,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              }
+            },
+            "fold": 4,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              }
+            },
+            "fold": 5,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          }
+        ],
+        "mean_macro_f1": 1.0,
+        "sd_macro_f1": 0.0,
+        "mean_balanced_accuracy": 1.0,
+        "mean_mcc": 1.0,
+        "mean_per_class_recall": {
+          "TCP Scan": 1.0,
+          "Telnet Brute Force": 1.0
+        },
+        "worst_mean_class_recall": 1.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-11
+        },
+        "folds": [
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              }
+            },
+            "fold": 1,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              }
+            },
+            "fold": 2,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              }
+            },
+            "fold": 3,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              }
+            },
+            "fold": 4,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              }
+            },
+            "fold": 5,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          }
+        ],
+        "mean_macro_f1": 1.0,
+        "sd_macro_f1": 0.0,
+        "mean_balanced_accuracy": 1.0,
+        "mean_mcc": 1.0,
+        "mean_per_class_recall": {
+          "TCP Scan": 1.0,
+          "Telnet Brute Force": 1.0
+        },
+        "worst_mean_class_recall": 1.0
+      },
+      {
+        "params": {
+          "var_smoothing": 1e-12
+        },
+        "folds": [
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              }
+            },
+            "fold": 1,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              }
+            },
+            "fold": 2,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 51
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 45
+              }
+            },
+            "fold": 3,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 49
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 47
+              }
+            },
+            "fold": 4,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          },
+          {
+            "macro_f1": 1.0,
+            "balanced_accuracy": 1.0,
+            "mcc": 1.0,
+            "per_class": {
+              "TCP Scan": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              },
+              "Telnet Brute Force": {
+                "p": 1.0,
+                "r": 1.0,
+                "f1": 1.0,
+                "n": 48
+              }
+            },
+            "fold": 5,
+            "n_train": 384,
+            "n_val": 96,
+            "retained_features": [
+              "duration_s",
+              "rate_pps",
+              "top_port",
+              "fanout_HIGH",
+              "probe_HIGH",
+              "data_HIGH",
+              "ports_FEW",
+              "ports_MANY",
+              "top_port_is_23",
+              "top_port_is_2323"
+            ]
+          }
+        ],
+        "mean_macro_f1": 1.0,
+        "sd_macro_f1": 0.0,
+        "mean_balanced_accuracy": 1.0,
+        "mean_mcc": 1.0,
+        "mean_per_class_recall": {
+          "TCP Scan": 1.0,
+          "Telnet Brute Force": 1.0
+        },
+        "worst_mean_class_recall": 1.0
+      }
+    ],
+    "final_deduplication": {
+      "input_rows": 480,
+      "unique_rows": 480,
+      "duplicate_copies_removed": 0,
+      "contents_repeated_across_campaigns": 0
+    }
+  }
+}

@@ -1,0 +1,2753 @@
+{
+  "coap_gb": {
+    "pearson_threshold": 0.3,
+    "vif_threshold": 5.0,
+    "classes": [
+      "Benign",
+      "CoAP Amplification",
+      "Other"
+    ],
+    "candidate_count": 62,
+    "dropped_constant": [
+      "direction_other_n",
+      "has_coap_marker__missing",
+      "flow_truncated__missing",
+      "visible_packet_n__missing",
+      "visible_line_n__missing",
+      "visible_burst_line_n__missing",
+      "visible_duration_s__missing",
+      "visible_rate_pps__missing",
+      "req_n__missing",
+      "resp_n__missing",
+      "req_into_5683_n__missing",
+      "resp_into_5683_n__missing",
+      "resp_from_5683_n__missing",
+      "direction_other_n__missing",
+      "resp_minus_req__missing",
+      "resp_to_req__missing",
+      "resp_into_5683_share__missing",
+      "resp_from_5683_share__missing",
+      "req_into_5683_share__missing",
+      "one_sided_resp__missing",
+      "request_client_n__missing",
+      "visible_src_host_n__missing",
+      "visible_dst_host_n__missing",
+      "visible_src_port_n__missing",
+      "visible_dst_port_n__missing",
+      "burst_max__missing",
+      "burst_mean__missing",
+      "burst_packet_share__missing",
+      "len_min__missing",
+      "len_mean__missing",
+      "len_std__missing",
+      "len_max__missing"
+    ],
+    "pearson": {
+      "has_coap_marker": {
+        "Benign": 0.27120012,
+        "CoAP Amplification": 0.44631827,
+        "Other": -0.97945167
+      },
+      "flow_truncated": {
+        "Benign": 0.14798804,
+        "CoAP Amplification": 0.04435066,
+        "Other": -0.254768
+      },
+      "visible_packet_n": {
+        "Benign": -0.05531049,
+        "CoAP Amplification": -0.09089682,
+        "Other": 0.19957593
+      },
+      "visible_line_n": {
+        "Benign": 0.0214226,
+        "CoAP Amplification": 0.10342403,
+        "Other": -0.17308657
+      },
+      "visible_burst_line_n": {
+        "Benign": -0.18957887,
+        "CoAP Amplification": 0.1626346,
+        "Other": 0.01823137
+      },
+      "visible_duration_s": {
+        "Benign": -0.21644588,
+        "CoAP Amplification": 0.3645178,
+        "Other": -0.23029311
+      },
+      "visible_rate_pps": {
+        "Benign": -0.05527124,
+        "CoAP Amplification": -0.09105601,
+        "Other": 0.19974838
+      },
+      "req_n": {
+        "Benign": 0.7906028,
+        "CoAP Amplification": -0.53993156,
+        "Other": -0.27022981
+      },
+      "resp_n": {
+        "Benign": -0.27038027,
+        "CoAP Amplification": 0.67689401,
+        "Other": -0.59875717
+      },
+      "req_into_5683_n": {
+        "Benign": 0.7906028,
+        "CoAP Amplification": -0.53993156,
+        "Other": -0.27022981
+      },
+      "resp_into_5683_n": {
+        "Benign": -0.61898834,
+        "CoAP Amplification": 0.84889897,
+        "Other": -0.38682779
+      },
+      "resp_from_5683_n": {
+        "Benign": -0.02279149,
+        "CoAP Amplification": 0.35253749,
+        "Other": -0.46536472
+      },
+      "resp_minus_req": {
+        "Benign": -0.62081684,
+        "CoAP Amplification": 0.84898892,
+        "Other": -0.38457568
+      },
+      "resp_to_req": {
+        "Benign": -0.55091079,
+        "CoAP Amplification": 0.75532297,
+        "Other": -0.34398542
+      },
+      "resp_into_5683_share": {
+        "Benign": -0.70425325,
+        "CoAP Amplification": 0.96583381,
+        "Other": -0.44011286
+      },
+      "resp_from_5683_share": {
+        "Benign": -0.08783109,
+        "CoAP Amplification": 0.48462152,
+        "Other": -0.56622914
+      },
+      "req_into_5683_share": {
+        "Benign": 0.95824155,
+        "CoAP Amplification": -0.66982285,
+        "Other": -0.30589888
+      },
+      "one_sided_resp": {
+        "Benign": -0.62035913,
+        "CoAP Amplification": 0.85077893,
+        "Other": -0.38768445
+      },
+      "request_client_n": {
+        "Benign": 0.64756557,
+        "CoAP Amplification": -0.45084434,
+        "Other": -0.20926643
+      },
+      "visible_src_host_n": {
+        "Benign": -0.26043586,
+        "CoAP Amplification": 0.33359628,
+        "Other": -0.12965566
+      },
+      "visible_dst_host_n": {
+        "Benign": 0.07944664,
+        "CoAP Amplification": -0.22672816,
+        "Other": 0.21501785
+      },
+      "visible_src_port_n": {
+        "Benign": 0.34682317,
+        "CoAP Amplification": -0.44130912,
+        "Other": 0.16853186
+      },
+      "visible_dst_port_n": {
+        "Benign": 0.39284859,
+        "CoAP Amplification": -0.4868968,
+        "Other": 0.17267614
+      },
+      "burst_max": {
+        "Benign": -0.05532472,
+        "CoAP Amplification": -0.09101975,
+        "Other": 0.19976704
+      },
+      "burst_mean": {
+        "Benign": -0.05532403,
+        "CoAP Amplification": -0.09104499,
+        "Other": 0.19980157
+      },
+      "burst_packet_share": {
+        "Benign": -0.10891312,
+        "CoAP Amplification": -0.03186541,
+        "Other": 0.18641077
+      },
+      "len_min": {
+        "Benign": -0.43233332,
+        "CoAP Amplification": 0.34550525,
+        "Other": 0.07721607
+      },
+      "len_mean": {
+        "Benign": -0.71878148,
+        "CoAP Amplification": 0.87366634,
+        "Other": -0.29179982
+      },
+      "len_std": {
+        "Benign": -0.73006928,
+        "CoAP Amplification": 0.98292588,
+        "Other": -0.43053256
+      },
+      "len_max": {
+        "Benign": -0.75935244,
+        "CoAP Amplification": 0.98521185,
+        "Other": -0.39565265
+      }
+    },
+    "relevance_max_abs": {
+      "has_coap_marker": 0.97945167,
+      "flow_truncated": 0.254768,
+      "visible_packet_n": 0.19957593,
+      "visible_line_n": 0.17308657,
+      "visible_burst_line_n": 0.18957887,
+      "visible_duration_s": 0.3645178,
+      "visible_rate_pps": 0.19974838,
+      "req_n": 0.7906028,
+      "resp_n": 0.67689401,
+      "req_into_5683_n": 0.7906028,
+      "resp_into_5683_n": 0.84889897,
+      "resp_from_5683_n": 0.46536472,
+      "resp_minus_req": 0.84898892,
+      "resp_to_req": 0.75532297,
+      "resp_into_5683_share": 0.96583381,
+      "resp_from_5683_share": 0.56622914,
+      "req_into_5683_share": 0.95824155,
+      "one_sided_resp": 0.85077893,
+      "request_client_n": 0.64756557,
+      "visible_src_host_n": 0.33359628,
+      "visible_dst_host_n": 0.22672816,
+      "visible_src_port_n": 0.44130912,
+      "visible_dst_port_n": 0.4868968,
+      "burst_max": 0.19976704,
+      "burst_mean": 0.19980157,
+      "burst_packet_share": 0.18641077,
+      "len_min": 0.43233332,
+      "len_mean": 0.87366634,
+      "len_std": 0.98292588,
+      "len_max": 0.98521185
+    },
+    "dropped_pearson": [
+      "flow_truncated",
+      "visible_packet_n",
+      "visible_line_n",
+      "visible_burst_line_n",
+      "visible_rate_pps",
+      "visible_dst_host_n",
+      "burst_max",
+      "burst_mean",
+      "burst_packet_share"
+    ],
+    "vif_removals": [
+      {
+        "feature": "resp_n",
+        "vif": null,
+        "max_abs_pearson": 0.67689401
+      },
+      {
+        "feature": "req_into_5683_n",
+        "vif": null,
+        "max_abs_pearson": 0.7906028
+      },
+      {
+        "feature": "resp_into_5683_n",
+        "vif": 2941.078178716988,
+        "max_abs_pearson": 0.84889897
+      },
+      {
+        "feature": "resp_minus_req",
+        "vif": 598.9619725690375,
+        "max_abs_pearson": 0.84898892
+      },
+      {
+        "feature": "resp_to_req",
+        "vif": 229.4863330436703,
+        "max_abs_pearson": 0.75532297
+      },
+      {
+        "feature": "resp_into_5683_share",
+        "vif": 152.5303225797456,
+        "max_abs_pearson": 0.96583381
+      },
+      {
+        "feature": "len_std",
+        "vif": 115.23154859798427,
+        "max_abs_pearson": 0.98292588
+      },
+      {
+        "feature": "req_into_5683_share",
+        "vif": 32.709140629111374,
+        "max_abs_pearson": 0.95824155
+      },
+      {
+        "feature": "len_mean",
+        "vif": 14.957860450410298,
+        "max_abs_pearson": 0.87366634
+      },
+      {
+        "feature": "visible_dst_port_n",
+        "vif": 10.670896842430894,
+        "max_abs_pearson": 0.4868968
+      },
+      {
+        "feature": "req_n",
+        "vif": 6.975018024356393,
+        "max_abs_pearson": 0.7906028
+      },
+      {
+        "feature": "one_sided_resp",
+        "vif": 5.079605115227616,
+        "max_abs_pearson": 0.85077893
+      }
+    ],
+    "retained": [
+      "has_coap_marker",
+      "visible_duration_s",
+      "resp_from_5683_n",
+      "resp_from_5683_share",
+      "request_client_n",
+      "visible_src_host_n",
+      "visible_src_port_n",
+      "len_min",
+      "len_max"
+    ],
+    "retained_work_indices": [
+      0,
+      5,
+      11,
+      16,
+      19,
+      20,
+      22,
+      27,
+      30
+    ],
+    "final_vif": {
+      "has_coap_marker": 2.3328092597467296,
+      "visible_duration_s": 1.495973627260138,
+      "resp_from_5683_n": 3.6253565900302567,
+      "resp_from_5683_share": 3.526344244829896,
+      "request_client_n": 3.232053835635476,
+      "visible_src_host_n": 1.7814954144496185,
+      "visible_src_port_n": 2.4356610690670584,
+      "len_min": 1.4999664813677551,
+      "len_max": 2.6717263037286405
+    }
+  },
+  "coap_nb": {
+    "pearson_threshold": 0.3,
+    "vif_threshold": 5.0,
+    "classes": [
+      "Benign",
+      "CoAP Amplification",
+      "Other"
+    ],
+    "candidate_count": 62,
+    "dropped_constant": [
+      "direction_other_n",
+      "has_coap_marker__missing",
+      "flow_truncated__missing",
+      "visible_packet_n__missing",
+      "visible_line_n__missing",
+      "visible_burst_line_n__missing",
+      "visible_duration_s__missing",
+      "visible_rate_pps__missing",
+      "req_n__missing",
+      "resp_n__missing",
+      "req_into_5683_n__missing",
+      "resp_into_5683_n__missing",
+      "resp_from_5683_n__missing",
+      "direction_other_n__missing",
+      "resp_minus_req__missing",
+      "resp_to_req__missing",
+      "resp_into_5683_share__missing",
+      "resp_from_5683_share__missing",
+      "req_into_5683_share__missing",
+      "one_sided_resp__missing",
+      "request_client_n__missing",
+      "visible_src_host_n__missing",
+      "visible_dst_host_n__missing",
+      "visible_src_port_n__missing",
+      "visible_dst_port_n__missing",
+      "burst_max__missing",
+      "burst_mean__missing",
+      "burst_packet_share__missing",
+      "len_min__missing",
+      "len_mean__missing",
+      "len_std__missing",
+      "len_max__missing"
+    ],
+    "pearson": {
+      "has_coap_marker": {
+        "Benign": 0.27120012,
+        "CoAP Amplification": 0.44631827,
+        "Other": -0.97945167
+      },
+      "flow_truncated": {
+        "Benign": 0.14798804,
+        "CoAP Amplification": 0.04435066,
+        "Other": -0.254768
+      },
+      "visible_packet_n": {
+        "Benign": -0.05531049,
+        "CoAP Amplification": -0.09089682,
+        "Other": 0.19957593
+      },
+      "visible_line_n": {
+        "Benign": 0.0214226,
+        "CoAP Amplification": 0.10342403,
+        "Other": -0.17308657
+      },
+      "visible_burst_line_n": {
+        "Benign": -0.18957887,
+        "CoAP Amplification": 0.1626346,
+        "Other": 0.01823137
+      },
+      "visible_duration_s": {
+        "Benign": -0.21644588,
+        "CoAP Amplification": 0.3645178,
+        "Other": -0.23029311
+      },
+      "visible_rate_pps": {
+        "Benign": -0.05527124,
+        "CoAP Amplification": -0.09105601,
+        "Other": 0.19974838
+      },
+      "req_n": {
+        "Benign": 0.7906028,
+        "CoAP Amplification": -0.53993156,
+        "Other": -0.27022981
+      },
+      "resp_n": {
+        "Benign": -0.27038027,
+        "CoAP Amplification": 0.67689401,
+        "Other": -0.59875717
+      },
+      "req_into_5683_n": {
+        "Benign": 0.7906028,
+        "CoAP Amplification": -0.53993156,
+        "Other": -0.27022981
+      },
+      "resp_into_5683_n": {
+        "Benign": -0.61898834,
+        "CoAP Amplification": 0.84889897,
+        "Other": -0.38682779
+      },
+      "resp_from_5683_n": {
+        "Benign": -0.02279149,
+        "CoAP Amplification": 0.35253749,
+        "Other": -0.46536472
+      },
+      "resp_minus_req": {
+        "Benign": -0.62081684,
+        "CoAP Amplification": 0.84898892,
+        "Other": -0.38457568
+      },
+      "resp_to_req": {
+        "Benign": -0.55091079,
+        "CoAP Amplification": 0.75532297,
+        "Other": -0.34398542
+      },
+      "resp_into_5683_share": {
+        "Benign": -0.70425325,
+        "CoAP Amplification": 0.96583381,
+        "Other": -0.44011286
+      },
+      "resp_from_5683_share": {
+        "Benign": -0.08783109,
+        "CoAP Amplification": 0.48462152,
+        "Other": -0.56622914
+      },
+      "req_into_5683_share": {
+        "Benign": 0.95824155,
+        "CoAP Amplification": -0.66982285,
+        "Other": -0.30589888
+      },
+      "one_sided_resp": {
+        "Benign": -0.62035913,
+        "CoAP Amplification": 0.85077893,
+        "Other": -0.38768445
+      },
+      "request_client_n": {
+        "Benign": 0.64756557,
+        "CoAP Amplification": -0.45084434,
+        "Other": -0.20926643
+      },
+      "visible_src_host_n": {
+        "Benign": -0.26043586,
+        "CoAP Amplification": 0.33359628,
+        "Other": -0.12965566
+      },
+      "visible_dst_host_n": {
+        "Benign": 0.07944664,
+        "CoAP Amplification": -0.22672816,
+        "Other": 0.21501785
+      },
+      "visible_src_port_n": {
+        "Benign": 0.34682317,
+        "CoAP Amplification": -0.44130912,
+        "Other": 0.16853186
+      },
+      "visible_dst_port_n": {
+        "Benign": 0.39284859,
+        "CoAP Amplification": -0.4868968,
+        "Other": 0.17267614
+      },
+      "burst_max": {
+        "Benign": -0.05532472,
+        "CoAP Amplification": -0.09101975,
+        "Other": 0.19976704
+      },
+      "burst_mean": {
+        "Benign": -0.05532403,
+        "CoAP Amplification": -0.09104499,
+        "Other": 0.19980157
+      },
+      "burst_packet_share": {
+        "Benign": -0.10891312,
+        "CoAP Amplification": -0.03186541,
+        "Other": 0.18641077
+      },
+      "len_min": {
+        "Benign": -0.43233332,
+        "CoAP Amplification": 0.34550525,
+        "Other": 0.07721607
+      },
+      "len_mean": {
+        "Benign": -0.71878148,
+        "CoAP Amplification": 0.87366634,
+        "Other": -0.29179982
+      },
+      "len_std": {
+        "Benign": -0.73006928,
+        "CoAP Amplification": 0.98292588,
+        "Other": -0.43053256
+      },
+      "len_max": {
+        "Benign": -0.75935244,
+        "CoAP Amplification": 0.98521185,
+        "Other": -0.39565265
+      }
+    },
+    "relevance_max_abs": {
+      "has_coap_marker": 0.97945167,
+      "flow_truncated": 0.254768,
+      "visible_packet_n": 0.19957593,
+      "visible_line_n": 0.17308657,
+      "visible_burst_line_n": 0.18957887,
+      "visible_duration_s": 0.3645178,
+      "visible_rate_pps": 0.19974838,
+      "req_n": 0.7906028,
+      "resp_n": 0.67689401,
+      "req_into_5683_n": 0.7906028,
+      "resp_into_5683_n": 0.84889897,
+      "resp_from_5683_n": 0.46536472,
+      "resp_minus_req": 0.84898892,
+      "resp_to_req": 0.75532297,
+      "resp_into_5683_share": 0.96583381,
+      "resp_from_5683_share": 0.56622914,
+      "req_into_5683_share": 0.95824155,
+      "one_sided_resp": 0.85077893,
+      "request_client_n": 0.64756557,
+      "visible_src_host_n": 0.33359628,
+      "visible_dst_host_n": 0.22672816,
+      "visible_src_port_n": 0.44130912,
+      "visible_dst_port_n": 0.4868968,
+      "burst_max": 0.19976704,
+      "burst_mean": 0.19980157,
+      "burst_packet_share": 0.18641077,
+      "len_min": 0.43233332,
+      "len_mean": 0.87366634,
+      "len_std": 0.98292588,
+      "len_max": 0.98521185
+    },
+    "dropped_pearson": [
+      "flow_truncated",
+      "visible_packet_n",
+      "visible_line_n",
+      "visible_burst_line_n",
+      "visible_rate_pps",
+      "visible_dst_host_n",
+      "burst_max",
+      "burst_mean",
+      "burst_packet_share"
+    ],
+    "vif_removals": [
+      {
+        "feature": "resp_n",
+        "vif": null,
+        "max_abs_pearson": 0.67689401
+      },
+      {
+        "feature": "req_into_5683_n",
+        "vif": null,
+        "max_abs_pearson": 0.7906028
+      },
+      {
+        "feature": "resp_into_5683_n",
+        "vif": 2941.078178716988,
+        "max_abs_pearson": 0.84889897
+      },
+      {
+        "feature": "resp_minus_req",
+        "vif": 598.9619725690375,
+        "max_abs_pearson": 0.84898892
+      },
+      {
+        "feature": "resp_to_req",
+        "vif": 229.4863330436703,
+        "max_abs_pearson": 0.75532297
+      },
+      {
+        "feature": "resp_into_5683_share",
+        "vif": 152.5303225797456,
+        "max_abs_pearson": 0.96583381
+      },
+      {
+        "feature": "len_std",
+        "vif": 115.23154859798427,
+        "max_abs_pearson": 0.98292588
+      },
+      {
+        "feature": "req_into_5683_share",
+        "vif": 32.709140629111374,
+        "max_abs_pearson": 0.95824155
+      },
+      {
+        "feature": "len_mean",
+        "vif": 14.957860450410298,
+        "max_abs_pearson": 0.87366634
+      },
+      {
+        "feature": "visible_dst_port_n",
+        "vif": 10.670896842430894,
+        "max_abs_pearson": 0.4868968
+      },
+      {
+        "feature": "req_n",
+        "vif": 6.975018024356393,
+        "max_abs_pearson": 0.7906028
+      },
+      {
+        "feature": "one_sided_resp",
+        "vif": 5.079605115227616,
+        "max_abs_pearson": 0.85077893
+      }
+    ],
+    "retained": [
+      "has_coap_marker",
+      "visible_duration_s",
+      "resp_from_5683_n",
+      "resp_from_5683_share",
+      "request_client_n",
+      "visible_src_host_n",
+      "visible_src_port_n",
+      "len_min",
+      "len_max"
+    ],
+    "retained_work_indices": [
+      0,
+      5,
+      11,
+      16,
+      19,
+      20,
+      22,
+      27,
+      30
+    ],
+    "final_vif": {
+      "has_coap_marker": 2.3328092597467296,
+      "visible_duration_s": 1.495973627260138,
+      "resp_from_5683_n": 3.6253565900302567,
+      "resp_from_5683_share": 3.526344244829896,
+      "request_client_n": 3.232053835635476,
+      "visible_src_host_n": 1.7814954144496185,
+      "visible_src_port_n": 2.4356610690670584,
+      "len_min": 1.4999664813677551,
+      "len_max": 2.6717263037286405
+    }
+  },
+  "coap_rf": {
+    "pearson_threshold": 0.3,
+    "vif_threshold": 5.0,
+    "classes": [
+      "Benign",
+      "CoAP Amplification",
+      "Other"
+    ],
+    "candidate_count": 62,
+    "dropped_constant": [
+      "direction_other_n",
+      "has_coap_marker__missing",
+      "flow_truncated__missing",
+      "visible_packet_n__missing",
+      "visible_line_n__missing",
+      "visible_burst_line_n__missing",
+      "visible_duration_s__missing",
+      "visible_rate_pps__missing",
+      "req_n__missing",
+      "resp_n__missing",
+      "req_into_5683_n__missing",
+      "resp_into_5683_n__missing",
+      "resp_from_5683_n__missing",
+      "direction_other_n__missing",
+      "resp_minus_req__missing",
+      "resp_to_req__missing",
+      "resp_into_5683_share__missing",
+      "resp_from_5683_share__missing",
+      "req_into_5683_share__missing",
+      "one_sided_resp__missing",
+      "request_client_n__missing",
+      "visible_src_host_n__missing",
+      "visible_dst_host_n__missing",
+      "visible_src_port_n__missing",
+      "visible_dst_port_n__missing",
+      "burst_max__missing",
+      "burst_mean__missing",
+      "burst_packet_share__missing",
+      "len_min__missing",
+      "len_mean__missing",
+      "len_std__missing",
+      "len_max__missing"
+    ],
+    "pearson": {
+      "has_coap_marker": {
+        "Benign": 0.27120012,
+        "CoAP Amplification": 0.44631827,
+        "Other": -0.97945167
+      },
+      "flow_truncated": {
+        "Benign": 0.14798804,
+        "CoAP Amplification": 0.04435066,
+        "Other": -0.254768
+      },
+      "visible_packet_n": {
+        "Benign": -0.05531049,
+        "CoAP Amplification": -0.09089682,
+        "Other": 0.19957593
+      },
+      "visible_line_n": {
+        "Benign": 0.0214226,
+        "CoAP Amplification": 0.10342403,
+        "Other": -0.17308657
+      },
+      "visible_burst_line_n": {
+        "Benign": -0.18957887,
+        "CoAP Amplification": 0.1626346,
+        "Other": 0.01823137
+      },
+      "visible_duration_s": {
+        "Benign": -0.21644588,
+        "CoAP Amplification": 0.3645178,
+        "Other": -0.23029311
+      },
+      "visible_rate_pps": {
+        "Benign": -0.05527124,
+        "CoAP Amplification": -0.09105601,
+        "Other": 0.19974838
+      },
+      "req_n": {
+        "Benign": 0.7906028,
+        "CoAP Amplification": -0.53993156,
+        "Other": -0.27022981
+      },
+      "resp_n": {
+        "Benign": -0.27038027,
+        "CoAP Amplification": 0.67689401,
+        "Other": -0.59875717
+      },
+      "req_into_5683_n": {
+        "Benign": 0.7906028,
+        "CoAP Amplification": -0.53993156,
+        "Other": -0.27022981
+      },
+      "resp_into_5683_n": {
+        "Benign": -0.61898834,
+        "CoAP Amplification": 0.84889897,
+        "Other": -0.38682779
+      },
+      "resp_from_5683_n": {
+        "Benign": -0.02279149,
+        "CoAP Amplification": 0.35253749,
+        "Other": -0.46536472
+      },
+      "resp_minus_req": {
+        "Benign": -0.62081684,
+        "CoAP Amplification": 0.84898892,
+        "Other": -0.38457568
+      },
+      "resp_to_req": {
+        "Benign": -0.55091079,
+        "CoAP Amplification": 0.75532297,
+        "Other": -0.34398542
+      },
+      "resp_into_5683_share": {
+        "Benign": -0.70425325,
+        "CoAP Amplification": 0.96583381,
+        "Other": -0.44011286
+      },
+      "resp_from_5683_share": {
+        "Benign": -0.08783109,
+        "CoAP Amplification": 0.48462152,
+        "Other": -0.56622914
+      },
+      "req_into_5683_share": {
+        "Benign": 0.95824155,
+        "CoAP Amplification": -0.66982285,
+        "Other": -0.30589888
+      },
+      "one_sided_resp": {
+        "Benign": -0.62035913,
+        "CoAP Amplification": 0.85077893,
+        "Other": -0.38768445
+      },
+      "request_client_n": {
+        "Benign": 0.64756557,
+        "CoAP Amplification": -0.45084434,
+        "Other": -0.20926643
+      },
+      "visible_src_host_n": {
+        "Benign": -0.26043586,
+        "CoAP Amplification": 0.33359628,
+        "Other": -0.12965566
+      },
+      "visible_dst_host_n": {
+        "Benign": 0.07944664,
+        "CoAP Amplification": -0.22672816,
+        "Other": 0.21501785
+      },
+      "visible_src_port_n": {
+        "Benign": 0.34682317,
+        "CoAP Amplification": -0.44130912,
+        "Other": 0.16853186
+      },
+      "visible_dst_port_n": {
+        "Benign": 0.39284859,
+        "CoAP Amplification": -0.4868968,
+        "Other": 0.17267614
+      },
+      "burst_max": {
+        "Benign": -0.05532472,
+        "CoAP Amplification": -0.09101975,
+        "Other": 0.19976704
+      },
+      "burst_mean": {
+        "Benign": -0.05532403,
+        "CoAP Amplification": -0.09104499,
+        "Other": 0.19980157
+      },
+      "burst_packet_share": {
+        "Benign": -0.10891312,
+        "CoAP Amplification": -0.03186541,
+        "Other": 0.18641077
+      },
+      "len_min": {
+        "Benign": -0.43233332,
+        "CoAP Amplification": 0.34550525,
+        "Other": 0.07721607
+      },
+      "len_mean": {
+        "Benign": -0.71878148,
+        "CoAP Amplification": 0.87366634,
+        "Other": -0.29179982
+      },
+      "len_std": {
+        "Benign": -0.73006928,
+        "CoAP Amplification": 0.98292588,
+        "Other": -0.43053256
+      },
+      "len_max": {
+        "Benign": -0.75935244,
+        "CoAP Amplification": 0.98521185,
+        "Other": -0.39565265
+      }
+    },
+    "relevance_max_abs": {
+      "has_coap_marker": 0.97945167,
+      "flow_truncated": 0.254768,
+      "visible_packet_n": 0.19957593,
+      "visible_line_n": 0.17308657,
+      "visible_burst_line_n": 0.18957887,
+      "visible_duration_s": 0.3645178,
+      "visible_rate_pps": 0.19974838,
+      "req_n": 0.7906028,
+      "resp_n": 0.67689401,
+      "req_into_5683_n": 0.7906028,
+      "resp_into_5683_n": 0.84889897,
+      "resp_from_5683_n": 0.46536472,
+      "resp_minus_req": 0.84898892,
+      "resp_to_req": 0.75532297,
+      "resp_into_5683_share": 0.96583381,
+      "resp_from_5683_share": 0.56622914,
+      "req_into_5683_share": 0.95824155,
+      "one_sided_resp": 0.85077893,
+      "request_client_n": 0.64756557,
+      "visible_src_host_n": 0.33359628,
+      "visible_dst_host_n": 0.22672816,
+      "visible_src_port_n": 0.44130912,
+      "visible_dst_port_n": 0.4868968,
+      "burst_max": 0.19976704,
+      "burst_mean": 0.19980157,
+      "burst_packet_share": 0.18641077,
+      "len_min": 0.43233332,
+      "len_mean": 0.87366634,
+      "len_std": 0.98292588,
+      "len_max": 0.98521185
+    },
+    "dropped_pearson": [
+      "flow_truncated",
+      "visible_packet_n",
+      "visible_line_n",
+      "visible_burst_line_n",
+      "visible_rate_pps",
+      "visible_dst_host_n",
+      "burst_max",
+      "burst_mean",
+      "burst_packet_share"
+    ],
+    "vif_removals": [
+      {
+        "feature": "resp_n",
+        "vif": null,
+        "max_abs_pearson": 0.67689401
+      },
+      {
+        "feature": "req_into_5683_n",
+        "vif": null,
+        "max_abs_pearson": 0.7906028
+      },
+      {
+        "feature": "resp_into_5683_n",
+        "vif": 2941.078178716988,
+        "max_abs_pearson": 0.84889897
+      },
+      {
+        "feature": "resp_minus_req",
+        "vif": 598.9619725690375,
+        "max_abs_pearson": 0.84898892
+      },
+      {
+        "feature": "resp_to_req",
+        "vif": 229.4863330436703,
+        "max_abs_pearson": 0.75532297
+      },
+      {
+        "feature": "resp_into_5683_share",
+        "vif": 152.5303225797456,
+        "max_abs_pearson": 0.96583381
+      },
+      {
+        "feature": "len_std",
+        "vif": 115.23154859798427,
+        "max_abs_pearson": 0.98292588
+      },
+      {
+        "feature": "req_into_5683_share",
+        "vif": 32.709140629111374,
+        "max_abs_pearson": 0.95824155
+      },
+      {
+        "feature": "len_mean",
+        "vif": 14.957860450410298,
+        "max_abs_pearson": 0.87366634
+      },
+      {
+        "feature": "visible_dst_port_n",
+        "vif": 10.670896842430894,
+        "max_abs_pearson": 0.4868968
+      },
+      {
+        "feature": "req_n",
+        "vif": 6.975018024356393,
+        "max_abs_pearson": 0.7906028
+      },
+      {
+        "feature": "one_sided_resp",
+        "vif": 5.079605115227616,
+        "max_abs_pearson": 0.85077893
+      }
+    ],
+    "retained": [
+      "has_coap_marker",
+      "visible_duration_s",
+      "resp_from_5683_n",
+      "resp_from_5683_share",
+      "request_client_n",
+      "visible_src_host_n",
+      "visible_src_port_n",
+      "len_min",
+      "len_max"
+    ],
+    "retained_work_indices": [
+      0,
+      5,
+      11,
+      16,
+      19,
+      20,
+      22,
+      27,
+      30
+    ],
+    "final_vif": {
+      "has_coap_marker": 2.3328092597467296,
+      "visible_duration_s": 1.495973627260138,
+      "resp_from_5683_n": 3.6253565900302567,
+      "resp_from_5683_share": 3.526344244829896,
+      "request_client_n": 3.232053835635476,
+      "visible_src_host_n": 1.7814954144496185,
+      "visible_src_port_n": 2.4356610690670584,
+      "len_min": 1.4999664813677551,
+      "len_max": 2.6717263037286405
+    }
+  },
+  "mqtt_gb": {
+    "pearson_threshold": 0.3,
+    "vif_threshold": 5.0,
+    "classes": [
+      "Benign",
+      "MQTT DoS",
+      "MQTT Malformed Data"
+    ],
+    "candidate_count": 80,
+    "dropped_constant": [
+      "mqtt_summary_present",
+      "flow_truncated",
+      "dup_pct",
+      "msg_CONNACK_share",
+      "msg_PUBACK_share",
+      "msg_PUBREC_share",
+      "msg_PUBREL_share",
+      "msg_PUBCOMP_share",
+      "msg_SUBSCRIBE_share",
+      "msg_SUBACK_share",
+      "msg_UNSUBSCRIBE_share",
+      "msg_UNSUBACK_share",
+      "msg_PINGREQ_share",
+      "msg_PINGRESP_share",
+      "msg_AUTH_share",
+      "keepalive_min",
+      "keepalive_max",
+      "mqtt_summary_present__missing",
+      "flow_truncated__missing",
+      "duration_s__missing",
+      "packet_n__missing",
+      "rate_pps__missing",
+      "tcp_len_min__missing",
+      "tcp_len_mean__missing",
+      "tcp_len_max__missing",
+      "tiny_pct__missing",
+      "large_pct__missing",
+      "fin_pct__missing",
+      "dup_pct__missing",
+      "rate_ELEVATED__missing",
+      "rate_HIGH__missing",
+      "payload_SMALL__missing",
+      "payload_LARGE__missing",
+      "tiny_HIGH__missing",
+      "msg_CONNECT_HEAVY__missing",
+      "msg_CONNECT_share__missing",
+      "msg_CONNACK_share__missing",
+      "msg_PUBLISH_share__missing",
+      "msg_PUBACK_share__missing",
+      "msg_PUBREC_share__missing",
+      "msg_PUBREL_share__missing",
+      "msg_PUBCOMP_share__missing",
+      "msg_SUBSCRIBE_share__missing",
+      "msg_SUBACK_share__missing",
+      "msg_UNSUBSCRIBE_share__missing",
+      "msg_UNSUBACK_share__missing",
+      "msg_PINGREQ_share__missing",
+      "msg_PINGRESP_share__missing",
+      "msg_DISCONNECT_share__missing",
+      "msg_AUTH_share__missing",
+      "msg_OTHER_share__missing",
+      "qos0_share__missing",
+      "qos1_share__missing",
+      "keepalive_present__missing",
+      "keepalive_distinct_n__missing"
+    ],
+    "pearson": {
+      "duration_s": {
+        "Benign": 0.24597717,
+        "MQTT DoS": -0.4301332,
+        "MQTT Malformed Data": 0.18259877
+      },
+      "packet_n": {
+        "Benign": 0.06760237,
+        "MQTT DoS": 0.20893895,
+        "MQTT Malformed Data": -0.27593074
+      },
+      "rate_pps": {
+        "Benign": -0.02575629,
+        "MQTT DoS": 0.349114,
+        "MQTT Malformed Data": -0.32222936
+      },
+      "tcp_len_min": {
+        "Benign": -0.20212893,
+        "MQTT DoS": 0.47215496,
+        "MQTT Malformed Data": -0.26836957
+      },
+      "tcp_len_mean": {
+        "Benign": -0.13859384,
+        "MQTT DoS": 0.18126241,
+        "MQTT Malformed Data": -0.04198509
+      },
+      "tcp_len_max": {
+        "Benign": 0.17377408,
+        "MQTT DoS": -0.36750499,
+        "MQTT Malformed Data": 0.19242877
+      },
+      "tiny_pct": {
+        "Benign": 0.15519107,
+        "MQTT DoS": -0.5828787,
+        "MQTT Malformed Data": 0.42571627
+      },
+      "large_pct": {
+        "Benign": -0.14923741,
+        "MQTT DoS": 0.21297295,
+        "MQTT Malformed Data": -0.0629431
+      },
+      "fin_pct": {
+        "Benign": 0.27828889,
+        "MQTT DoS": -0.13881225,
+        "MQTT Malformed Data": -0.14013428
+      },
+      "rate_ELEVATED": {
+        "Benign": -0.23130824,
+        "MQTT DoS": 0.48443469,
+        "MQTT Malformed Data": -0.25140826
+      },
+      "rate_HIGH": {
+        "Benign": 0.00591619,
+        "MQTT DoS": 0.15436539,
+        "MQTT Malformed Data": -0.15979616
+      },
+      "payload_SMALL": {
+        "Benign": -0.13624542,
+        "MQTT DoS": 0.25584939,
+        "MQTT Malformed Data": -0.11868555
+      },
+      "payload_LARGE": {
+        "Benign": -0.27910776,
+        "MQTT DoS": 0.2832205,
+        "MQTT Malformed Data": -0.00299605
+      },
+      "tiny_HIGH": {
+        "Benign": 0.24283344,
+        "MQTT DoS": -0.5891452,
+        "MQTT Malformed Data": 0.34425218
+      },
+      "msg_CONNECT_HEAVY": {
+        "Benign": 0.15275761,
+        "MQTT DoS": -0.30514606,
+        "MQTT Malformed Data": 0.15130066
+      },
+      "msg_CONNECT_share": {
+        "Benign": 0.08773242,
+        "MQTT DoS": -0.26717037,
+        "MQTT Malformed Data": 0.17852142
+      },
+      "msg_PUBLISH_share": {
+        "Benign": -0.09039333,
+        "MQTT DoS": 0.26895731,
+        "MQTT Malformed Data": -0.17763969
+      },
+      "msg_DISCONNECT_share": {
+        "Benign": 0.17592523,
+        "MQTT DoS": -0.08775261,
+        "MQTT Malformed Data": -0.08858836
+      },
+      "msg_OTHER_share": {
+        "Benign": 0.04472404,
+        "MQTT DoS": -0.02366065,
+        "MQTT Malformed Data": -0.02117336
+      },
+      "qos0_share": {
+        "Benign": 0.17080278,
+        "MQTT DoS": -0.30356119,
+        "MQTT Malformed Data": 0.13166158
+      },
+      "qos1_share": {
+        "Benign": 0.06459033,
+        "MQTT DoS": -0.03221806,
+        "MQTT Malformed Data": -0.0325249
+      },
+      "keepalive_present": {
+        "Benign": 0.2172519,
+        "MQTT DoS": -0.38631162,
+        "MQTT Malformed Data": 0.16766398
+      },
+      "keepalive_distinct_n": {
+        "Benign": 0.2172519,
+        "MQTT DoS": -0.38631162,
+        "MQTT Malformed Data": 0.16766398
+      },
+      "keepalive_min__missing": {
+        "Benign": -0.2172519,
+        "MQTT DoS": 0.38631162,
+        "MQTT Malformed Data": -0.16766398
+      },
+      "keepalive_max__missing": {
+        "Benign": -0.2172519,
+        "MQTT DoS": 0.38631162,
+        "MQTT Malformed Data": -0.16766398
+      }
+    },
+    "relevance_max_abs": {
+      "duration_s": 0.4301332,
+      "packet_n": 0.27593074,
+      "rate_pps": 0.349114,
+      "tcp_len_min": 0.47215496,
+      "tcp_len_mean": 0.18126241,
+      "tcp_len_max": 0.36750499,
+      "tiny_pct": 0.5828787,
+      "large_pct": 0.21297295,
+      "fin_pct": 0.27828889,
+      "rate_ELEVATED": 0.48443469,
+      "rate_HIGH": 0.15979616,
+      "payload_SMALL": 0.25584939,
+      "payload_LARGE": 0.2832205,
+      "tiny_HIGH": 0.5891452,
+      "msg_CONNECT_HEAVY": 0.30514606,
+      "msg_CONNECT_share": 0.26717037,
+      "msg_PUBLISH_share": 0.26895731,
+      "msg_DISCONNECT_share": 0.17592523,
+      "msg_OTHER_share": 0.04472404,
+      "qos0_share": 0.30356119,
+      "qos1_share": 0.06459033,
+      "keepalive_present": 0.38631162,
+      "keepalive_distinct_n": 0.38631162,
+      "keepalive_min__missing": 0.38631162,
+      "keepalive_max__missing": 0.38631162
+    },
+    "dropped_pearson": [
+      "packet_n",
+      "tcp_len_mean",
+      "large_pct",
+      "fin_pct",
+      "rate_HIGH",
+      "payload_SMALL",
+      "payload_LARGE",
+      "msg_CONNECT_share",
+      "msg_PUBLISH_share",
+      "msg_DISCONNECT_share",
+      "msg_OTHER_share",
+      "qos1_share"
+    ],
+    "vif_removals": [
+      {
+        "feature": "keepalive_distinct_n",
+        "vif": null,
+        "max_abs_pearson": 0.38631162
+      },
+      {
+        "feature": "keepalive_max__missing",
+        "vif": null,
+        "max_abs_pearson": 0.38631162
+      },
+      {
+        "feature": "keepalive_min__missing",
+        "vif": null,
+        "max_abs_pearson": 0.38631162
+      },
+      {
+        "feature": "qos0_share",
+        "vif": 7.950887212773991,
+        "max_abs_pearson": 0.30356119
+      }
+    ],
+    "retained": [
+      "duration_s",
+      "rate_pps",
+      "tcp_len_min",
+      "tcp_len_max",
+      "tiny_pct",
+      "rate_ELEVATED",
+      "tiny_HIGH",
+      "msg_CONNECT_HEAVY",
+      "keepalive_present"
+    ],
+    "retained_work_indices": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      12,
+      16,
+      17,
+      36
+    ],
+    "final_vif": {
+      "duration_s": 1.9967335342348058,
+      "rate_pps": 2.3685520285870743,
+      "tcp_len_min": 3.7505131690317626,
+      "tcp_len_max": 2.279303324447339,
+      "tiny_pct": 3.877720799226563,
+      "rate_ELEVATED": 2.376029324598884,
+      "tiny_HIGH": 3.7545206287782595,
+      "msg_CONNECT_HEAVY": 2.043436430324363,
+      "keepalive_present": 4.339421450044842
+    }
+  },
+  "mqtt_nb": {
+    "pearson_threshold": 0.3,
+    "vif_threshold": 5.0,
+    "classes": [
+      "Benign",
+      "MQTT DoS",
+      "MQTT Malformed Data"
+    ],
+    "candidate_count": 80,
+    "dropped_constant": [
+      "mqtt_summary_present",
+      "flow_truncated",
+      "dup_pct",
+      "msg_CONNACK_share",
+      "msg_PUBACK_share",
+      "msg_PUBREC_share",
+      "msg_PUBREL_share",
+      "msg_PUBCOMP_share",
+      "msg_SUBSCRIBE_share",
+      "msg_SUBACK_share",
+      "msg_UNSUBSCRIBE_share",
+      "msg_UNSUBACK_share",
+      "msg_PINGREQ_share",
+      "msg_PINGRESP_share",
+      "msg_AUTH_share",
+      "keepalive_min",
+      "keepalive_max",
+      "mqtt_summary_present__missing",
+      "flow_truncated__missing",
+      "duration_s__missing",
+      "packet_n__missing",
+      "rate_pps__missing",
+      "tcp_len_min__missing",
+      "tcp_len_mean__missing",
+      "tcp_len_max__missing",
+      "tiny_pct__missing",
+      "large_pct__missing",
+      "fin_pct__missing",
+      "dup_pct__missing",
+      "rate_ELEVATED__missing",
+      "rate_HIGH__missing",
+      "payload_SMALL__missing",
+      "payload_LARGE__missing",
+      "tiny_HIGH__missing",
+      "msg_CONNECT_HEAVY__missing",
+      "msg_CONNECT_share__missing",
+      "msg_CONNACK_share__missing",
+      "msg_PUBLISH_share__missing",
+      "msg_PUBACK_share__missing",
+      "msg_PUBREC_share__missing",
+      "msg_PUBREL_share__missing",
+      "msg_PUBCOMP_share__missing",
+      "msg_SUBSCRIBE_share__missing",
+      "msg_SUBACK_share__missing",
+      "msg_UNSUBSCRIBE_share__missing",
+      "msg_UNSUBACK_share__missing",
+      "msg_PINGREQ_share__missing",
+      "msg_PINGRESP_share__missing",
+      "msg_DISCONNECT_share__missing",
+      "msg_AUTH_share__missing",
+      "msg_OTHER_share__missing",
+      "qos0_share__missing",
+      "qos1_share__missing",
+      "keepalive_present__missing",
+      "keepalive_distinct_n__missing"
+    ],
+    "pearson": {
+      "duration_s": {
+        "Benign": 0.24597717,
+        "MQTT DoS": -0.4301332,
+        "MQTT Malformed Data": 0.18259877
+      },
+      "packet_n": {
+        "Benign": 0.06760237,
+        "MQTT DoS": 0.20893895,
+        "MQTT Malformed Data": -0.27593074
+      },
+      "rate_pps": {
+        "Benign": -0.02575629,
+        "MQTT DoS": 0.349114,
+        "MQTT Malformed Data": -0.32222936
+      },
+      "tcp_len_min": {
+        "Benign": -0.20212893,
+        "MQTT DoS": 0.47215496,
+        "MQTT Malformed Data": -0.26836957
+      },
+      "tcp_len_mean": {
+        "Benign": -0.13859384,
+        "MQTT DoS": 0.18126241,
+        "MQTT Malformed Data": -0.04198509
+      },
+      "tcp_len_max": {
+        "Benign": 0.17377408,
+        "MQTT DoS": -0.36750499,
+        "MQTT Malformed Data": 0.19242877
+      },
+      "tiny_pct": {
+        "Benign": 0.15519107,
+        "MQTT DoS": -0.5828787,
+        "MQTT Malformed Data": 0.42571627
+      },
+      "large_pct": {
+        "Benign": -0.14923741,
+        "MQTT DoS": 0.21297295,
+        "MQTT Malformed Data": -0.0629431
+      },
+      "fin_pct": {
+        "Benign": 0.27828889,
+        "MQTT DoS": -0.13881225,
+        "MQTT Malformed Data": -0.14013428
+      },
+      "rate_ELEVATED": {
+        "Benign": -0.23130824,
+        "MQTT DoS": 0.48443469,
+        "MQTT Malformed Data": -0.25140826
+      },
+      "rate_HIGH": {
+        "Benign": 0.00591619,
+        "MQTT DoS": 0.15436539,
+        "MQTT Malformed Data": -0.15979616
+      },
+      "payload_SMALL": {
+        "Benign": -0.13624542,
+        "MQTT DoS": 0.25584939,
+        "MQTT Malformed Data": -0.11868555
+      },
+      "payload_LARGE": {
+        "Benign": -0.27910776,
+        "MQTT DoS": 0.2832205,
+        "MQTT Malformed Data": -0.00299605
+      },
+      "tiny_HIGH": {
+        "Benign": 0.24283344,
+        "MQTT DoS": -0.5891452,
+        "MQTT Malformed Data": 0.34425218
+      },
+      "msg_CONNECT_HEAVY": {
+        "Benign": 0.15275761,
+        "MQTT DoS": -0.30514606,
+        "MQTT Malformed Data": 0.15130066
+      },
+      "msg_CONNECT_share": {
+        "Benign": 0.08773242,
+        "MQTT DoS": -0.26717037,
+        "MQTT Malformed Data": 0.17852142
+      },
+      "msg_PUBLISH_share": {
+        "Benign": -0.09039333,
+        "MQTT DoS": 0.26895731,
+        "MQTT Malformed Data": -0.17763969
+      },
+      "msg_DISCONNECT_share": {
+        "Benign": 0.17592523,
+        "MQTT DoS": -0.08775261,
+        "MQTT Malformed Data": -0.08858836
+      },
+      "msg_OTHER_share": {
+        "Benign": 0.04472404,
+        "MQTT DoS": -0.02366065,
+        "MQTT Malformed Data": -0.02117336
+      },
+      "qos0_share": {
+        "Benign": 0.17080278,
+        "MQTT DoS": -0.30356119,
+        "MQTT Malformed Data": 0.13166158
+      },
+      "qos1_share": {
+        "Benign": 0.06459033,
+        "MQTT DoS": -0.03221806,
+        "MQTT Malformed Data": -0.0325249
+      },
+      "keepalive_present": {
+        "Benign": 0.2172519,
+        "MQTT DoS": -0.38631162,
+        "MQTT Malformed Data": 0.16766398
+      },
+      "keepalive_distinct_n": {
+        "Benign": 0.2172519,
+        "MQTT DoS": -0.38631162,
+        "MQTT Malformed Data": 0.16766398
+      },
+      "keepalive_min__missing": {
+        "Benign": -0.2172519,
+        "MQTT DoS": 0.38631162,
+        "MQTT Malformed Data": -0.16766398
+      },
+      "keepalive_max__missing": {
+        "Benign": -0.2172519,
+        "MQTT DoS": 0.38631162,
+        "MQTT Malformed Data": -0.16766398
+      }
+    },
+    "relevance_max_abs": {
+      "duration_s": 0.4301332,
+      "packet_n": 0.27593074,
+      "rate_pps": 0.349114,
+      "tcp_len_min": 0.47215496,
+      "tcp_len_mean": 0.18126241,
+      "tcp_len_max": 0.36750499,
+      "tiny_pct": 0.5828787,
+      "large_pct": 0.21297295,
+      "fin_pct": 0.27828889,
+      "rate_ELEVATED": 0.48443469,
+      "rate_HIGH": 0.15979616,
+      "payload_SMALL": 0.25584939,
+      "payload_LARGE": 0.2832205,
+      "tiny_HIGH": 0.5891452,
+      "msg_CONNECT_HEAVY": 0.30514606,
+      "msg_CONNECT_share": 0.26717037,
+      "msg_PUBLISH_share": 0.26895731,
+      "msg_DISCONNECT_share": 0.17592523,
+      "msg_OTHER_share": 0.04472404,
+      "qos0_share": 0.30356119,
+      "qos1_share": 0.06459033,
+      "keepalive_present": 0.38631162,
+      "keepalive_distinct_n": 0.38631162,
+      "keepalive_min__missing": 0.38631162,
+      "keepalive_max__missing": 0.38631162
+    },
+    "dropped_pearson": [
+      "packet_n",
+      "tcp_len_mean",
+      "large_pct",
+      "fin_pct",
+      "rate_HIGH",
+      "payload_SMALL",
+      "payload_LARGE",
+      "msg_CONNECT_share",
+      "msg_PUBLISH_share",
+      "msg_DISCONNECT_share",
+      "msg_OTHER_share",
+      "qos1_share"
+    ],
+    "vif_removals": [
+      {
+        "feature": "keepalive_distinct_n",
+        "vif": null,
+        "max_abs_pearson": 0.38631162
+      },
+      {
+        "feature": "keepalive_max__missing",
+        "vif": null,
+        "max_abs_pearson": 0.38631162
+      },
+      {
+        "feature": "keepalive_min__missing",
+        "vif": null,
+        "max_abs_pearson": 0.38631162
+      },
+      {
+        "feature": "qos0_share",
+        "vif": 7.950887212773991,
+        "max_abs_pearson": 0.30356119
+      }
+    ],
+    "retained": [
+      "duration_s",
+      "rate_pps",
+      "tcp_len_min",
+      "tcp_len_max",
+      "tiny_pct",
+      "rate_ELEVATED",
+      "tiny_HIGH",
+      "msg_CONNECT_HEAVY",
+      "keepalive_present"
+    ],
+    "retained_work_indices": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      12,
+      16,
+      17,
+      36
+    ],
+    "final_vif": {
+      "duration_s": 1.9967335342348058,
+      "rate_pps": 2.3685520285870743,
+      "tcp_len_min": 3.7505131690317626,
+      "tcp_len_max": 2.279303324447339,
+      "tiny_pct": 3.877720799226563,
+      "rate_ELEVATED": 2.376029324598884,
+      "tiny_HIGH": 3.7545206287782595,
+      "msg_CONNECT_HEAVY": 2.043436430324363,
+      "keepalive_present": 4.339421450044842
+    }
+  },
+  "mqtt_rf": {
+    "pearson_threshold": 0.3,
+    "vif_threshold": 5.0,
+    "classes": [
+      "Benign",
+      "MQTT DoS",
+      "MQTT Malformed Data"
+    ],
+    "candidate_count": 80,
+    "dropped_constant": [
+      "mqtt_summary_present",
+      "flow_truncated",
+      "dup_pct",
+      "msg_CONNACK_share",
+      "msg_PUBACK_share",
+      "msg_PUBREC_share",
+      "msg_PUBREL_share",
+      "msg_PUBCOMP_share",
+      "msg_SUBSCRIBE_share",
+      "msg_SUBACK_share",
+      "msg_UNSUBSCRIBE_share",
+      "msg_UNSUBACK_share",
+      "msg_PINGREQ_share",
+      "msg_PINGRESP_share",
+      "msg_AUTH_share",
+      "keepalive_min",
+      "keepalive_max",
+      "mqtt_summary_present__missing",
+      "flow_truncated__missing",
+      "duration_s__missing",
+      "packet_n__missing",
+      "rate_pps__missing",
+      "tcp_len_min__missing",
+      "tcp_len_mean__missing",
+      "tcp_len_max__missing",
+      "tiny_pct__missing",
+      "large_pct__missing",
+      "fin_pct__missing",
+      "dup_pct__missing",
+      "rate_ELEVATED__missing",
+      "rate_HIGH__missing",
+      "payload_SMALL__missing",
+      "payload_LARGE__missing",
+      "tiny_HIGH__missing",
+      "msg_CONNECT_HEAVY__missing",
+      "msg_CONNECT_share__missing",
+      "msg_CONNACK_share__missing",
+      "msg_PUBLISH_share__missing",
+      "msg_PUBACK_share__missing",
+      "msg_PUBREC_share__missing",
+      "msg_PUBREL_share__missing",
+      "msg_PUBCOMP_share__missing",
+      "msg_SUBSCRIBE_share__missing",
+      "msg_SUBACK_share__missing",
+      "msg_UNSUBSCRIBE_share__missing",
+      "msg_UNSUBACK_share__missing",
+      "msg_PINGREQ_share__missing",
+      "msg_PINGRESP_share__missing",
+      "msg_DISCONNECT_share__missing",
+      "msg_AUTH_share__missing",
+      "msg_OTHER_share__missing",
+      "qos0_share__missing",
+      "qos1_share__missing",
+      "keepalive_present__missing",
+      "keepalive_distinct_n__missing"
+    ],
+    "pearson": {
+      "duration_s": {
+        "Benign": 0.24597717,
+        "MQTT DoS": -0.4301332,
+        "MQTT Malformed Data": 0.18259877
+      },
+      "packet_n": {
+        "Benign": 0.06760237,
+        "MQTT DoS": 0.20893895,
+        "MQTT Malformed Data": -0.27593074
+      },
+      "rate_pps": {
+        "Benign": -0.02575629,
+        "MQTT DoS": 0.349114,
+        "MQTT Malformed Data": -0.32222936
+      },
+      "tcp_len_min": {
+        "Benign": -0.20212893,
+        "MQTT DoS": 0.47215496,
+        "MQTT Malformed Data": -0.26836957
+      },
+      "tcp_len_mean": {
+        "Benign": -0.13859384,
+        "MQTT DoS": 0.18126241,
+        "MQTT Malformed Data": -0.04198509
+      },
+      "tcp_len_max": {
+        "Benign": 0.17377408,
+        "MQTT DoS": -0.36750499,
+        "MQTT Malformed Data": 0.19242877
+      },
+      "tiny_pct": {
+        "Benign": 0.15519107,
+        "MQTT DoS": -0.5828787,
+        "MQTT Malformed Data": 0.42571627
+      },
+      "large_pct": {
+        "Benign": -0.14923741,
+        "MQTT DoS": 0.21297295,
+        "MQTT Malformed Data": -0.0629431
+      },
+      "fin_pct": {
+        "Benign": 0.27828889,
+        "MQTT DoS": -0.13881225,
+        "MQTT Malformed Data": -0.14013428
+      },
+      "rate_ELEVATED": {
+        "Benign": -0.23130824,
+        "MQTT DoS": 0.48443469,
+        "MQTT Malformed Data": -0.25140826
+      },
+      "rate_HIGH": {
+        "Benign": 0.00591619,
+        "MQTT DoS": 0.15436539,
+        "MQTT Malformed Data": -0.15979616
+      },
+      "payload_SMALL": {
+        "Benign": -0.13624542,
+        "MQTT DoS": 0.25584939,
+        "MQTT Malformed Data": -0.11868555
+      },
+      "payload_LARGE": {
+        "Benign": -0.27910776,
+        "MQTT DoS": 0.2832205,
+        "MQTT Malformed Data": -0.00299605
+      },
+      "tiny_HIGH": {
+        "Benign": 0.24283344,
+        "MQTT DoS": -0.5891452,
+        "MQTT Malformed Data": 0.34425218
+      },
+      "msg_CONNECT_HEAVY": {
+        "Benign": 0.15275761,
+        "MQTT DoS": -0.30514606,
+        "MQTT Malformed Data": 0.15130066
+      },
+      "msg_CONNECT_share": {
+        "Benign": 0.08773242,
+        "MQTT DoS": -0.26717037,
+        "MQTT Malformed Data": 0.17852142
+      },
+      "msg_PUBLISH_share": {
+        "Benign": -0.09039333,
+        "MQTT DoS": 0.26895731,
+        "MQTT Malformed Data": -0.17763969
+      },
+      "msg_DISCONNECT_share": {
+        "Benign": 0.17592523,
+        "MQTT DoS": -0.08775261,
+        "MQTT Malformed Data": -0.08858836
+      },
+      "msg_OTHER_share": {
+        "Benign": 0.04472404,
+        "MQTT DoS": -0.02366065,
+        "MQTT Malformed Data": -0.02117336
+      },
+      "qos0_share": {
+        "Benign": 0.17080278,
+        "MQTT DoS": -0.30356119,
+        "MQTT Malformed Data": 0.13166158
+      },
+      "qos1_share": {
+        "Benign": 0.06459033,
+        "MQTT DoS": -0.03221806,
+        "MQTT Malformed Data": -0.0325249
+      },
+      "keepalive_present": {
+        "Benign": 0.2172519,
+        "MQTT DoS": -0.38631162,
+        "MQTT Malformed Data": 0.16766398
+      },
+      "keepalive_distinct_n": {
+        "Benign": 0.2172519,
+        "MQTT DoS": -0.38631162,
+        "MQTT Malformed Data": 0.16766398
+      },
+      "keepalive_min__missing": {
+        "Benign": -0.2172519,
+        "MQTT DoS": 0.38631162,
+        "MQTT Malformed Data": -0.16766398
+      },
+      "keepalive_max__missing": {
+        "Benign": -0.2172519,
+        "MQTT DoS": 0.38631162,
+        "MQTT Malformed Data": -0.16766398
+      }
+    },
+    "relevance_max_abs": {
+      "duration_s": 0.4301332,
+      "packet_n": 0.27593074,
+      "rate_pps": 0.349114,
+      "tcp_len_min": 0.47215496,
+      "tcp_len_mean": 0.18126241,
+      "tcp_len_max": 0.36750499,
+      "tiny_pct": 0.5828787,
+      "large_pct": 0.21297295,
+      "fin_pct": 0.27828889,
+      "rate_ELEVATED": 0.48443469,
+      "rate_HIGH": 0.15979616,
+      "payload_SMALL": 0.25584939,
+      "payload_LARGE": 0.2832205,
+      "tiny_HIGH": 0.5891452,
+      "msg_CONNECT_HEAVY": 0.30514606,
+      "msg_CONNECT_share": 0.26717037,
+      "msg_PUBLISH_share": 0.26895731,
+      "msg_DISCONNECT_share": 0.17592523,
+      "msg_OTHER_share": 0.04472404,
+      "qos0_share": 0.30356119,
+      "qos1_share": 0.06459033,
+      "keepalive_present": 0.38631162,
+      "keepalive_distinct_n": 0.38631162,
+      "keepalive_min__missing": 0.38631162,
+      "keepalive_max__missing": 0.38631162
+    },
+    "dropped_pearson": [
+      "packet_n",
+      "tcp_len_mean",
+      "large_pct",
+      "fin_pct",
+      "rate_HIGH",
+      "payload_SMALL",
+      "payload_LARGE",
+      "msg_CONNECT_share",
+      "msg_PUBLISH_share",
+      "msg_DISCONNECT_share",
+      "msg_OTHER_share",
+      "qos1_share"
+    ],
+    "vif_removals": [
+      {
+        "feature": "keepalive_distinct_n",
+        "vif": null,
+        "max_abs_pearson": 0.38631162
+      },
+      {
+        "feature": "keepalive_max__missing",
+        "vif": null,
+        "max_abs_pearson": 0.38631162
+      },
+      {
+        "feature": "keepalive_min__missing",
+        "vif": null,
+        "max_abs_pearson": 0.38631162
+      },
+      {
+        "feature": "qos0_share",
+        "vif": 7.950887212773991,
+        "max_abs_pearson": 0.30356119
+      }
+    ],
+    "retained": [
+      "duration_s",
+      "rate_pps",
+      "tcp_len_min",
+      "tcp_len_max",
+      "tiny_pct",
+      "rate_ELEVATED",
+      "tiny_HIGH",
+      "msg_CONNECT_HEAVY",
+      "keepalive_present"
+    ],
+    "retained_work_indices": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      12,
+      16,
+      17,
+      36
+    ],
+    "final_vif": {
+      "duration_s": 1.9967335342348058,
+      "rate_pps": 2.3685520285870743,
+      "tcp_len_min": 3.7505131690317626,
+      "tcp_len_max": 2.279303324447339,
+      "tiny_pct": 3.877720799226563,
+      "rate_ELEVATED": 2.376029324598884,
+      "tiny_HIGH": 3.7545206287782595,
+      "msg_CONNECT_HEAVY": 2.043436430324363,
+      "keepalive_present": 4.339421450044842
+    }
+  },
+  "tcp_gb": {
+    "pearson_threshold": 0.3,
+    "vif_threshold": 5.0,
+    "classes": [
+      "TCP Scan",
+      "Telnet Brute Force"
+    ],
+    "candidate_count": 54,
+    "dropped_constant": [
+      "tcp_summary_present",
+      "tcp_summary_present__missing",
+      "flow_truncated__missing",
+      "duration_s__missing",
+      "packet_n__missing",
+      "rate_pps__missing",
+      "fanout_hosts__missing",
+      "probe_pct__missing",
+      "data_pct__missing",
+      "targeted_port_n__missing",
+      "syn_pct__missing",
+      "synack_pct__missing",
+      "ack_pct__missing",
+      "psh_pct__missing",
+      "rst_pct__missing",
+      "fin_pct__missing",
+      "top_port__missing",
+      "top_port_pct__missing",
+      "distinct_ports__missing",
+      "distinct_hosts__missing",
+      "telnet_pct__missing",
+      "fanout_HIGH__missing",
+      "probe_HIGH__missing",
+      "data_HIGH__missing",
+      "ports_FEW__missing",
+      "ports_MANY__missing",
+      "top_port_is_23__missing",
+      "top_port_is_2323__missing"
+    ],
+    "pearson": {
+      "flow_truncated": {
+        "TCP Scan": 0.2847474,
+        "Telnet Brute Force": -0.2847474
+      },
+      "duration_s": {
+        "TCP Scan": 0.5470084,
+        "Telnet Brute Force": -0.5470084
+      },
+      "packet_n": {
+        "TCP Scan": 0.58670751,
+        "Telnet Brute Force": -0.58670751
+      },
+      "rate_pps": {
+        "TCP Scan": 0.58390916,
+        "Telnet Brute Force": -0.58390916
+      },
+      "fanout_hosts": {
+        "TCP Scan": 0.94966359,
+        "Telnet Brute Force": -0.94966359
+      },
+      "probe_pct": {
+        "TCP Scan": 0.99990687,
+        "Telnet Brute Force": -0.99990687
+      },
+      "data_pct": {
+        "TCP Scan": -0.99991035,
+        "Telnet Brute Force": 0.99991035
+      },
+      "targeted_port_n": {
+        "TCP Scan": 0.6167001,
+        "Telnet Brute Force": -0.6167001
+      },
+      "syn_pct": {
+        "TCP Scan": 0.99916273,
+        "Telnet Brute Force": -0.99916273
+      },
+      "synack_pct": {
+        "TCP Scan": -0.98060198,
+        "Telnet Brute Force": 0.98060198
+      },
+      "ack_pct": {
+        "TCP Scan": -0.99988858,
+        "Telnet Brute Force": 0.99988858
+      },
+      "psh_pct": {
+        "TCP Scan": -0.99991035,
+        "Telnet Brute Force": 0.99991035
+      },
+      "rst_pct": {
+        "TCP Scan": 0.99967706,
+        "Telnet Brute Force": -0.99967706
+      },
+      "fin_pct": {
+        "TCP Scan": -0.99981152,
+        "Telnet Brute Force": 0.99981152
+      },
+      "top_port": {
+        "TCP Scan": 0.46218554,
+        "Telnet Brute Force": -0.46218554
+      },
+      "top_port_pct": {
+        "TCP Scan": -0.90154442,
+        "Telnet Brute Force": 0.90154442
+      },
+      "distinct_ports": {
+        "TCP Scan": 0.6167001,
+        "Telnet Brute Force": -0.6167001
+      },
+      "distinct_hosts": {
+        "TCP Scan": 0.94966359,
+        "Telnet Brute Force": -0.94966359
+      },
+      "telnet_pct": {
+        "TCP Scan": -0.99991035,
+        "Telnet Brute Force": 0.99991035
+      },
+      "fanout_HIGH": {
+        "TCP Scan": 1.0,
+        "Telnet Brute Force": -1.0
+      },
+      "probe_HIGH": {
+        "TCP Scan": 1.0,
+        "Telnet Brute Force": -1.0
+      },
+      "data_HIGH": {
+        "TCP Scan": -1.0,
+        "Telnet Brute Force": 1.0
+      },
+      "ports_FEW": {
+        "TCP Scan": 0.83793058,
+        "Telnet Brute Force": -0.83793058
+      },
+      "ports_MANY": {
+        "TCP Scan": 0.14586499,
+        "Telnet Brute Force": -0.14586499
+      },
+      "top_port_is_23": {
+        "TCP Scan": -0.53559618,
+        "Telnet Brute Force": 0.53559618
+      },
+      "top_port_is_2323": {
+        "TCP Scan": 0.5,
+        "Telnet Brute Force": -0.5
+      }
+    },
+    "relevance_max_abs": {
+      "flow_truncated": 0.2847474,
+      "duration_s": 0.5470084,
+      "packet_n": 0.58670751,
+      "rate_pps": 0.58390916,
+      "fanout_hosts": 0.94966359,
+      "probe_pct": 0.99990687,
+      "data_pct": 0.99991035,
+      "targeted_port_n": 0.6167001,
+      "syn_pct": 0.99916273,
+      "synack_pct": 0.98060198,
+      "ack_pct": 0.99988858,
+      "psh_pct": 0.99991035,
+      "rst_pct": 0.99967706,
+      "fin_pct": 0.99981152,
+      "top_port": 0.46218554,
+      "top_port_pct": 0.90154442,
+      "distinct_ports": 0.6167001,
+      "distinct_hosts": 0.94966359,
+      "telnet_pct": 0.99991035,
+      "fanout_HIGH": 1.0,
+      "probe_HIGH": 1.0,
+      "data_HIGH": 1.0,
+      "ports_FEW": 0.83793058,
+      "ports_MANY": 0.14586499,
+      "top_port_is_23": 0.53559618,
+      "top_port_is_2323": 0.5
+    },
+    "dropped_pearson": [
+      "flow_truncated",
+      "ports_MANY"
+    ],
+    "vif_removals": [
+      {
+        "feature": "distinct_ports",
+        "vif": null,
+        "max_abs_pearson": 0.6167001
+      },
+      {
+        "feature": "distinct_hosts",
+        "vif": null,
+        "max_abs_pearson": 0.94966359
+      },
+      {
+        "feature": "data_pct",
+        "vif": null,
+        "max_abs_pearson": 0.99991035
+      },
+      {
+        "feature": "psh_pct",
+        "vif": null,
+        "max_abs_pearson": 0.99991035
+      },
+      {
+        "feature": "data_HIGH",
+        "vif": null,
+        "max_abs_pearson": 1.0
+      },
+      {
+        "feature": "fanout_HIGH",
+        "vif": null,
+        "max_abs_pearson": 1.0
+      },
+      {
+        "feature": "ack_pct",
+        "vif": 214268.69413676736,
+        "max_abs_pearson": 0.99988858
+      },
+      {
+        "feature": "packet_n",
+        "vif": 100882.1159328007,
+        "max_abs_pearson": 0.58670751
+      },
+      {
+        "feature": "probe_pct",
+        "vif": 32600.505832531326,
+        "max_abs_pearson": 0.99990687
+      },
+      {
+        "feature": "probe_HIGH",
+        "vif": 10645.356192540776,
+        "max_abs_pearson": 1.0
+      },
+      {
+        "feature": "telnet_pct",
+        "vif": 8631.468884339429,
+        "max_abs_pearson": 0.99991035
+      },
+      {
+        "feature": "rst_pct",
+        "vif": 5700.005842300165,
+        "max_abs_pearson": 0.99967706
+      },
+      {
+        "feature": "fin_pct",
+        "vif": 2685.4584707939553,
+        "max_abs_pearson": 0.99981152
+      },
+      {
+        "feature": "top_port_pct",
+        "vif": 304.5657110862345,
+        "max_abs_pearson": 0.90154442
+      },
+      {
+        "feature": "fanout_hosts",
+        "vif": 43.025615531754525,
+        "max_abs_pearson": 0.94966359
+      },
+      {
+        "feature": "top_port_is_23",
+        "vif": 33.72637362604361,
+        "max_abs_pearson": 0.53559618
+      },
+      {
+        "feature": "syn_pct",
+        "vif": 25.020565952680354,
+        "max_abs_pearson": 0.99916273
+      },
+      {
+        "feature": "synack_pct",
+        "vif": 5.203659769383724,
+        "max_abs_pearson": 0.98060198
+      }
+    ],
+    "retained": [
+      "duration_s",
+      "rate_pps",
+      "targeted_port_n",
+      "top_port",
+      "ports_FEW",
+      "top_port_is_2323"
+    ],
+    "retained_work_indices": [
+      2,
+      4,
+      8,
+      15,
+      23,
+      26
+    ],
+    "final_vif": {
+      "duration_s": 1.3706939902884927,
+      "rate_pps": 1.85628823062425,
+      "targeted_port_n": 2.630160749437673,
+      "top_port": 3.233986658134552,
+      "ports_FEW": 1.8847547470686157,
+      "top_port_is_2323": 3.204151005356671
+    }
+  },
+  "tcp_nb": {
+    "pearson_threshold": 0.3,
+    "vif_threshold": 5.0,
+    "classes": [
+      "TCP Scan",
+      "Telnet Brute Force"
+    ],
+    "candidate_count": 54,
+    "dropped_constant": [
+      "tcp_summary_present",
+      "tcp_summary_present__missing",
+      "flow_truncated__missing",
+      "duration_s__missing",
+      "packet_n__missing",
+      "rate_pps__missing",
+      "fanout_hosts__missing",
+      "probe_pct__missing",
+      "data_pct__missing",
+      "targeted_port_n__missing",
+      "syn_pct__missing",
+      "synack_pct__missing",
+      "ack_pct__missing",
+      "psh_pct__missing",
+      "rst_pct__missing",
+      "fin_pct__missing",
+      "top_port__missing",
+      "top_port_pct__missing",
+      "distinct_ports__missing",
+      "distinct_hosts__missing",
+      "telnet_pct__missing",
+      "fanout_HIGH__missing",
+      "probe_HIGH__missing",
+      "data_HIGH__missing",
+      "ports_FEW__missing",
+      "ports_MANY__missing",
+      "top_port_is_23__missing",
+      "top_port_is_2323__missing"
+    ],
+    "pearson": {
+      "flow_truncated": {
+        "TCP Scan": 0.2847474,
+        "Telnet Brute Force": -0.2847474
+      },
+      "duration_s": {
+        "TCP Scan": 0.5470084,
+        "Telnet Brute Force": -0.5470084
+      },
+      "packet_n": {
+        "TCP Scan": 0.58670751,
+        "Telnet Brute Force": -0.58670751
+      },
+      "rate_pps": {
+        "TCP Scan": 0.58390916,
+        "Telnet Brute Force": -0.58390916
+      },
+      "fanout_hosts": {
+        "TCP Scan": 0.94966359,
+        "Telnet Brute Force": -0.94966359
+      },
+      "probe_pct": {
+        "TCP Scan": 0.99990687,
+        "Telnet Brute Force": -0.99990687
+      },
+      "data_pct": {
+        "TCP Scan": -0.99991035,
+        "Telnet Brute Force": 0.99991035
+      },
+      "targeted_port_n": {
+        "TCP Scan": 0.6167001,
+        "Telnet Brute Force": -0.6167001
+      },
+      "syn_pct": {
+        "TCP Scan": 0.99916273,
+        "Telnet Brute Force": -0.99916273
+      },
+      "synack_pct": {
+        "TCP Scan": -0.98060198,
+        "Telnet Brute Force": 0.98060198
+      },
+      "ack_pct": {
+        "TCP Scan": -0.99988858,
+        "Telnet Brute Force": 0.99988858
+      },
+      "psh_pct": {
+        "TCP Scan": -0.99991035,
+        "Telnet Brute Force": 0.99991035
+      },
+      "rst_pct": {
+        "TCP Scan": 0.99967706,
+        "Telnet Brute Force": -0.99967706
+      },
+      "fin_pct": {
+        "TCP Scan": -0.99981152,
+        "Telnet Brute Force": 0.99981152
+      },
+      "top_port": {
+        "TCP Scan": 0.46218554,
+        "Telnet Brute Force": -0.46218554
+      },
+      "top_port_pct": {
+        "TCP Scan": -0.90154442,
+        "Telnet Brute Force": 0.90154442
+      },
+      "distinct_ports": {
+        "TCP Scan": 0.6167001,
+        "Telnet Brute Force": -0.6167001
+      },
+      "distinct_hosts": {
+        "TCP Scan": 0.94966359,
+        "Telnet Brute Force": -0.94966359
+      },
+      "telnet_pct": {
+        "TCP Scan": -0.99991035,
+        "Telnet Brute Force": 0.99991035
+      },
+      "fanout_HIGH": {
+        "TCP Scan": 1.0,
+        "Telnet Brute Force": -1.0
+      },
+      "probe_HIGH": {
+        "TCP Scan": 1.0,
+        "Telnet Brute Force": -1.0
+      },
+      "data_HIGH": {
+        "TCP Scan": -1.0,
+        "Telnet Brute Force": 1.0
+      },
+      "ports_FEW": {
+        "TCP Scan": 0.83793058,
+        "Telnet Brute Force": -0.83793058
+      },
+      "ports_MANY": {
+        "TCP Scan": 0.14586499,
+        "Telnet Brute Force": -0.14586499
+      },
+      "top_port_is_23": {
+        "TCP Scan": -0.53559618,
+        "Telnet Brute Force": 0.53559618
+      },
+      "top_port_is_2323": {
+        "TCP Scan": 0.5,
+        "Telnet Brute Force": -0.5
+      }
+    },
+    "relevance_max_abs": {
+      "flow_truncated": 0.2847474,
+      "duration_s": 0.5470084,
+      "packet_n": 0.58670751,
+      "rate_pps": 0.58390916,
+      "fanout_hosts": 0.94966359,
+      "probe_pct": 0.99990687,
+      "data_pct": 0.99991035,
+      "targeted_port_n": 0.6167001,
+      "syn_pct": 0.99916273,
+      "synack_pct": 0.98060198,
+      "ack_pct": 0.99988858,
+      "psh_pct": 0.99991035,
+      "rst_pct": 0.99967706,
+      "fin_pct": 0.99981152,
+      "top_port": 0.46218554,
+      "top_port_pct": 0.90154442,
+      "distinct_ports": 0.6167001,
+      "distinct_hosts": 0.94966359,
+      "telnet_pct": 0.99991035,
+      "fanout_HIGH": 1.0,
+      "probe_HIGH": 1.0,
+      "data_HIGH": 1.0,
+      "ports_FEW": 0.83793058,
+      "ports_MANY": 0.14586499,
+      "top_port_is_23": 0.53559618,
+      "top_port_is_2323": 0.5
+    },
+    "dropped_pearson": [
+      "flow_truncated",
+      "ports_MANY"
+    ],
+    "vif_removals": [
+      {
+        "feature": "distinct_ports",
+        "vif": null,
+        "max_abs_pearson": 0.6167001
+      },
+      {
+        "feature": "distinct_hosts",
+        "vif": null,
+        "max_abs_pearson": 0.94966359
+      },
+      {
+        "feature": "data_pct",
+        "vif": null,
+        "max_abs_pearson": 0.99991035
+      },
+      {
+        "feature": "psh_pct",
+        "vif": null,
+        "max_abs_pearson": 0.99991035
+      },
+      {
+        "feature": "data_HIGH",
+        "vif": null,
+        "max_abs_pearson": 1.0
+      },
+      {
+        "feature": "fanout_HIGH",
+        "vif": null,
+        "max_abs_pearson": 1.0
+      },
+      {
+        "feature": "ack_pct",
+        "vif": 214268.69413676736,
+        "max_abs_pearson": 0.99988858
+      },
+      {
+        "feature": "packet_n",
+        "vif": 100882.1159328007,
+        "max_abs_pearson": 0.58670751
+      },
+      {
+        "feature": "probe_pct",
+        "vif": 32600.505832531326,
+        "max_abs_pearson": 0.99990687
+      },
+      {
+        "feature": "probe_HIGH",
+        "vif": 10645.356192540776,
+        "max_abs_pearson": 1.0
+      },
+      {
+        "feature": "telnet_pct",
+        "vif": 8631.468884339429,
+        "max_abs_pearson": 0.99991035
+      },
+      {
+        "feature": "rst_pct",
+        "vif": 5700.005842300165,
+        "max_abs_pearson": 0.99967706
+      },
+      {
+        "feature": "fin_pct",
+        "vif": 2685.4584707939553,
+        "max_abs_pearson": 0.99981152
+      },
+      {
+        "feature": "top_port_pct",
+        "vif": 304.5657110862345,
+        "max_abs_pearson": 0.90154442
+      },
+      {
+        "feature": "fanout_hosts",
+        "vif": 43.025615531754525,
+        "max_abs_pearson": 0.94966359
+      },
+      {
+        "feature": "top_port_is_23",
+        "vif": 33.72637362604361,
+        "max_abs_pearson": 0.53559618
+      },
+      {
+        "feature": "syn_pct",
+        "vif": 25.020565952680354,
+        "max_abs_pearson": 0.99916273
+      },
+      {
+        "feature": "synack_pct",
+        "vif": 5.203659769383724,
+        "max_abs_pearson": 0.98060198
+      }
+    ],
+    "retained": [
+      "duration_s",
+      "rate_pps",
+      "targeted_port_n",
+      "top_port",
+      "ports_FEW",
+      "top_port_is_2323"
+    ],
+    "retained_work_indices": [
+      2,
+      4,
+      8,
+      15,
+      23,
+      26
+    ],
+    "final_vif": {
+      "duration_s": 1.3706939902884927,
+      "rate_pps": 1.85628823062425,
+      "targeted_port_n": 2.630160749437673,
+      "top_port": 3.233986658134552,
+      "ports_FEW": 1.8847547470686157,
+      "top_port_is_2323": 3.204151005356671
+    }
+  },
+  "tcp_rf": {
+    "pearson_threshold": 0.3,
+    "vif_threshold": 5.0,
+    "classes": [
+      "TCP Scan",
+      "Telnet Brute Force"
+    ],
+    "candidate_count": 54,
+    "dropped_constant": [
+      "tcp_summary_present",
+      "tcp_summary_present__missing",
+      "flow_truncated__missing",
+      "duration_s__missing",
+      "packet_n__missing",
+      "rate_pps__missing",
+      "fanout_hosts__missing",
+      "probe_pct__missing",
+      "data_pct__missing",
+      "targeted_port_n__missing",
+      "syn_pct__missing",
+      "synack_pct__missing",
+      "ack_pct__missing",
+      "psh_pct__missing",
+      "rst_pct__missing",
+      "fin_pct__missing",
+      "top_port__missing",
+      "top_port_pct__missing",
+      "distinct_ports__missing",
+      "distinct_hosts__missing",
+      "telnet_pct__missing",
+      "fanout_HIGH__missing",
+      "probe_HIGH__missing",
+      "data_HIGH__missing",
+      "ports_FEW__missing",
+      "ports_MANY__missing",
+      "top_port_is_23__missing",
+      "top_port_is_2323__missing"
+    ],
+    "pearson": {
+      "flow_truncated": {
+        "TCP Scan": 0.2847474,
+        "Telnet Brute Force": -0.2847474
+      },
+      "duration_s": {
+        "TCP Scan": 0.5470084,
+        "Telnet Brute Force": -0.5470084
+      },
+      "packet_n": {
+        "TCP Scan": 0.58670751,
+        "Telnet Brute Force": -0.58670751
+      },
+      "rate_pps": {
+        "TCP Scan": 0.58390916,
+        "Telnet Brute Force": -0.58390916
+      },
+      "fanout_hosts": {
+        "TCP Scan": 0.94966359,
+        "Telnet Brute Force": -0.94966359
+      },
+      "probe_pct": {
+        "TCP Scan": 0.99990687,
+        "Telnet Brute Force": -0.99990687
+      },
+      "data_pct": {
+        "TCP Scan": -0.99991035,
+        "Telnet Brute Force": 0.99991035
+      },
+      "targeted_port_n": {
+        "TCP Scan": 0.6167001,
+        "Telnet Brute Force": -0.6167001
+      },
+      "syn_pct": {
+        "TCP Scan": 0.99916273,
+        "Telnet Brute Force": -0.99916273
+      },
+      "synack_pct": {
+        "TCP Scan": -0.98060198,
+        "Telnet Brute Force": 0.98060198
+      },
+      "ack_pct": {
+        "TCP Scan": -0.99988858,
+        "Telnet Brute Force": 0.99988858
+      },
+      "psh_pct": {
+        "TCP Scan": -0.99991035,
+        "Telnet Brute Force": 0.99991035
+      },
+      "rst_pct": {
+        "TCP Scan": 0.99967706,
+        "Telnet Brute Force": -0.99967706
+      },
+      "fin_pct": {
+        "TCP Scan": -0.99981152,
+        "Telnet Brute Force": 0.99981152
+      },
+      "top_port": {
+        "TCP Scan": 0.46218554,
+        "Telnet Brute Force": -0.46218554
+      },
+      "top_port_pct": {
+        "TCP Scan": -0.90154442,
+        "Telnet Brute Force": 0.90154442
+      },
+      "distinct_ports": {
+        "TCP Scan": 0.6167001,
+        "Telnet Brute Force": -0.6167001
+      },
+      "distinct_hosts": {
+        "TCP Scan": 0.94966359,
+        "Telnet Brute Force": -0.94966359
+      },
+      "telnet_pct": {
+        "TCP Scan": -0.99991035,
+        "Telnet Brute Force": 0.99991035
+      },
+      "fanout_HIGH": {
+        "TCP Scan": 1.0,
+        "Telnet Brute Force": -1.0
+      },
+      "probe_HIGH": {
+        "TCP Scan": 1.0,
+        "Telnet Brute Force": -1.0
+      },
+      "data_HIGH": {
+        "TCP Scan": -1.0,
+        "Telnet Brute Force": 1.0
+      },
+      "ports_FEW": {
+        "TCP Scan": 0.83793058,
+        "Telnet Brute Force": -0.83793058
+      },
+      "ports_MANY": {
+        "TCP Scan": 0.14586499,
+        "Telnet Brute Force": -0.14586499
+      },
+      "top_port_is_23": {
+        "TCP Scan": -0.53559618,
+        "Telnet Brute Force": 0.53559618
+      },
+      "top_port_is_2323": {
+        "TCP Scan": 0.5,
+        "Telnet Brute Force": -0.5
+      }
+    },
+    "relevance_max_abs": {
+      "flow_truncated": 0.2847474,
+      "duration_s": 0.5470084,
+      "packet_n": 0.58670751,
+      "rate_pps": 0.58390916,
+      "fanout_hosts": 0.94966359,
+      "probe_pct": 0.99990687,
+      "data_pct": 0.99991035,
+      "targeted_port_n": 0.6167001,
+      "syn_pct": 0.99916273,
+      "synack_pct": 0.98060198,
+      "ack_pct": 0.99988858,
+      "psh_pct": 0.99991035,
+      "rst_pct": 0.99967706,
+      "fin_pct": 0.99981152,
+      "top_port": 0.46218554,
+      "top_port_pct": 0.90154442,
+      "distinct_ports": 0.6167001,
+      "distinct_hosts": 0.94966359,
+      "telnet_pct": 0.99991035,
+      "fanout_HIGH": 1.0,
+      "probe_HIGH": 1.0,
+      "data_HIGH": 1.0,
+      "ports_FEW": 0.83793058,
+      "ports_MANY": 0.14586499,
+      "top_port_is_23": 0.53559618,
+      "top_port_is_2323": 0.5
+    },
+    "dropped_pearson": [
+      "flow_truncated",
+      "ports_MANY"
+    ],
+    "vif_removals": [
+      {
+        "feature": "distinct_ports",
+        "vif": null,
+        "max_abs_pearson": 0.6167001
+      },
+      {
+        "feature": "distinct_hosts",
+        "vif": null,
+        "max_abs_pearson": 0.94966359
+      },
+      {
+        "feature": "data_pct",
+        "vif": null,
+        "max_abs_pearson": 0.99991035
+      },
+      {
+        "feature": "psh_pct",
+        "vif": null,
+        "max_abs_pearson": 0.99991035
+      },
+      {
+        "feature": "data_HIGH",
+        "vif": null,
+        "max_abs_pearson": 1.0
+      },
+      {
+        "feature": "fanout_HIGH",
+        "vif": null,
+        "max_abs_pearson": 1.0
+      },
+      {
+        "feature": "ack_pct",
+        "vif": 214268.69413676736,
+        "max_abs_pearson": 0.99988858
+      },
+      {
+        "feature": "packet_n",
+        "vif": 100882.1159328007,
+        "max_abs_pearson": 0.58670751
+      },
+      {
+        "feature": "probe_pct",
+        "vif": 32600.505832531326,
+        "max_abs_pearson": 0.99990687
+      },
+      {
+        "feature": "probe_HIGH",
+        "vif": 10645.356192540776,
+        "max_abs_pearson": 1.0
+      },
+      {
+        "feature": "telnet_pct",
+        "vif": 8631.468884339429,
+        "max_abs_pearson": 0.99991035
+      },
+      {
+        "feature": "rst_pct",
+        "vif": 5700.005842300165,
+        "max_abs_pearson": 0.99967706
+      },
+      {
+        "feature": "fin_pct",
+        "vif": 2685.4584707939553,
+        "max_abs_pearson": 0.99981152
+      },
+      {
+        "feature": "top_port_pct",
+        "vif": 304.5657110862345,
+        "max_abs_pearson": 0.90154442
+      },
+      {
+        "feature": "fanout_hosts",
+        "vif": 43.025615531754525,
+        "max_abs_pearson": 0.94966359
+      },
+      {
+        "feature": "top_port_is_23",
+        "vif": 33.72637362604361,
+        "max_abs_pearson": 0.53559618
+      },
+      {
+        "feature": "syn_pct",
+        "vif": 25.020565952680354,
+        "max_abs_pearson": 0.99916273
+      },
+      {
+        "feature": "synack_pct",
+        "vif": 5.203659769383724,
+        "max_abs_pearson": 0.98060198
+      }
+    ],
+    "retained": [
+      "duration_s",
+      "rate_pps",
+      "targeted_port_n",
+      "top_port",
+      "ports_FEW",
+      "top_port_is_2323"
+    ],
+    "retained_work_indices": [
+      2,
+      4,
+      8,
+      15,
+      23,
+      26
+    ],
+    "final_vif": {
+      "duration_s": 1.3706939902884927,
+      "rate_pps": 1.85628823062425,
+      "targeted_port_n": 2.630160749437673,
+      "top_port": 3.233986658134552,
+      "ports_FEW": 1.8847547470686157,
+      "top_port_is_2323": 3.204151005356671
+    }
+  }
+}

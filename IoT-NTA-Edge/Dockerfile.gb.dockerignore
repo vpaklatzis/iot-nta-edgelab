@@ -16,7 +16,7 @@ models_extra/
 !src/gb_features.py
 !src/metrics.py
 !src/stats.py
-!src/fix_v3_targets.py
+!src/traffic_rules.py
 !src/prompts.py
 !artifacts/
 !artifacts/gb/
@@ -30,11 +30,6 @@ models_extra/
 !artifacts/gb/robust_v2_dev/coap_gb.joblib
 !artifacts/gb/robust_v2_dev/mqtt_gb.joblib
 !artifacts/gb/robust_v2_dev/tcp_gb.joblib
-!artifacts/gb/robust_v2/
-!artifacts/gb/robust_v2/manifest.json
-!artifacts/gb/robust_v2/coap_gb.joblib
-!artifacts/gb/robust_v2/mqtt_gb.joblib
-!artifacts/gb/robust_v2/tcp_gb.joblib
 !artifacts/rf/
 !artifacts/rf/robust_v2_dev/
 !artifacts/rf/robust_v2_dev/manifest.json

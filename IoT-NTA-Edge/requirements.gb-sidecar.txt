@@ -1,0 +1,8 @@
+# Minimal runtime for the persisted sklearn Gradient Boosting parity-v1 bundle.
+# Keep this separate from the fine-tuning environment: the sidecar does not need torch, transformers,
+# CUDA, or HTTP-framework dependencies.
+joblib==1.5.3
+numpy==2.4.4
+scikit-learn==1.7.2
+scipy==1.17.1
+threadpoolctl==3.6.0

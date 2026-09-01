@@ -1,0 +1,61 @@
+# Optional Python serving sidecar for one reviewed classical-model bundle.
+# Build context must be IoT-NTA-Edge. Gradient Boosting parity-v1 remains the exact default;
+# RF/Gaussian-NB robust-v2-dev are explicit algorithm+bundle selections.
+FROM python:3.12-slim AS bundle-selector
+
+ARG GB_BUNDLE_DIR=artifacts/gb/parity_v1
+ARG CLASSICAL_ALGORITHM=gb
+
+# Dockerfile.gb.dockerignore admits only the four reviewed bundle locations.  Validate the
+# algorithm/path pair again here so a direct docker build cannot cross-pair a model identity.
+COPY artifacts/ /reviewed/artifacts/
+RUN case "${GB_BUNDLE_DIR}:${CLASSICAL_ALGORITHM}" in \
+      artifacts/gb/parity_v1:gb|artifacts/gb/robust_v2_dev:gb|artifacts/rf/robust_v2_dev:rf|artifacts/nb/robust_v2_dev:nb) ;; \
+      *) echo "unsupported classical bundle/algorithm pair: ${GB_BUNDLE_DIR}:${CLASSICAL_ALGORITHM}" >&2; exit 2 ;; \
+    esac \
+    && selected="/reviewed/${GB_BUNDLE_DIR}" \
+    && test -f "${selected}/manifest.json" \
+    && test -f "${selected}/coap_${CLASSICAL_ALGORITHM}.joblib" \
+    && test -f "${selected}/mqtt_${CLASSICAL_ALGORITHM}.joblib" \
+    && test -f "${selected}/tcp_${CLASSICAL_ALGORITHM}.joblib" \
+    && mkdir -p /selected \
+    && cp "${selected}/manifest.json" "/selected/manifest.json" \
+    && cp "${selected}/coap_${CLASSICAL_ALGORITHM}.joblib" "/selected/coap_${CLASSICAL_ALGORITHM}.joblib" \
+    && cp "${selected}/mqtt_${CLASSICAL_ALGORITHM}.joblib" "/selected/mqtt_${CLASSICAL_ALGORITHM}.joblib" \
+    && cp "${selected}/tcp_${CLASSICAL_ALGORITHM}.joblib" "/selected/tcp_${CLASSICAL_ALGORITHM}.joblib"
+
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/src \
+    CLASSICAL_MODEL_DIR=/app/artifacts/classical/deployed \
+    GB_MODEL_DIR=/app/artifacts/classical/deployed
+
+WORKDIR /app
+
+COPY requirements.gb-sidecar.txt /tmp/requirements.gb-sidecar.txt
+RUN pip install --no-cache-dir --requirement /tmp/requirements.gb-sidecar.txt
+
+# gb_baseline imports metrics for its shared evaluation helpers; these are the minimal transitive
+# source files required to import the persisted predictor without the training/GPU stack.
+COPY src/gb_sidecar.py src/gb_baseline.py src/gb_features.py src/metrics.py src/stats.py \
+     src/traffic_rules.py src/prompts.py /app/src/
+
+# The selector stage may see the reviewed build-context allowlist, but only the explicitly selected
+# manifest and three protocol artifacts are copied into the final runtime image.
+ARG GB_BUNDLE_DIR=artifacts/gb/parity_v1
+ARG CLASSICAL_ALGORITHM=gb
+ENV GB_BUNDLE_DIR=${GB_BUNDLE_DIR} \
+    CLASSICAL_ALGORITHM=${CLASSICAL_ALGORITHM}
+COPY --from=bundle-selector /selected/ /app/artifacts/classical/deployed/
+
+RUN addgroup --system gb && adduser --system --ingroup gb --home /nonexistent gb \
+    && chown -R gb:gb /app
+USER gb
+
+EXPOSE 8090
+HEALTHCHECK --interval=15s --timeout=3s --start-period=15s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health', timeout=2).read()"
+
+CMD ["python", "-m", "gb_sidecar", "--host", "0.0.0.0", "--port", "8090"]

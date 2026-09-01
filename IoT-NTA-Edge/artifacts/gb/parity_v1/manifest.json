@@ -1,0 +1,92 @@
+{
+  "kind": "classical_tabular",
+  "arm": "gb",
+  "feature_schema_version": "parity_v1",
+  "feature_schema_hash": "6437fcf5e2816f1064e101bfd4b74a99f9aabeed0f013b11a0a85eb02d3bdfac",
+  "seed": 42,
+  "pearson_threshold": 0.3,
+  "vif_threshold": 5.0,
+  "sample_weight_policy": "inverse frequency after exact duplicate collapse, calculated per fitting fold",
+  "split_hashes": {
+    "coap_train": "fb068a439ed0d7e46422eaac6f06b6c253dc54517bb213b6039f0f1a4a23ee3b",
+    "coap_val": "a1d8e81466ab0a10d4b78302f8563f4d91165bc7effdcffc8956fe8d2e829530",
+    "coap_test": "f288c9b2ea39d625dd86a164764784e23f83ee92338a13cbdcf2999a6c083cd9",
+    "mqtt_train": "1383326c5623a4675b79d3b18670ca362b460c9d7b4039809ec4ba24de96e649",
+    "mqtt_val": "88326ae36174608d5d5c5481728cc446c29d5d18f58326da895855b77f7fdca9",
+    "mqtt_test": "bc9daa43de44f06afb9ba7a8fa06364fa57e17b25815f4781650ee76b7168df2",
+    "tcp_train": "95b1f3d82fe736b2be5c1b2818123698e5d16007fbb4906d2bbf4474ca06fc5b",
+    "tcp_val": "6657d1950a7eb4fd45077e562953f4fa1292aa27bfaa3b14d14c77551d3a4e02",
+    "tcp_test": "e9ed2df0f6bacbec6bafa8783e0ce340db165c8a5f7ed6639b91789af4358b59"
+  },
+  "split_audit": {
+    "protocols": {
+      "coap": {
+        "n": {
+          "train": 731,
+          "val": 110,
+          "test": 146
+        },
+        "full_overlap": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "bare_body_label_conflicts": 0
+      },
+      "mqtt": {
+        "n": {
+          "train": 772,
+          "val": 179,
+          "test": 237
+        },
+        "full_overlap": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "bare_body_label_conflicts": 2
+      },
+      "tcp": {
+        "n": {
+          "train": 390,
+          "val": 90,
+          "test": 120
+        },
+        "full_overlap": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "bare_body_label_conflicts": 0
+      }
+    },
+    "pass": true
+  },
+  "test_snapshot": {
+    "n": 503,
+    "fingerprint": "3c0d8b1e016c98f14f822a6fb97ea4243e345ceda56f15d0f4e0d23695c5a947"
+  },
+  "algorithms": [
+    "gb",
+    "nb",
+    "rf"
+  ],
+  "artifacts": {
+    "coap_gb": "artifacts/gb/parity_v1/coap_gb.joblib",
+    "coap_nb": "artifacts/gb/parity_v1/coap_nb.joblib",
+    "coap_rf": "artifacts/gb/parity_v1/coap_rf.joblib",
+    "mqtt_gb": "artifacts/gb/parity_v1/mqtt_gb.joblib",
+    "mqtt_nb": "artifacts/gb/parity_v1/mqtt_nb.joblib",
+    "mqtt_rf": "artifacts/gb/parity_v1/mqtt_rf.joblib",
+    "tcp_gb": "artifacts/gb/parity_v1/tcp_gb.joblib",
+    "tcp_nb": "artifacts/gb/parity_v1/tcp_nb.joblib",
+    "tcp_rf": "artifacts/gb/parity_v1/tcp_rf.joblib"
+  },
+  "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+  "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+  "numpy": "2.4.4",
+  "sklearn": "1.7.2",
+  "joblib": "1.5.3",
+  "created_unix": 1783682303.3185937,
+  "test_labels_used_for_fit_or_selection": false
+}

@@ -1,0 +1,209 @@
+{
+  "schema_version": "iot-nta-edge.classical-robust-manifest/v1",
+  "kind": "classical_tabular",
+  "arm": "nb_robust_v2_dev",
+  "model_name": "gaussian-nb-robust-v2-dev",
+  "model_version": "robust_v2_dev",
+  "lifecycle": "development_only",
+  "development_only": true,
+  "headline_eligible": false,
+  "development_reasons": [
+    "arm/model version is explicitly robust_v2_dev",
+    "content-hash grouping fallback used because campaign IDs were unavailable"
+  ],
+  "feature_schema_version": "parity_v1",
+  "feature_schema_hash": "6437fcf5e2816f1064e101bfd4b74a99f9aabeed0f013b11a0a85eb02d3bdfac",
+  "algorithm": "nb",
+  "algorithms": [
+    "nb"
+  ],
+  "estimator": "GaussianNB",
+  "seed": 42,
+  "pearson_threshold": 0.3,
+  "vif_threshold": 5.0,
+  "mandatory_features": {
+    "mqtt": [
+      "rate_ELEVATED",
+      "rate_HIGH",
+      "payload_SMALL",
+      "payload_LARGE",
+      "tiny_HIGH",
+      "msg_CONNECT_HEAVY"
+    ],
+    "tcp": [
+      "fanout_HIGH",
+      "probe_HIGH",
+      "data_HIGH",
+      "ports_FEW",
+      "ports_MANY",
+      "top_port_is_23",
+      "top_port_is_2323"
+    ]
+  },
+  "hyperparameter_grid": [
+    {
+      "var_smoothing": 1e-12
+    },
+    {
+      "var_smoothing": 1e-11
+    },
+    {
+      "var_smoothing": 1e-10
+    },
+    {
+      "var_smoothing": 1e-09
+    },
+    {
+      "var_smoothing": 1e-08
+    },
+    {
+      "var_smoothing": 1e-07
+    },
+    {
+      "var_smoothing": 1e-06
+    },
+    {
+      "var_smoothing": 1e-05
+    },
+    {
+      "var_smoothing": 0.0001
+    },
+    {
+      "var_smoothing": 0.001
+    }
+  ],
+  "nb_grid": [
+    {
+      "var_smoothing": 1e-12
+    },
+    {
+      "var_smoothing": 1e-11
+    },
+    {
+      "var_smoothing": 1e-10
+    },
+    {
+      "var_smoothing": 1e-09
+    },
+    {
+      "var_smoothing": 1e-08
+    },
+    {
+      "var_smoothing": 1e-07
+    },
+    {
+      "var_smoothing": 1e-06
+    },
+    {
+      "var_smoothing": 1e-05
+    },
+    {
+      "var_smoothing": 0.0001
+    },
+    {
+      "var_smoothing": 0.001
+    }
+  ],
+  "training_partitions": [
+    "train",
+    "val"
+  ],
+  "forbidden_fit_partitions": [
+    "confirm",
+    "live",
+    "test"
+  ],
+  "test_labels_used_for_fit_or_selection": false,
+  "test_content_used_only_for_leakage_audit": true,
+  "live_windows_used_for_fit_or_selection": false,
+  "frozen_test_content_overlap": {
+    "mqtt": 0,
+    "tcp": 0
+  },
+  "sample_weight_policy": "inverse class frequency inside every fitting fold/final fit",
+  "class_weight_policy": "not applicable to GaussianNB",
+  "algorithm_limitations": "GaussianNB assumes conditionally independent Gaussian features; protected correlated/constant prompt indicators are intentionally retained for policy parity, so confidence may be overconfident and is not treated as calibrated.",
+  "corpus": {
+    "source_kind": "legacy_frozen_train_val",
+    "paths": [
+      "data/mqtt_{train,val}.jsonl",
+      "data/tcp_{train,val}.jsonl"
+    ],
+    "confirm_rows_withheld": 0,
+    "warning": "legacy rows have no immutable campaign_id"
+  },
+  "training": {
+    "mqtt": {
+      "n": 951,
+      "fingerprint": "1e590e1a11125edac698d002b18002cba76a50a9887fd4da8b829105b2087656",
+      "partitions": {
+        "train": 772,
+        "val": 179
+      },
+      "grouping": {
+        "strategy": "content_sha256",
+        "development_only": true,
+        "publishable": false,
+        "headline_eligible": false,
+        "reason": "legacy rows lack immutable campaign IDs; adjacent windows may cross folds",
+        "missing_campaign_rows": 951,
+        "n_groups": 951,
+        "folds": 5,
+        "class_group_counts": {
+          "Benign": 319,
+          "MQTT DoS": 314,
+          "MQTT Malformed Data": 318
+        }
+      }
+    },
+    "tcp": {
+      "n": 480,
+      "fingerprint": "b562c3cbe5aa3f5a180b7c3cfbff556d302d829e5fb3c7231446318d7cb5d3af",
+      "partitions": {
+        "train": 390,
+        "val": 90
+      },
+      "grouping": {
+        "strategy": "content_sha256",
+        "development_only": true,
+        "publishable": false,
+        "headline_eligible": false,
+        "reason": "legacy rows lack immutable campaign IDs; adjacent windows may cross folds",
+        "missing_campaign_rows": 480,
+        "n_groups": 480,
+        "folds": 5,
+        "class_group_counts": {
+          "TCP Scan": 240,
+          "Telnet Brute Force": 240
+        }
+      }
+    }
+  },
+  "coap": {
+    "mode": "inherited_byte_for_byte",
+    "algorithm": "nb",
+    "source_arm": "gb",
+    "source_model_dir": "artifacts/gb/parity_v1",
+    "source_artifact": "artifacts/gb/parity_v1/coap_nb.joblib",
+    "sha256": "e9f646c72150ded38bee03875697a79a2bdf6527e44220dd6c086d6171d1a24d",
+    "selection_policy": "unchanged parity_v1 Pearson+VIF",
+    "trained_by_robust_v2": false,
+    "target_arm": "nb_robust_v2_dev"
+  },
+  "artifacts": {
+    "coap_nb": "artifacts/nb/robust_v2_dev/coap_nb.joblib",
+    "mqtt_nb": "artifacts/nb/robust_v2_dev/mqtt_nb.joblib",
+    "tcp_nb": "artifacts/nb/robust_v2_dev/tcp_nb.joblib"
+  },
+  "artifact_sha256": {
+    "coap_nb": "e9f646c72150ded38bee03875697a79a2bdf6527e44220dd6c086d6171d1a24d",
+    "mqtt_nb": "d01d08c0c19a27557b1fb8105b3f381841e3fa0f88112af2a57374288754a672",
+    "tcp_nb": "329b9e3c1e42d96f00d8f362a15a9afefc1898dc6694f526acd8f02512ff0ea3"
+  },
+  "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+  "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+  "numpy": "2.4.4",
+  "sklearn": "1.7.2",
+  "joblib": "1.5.3",
+  "created_unix": 1783720050.9268482
+}

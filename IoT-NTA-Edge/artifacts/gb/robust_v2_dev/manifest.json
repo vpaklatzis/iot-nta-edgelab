@@ -1,0 +1,334 @@
+{
+  "schema_version": "iot-nta-edge.gb-robust-manifest/v1",
+  "kind": "classical_tabular",
+  "arm": "gb_robust_v2_dev",
+  "model_name": "gb-robust-v2-dev",
+  "model_version": "robust_v2_dev",
+  "lifecycle": "development_only",
+  "development_only": true,
+  "headline_eligible": false,
+  "development_reasons": [
+    "arm/model version is explicitly robust_v2_dev",
+    "content-hash grouping fallback used because campaign IDs were unavailable"
+  ],
+  "feature_schema_version": "parity_v1",
+  "feature_schema_hash": "6437fcf5e2816f1064e101bfd4b74a99f9aabeed0f013b11a0a85eb02d3bdfac",
+  "algorithm": "gb",
+  "algorithms": [
+    "gb"
+  ],
+  "seed": 42,
+  "pearson_threshold": 0.3,
+  "vif_threshold": 5.0,
+  "mandatory_features": {
+    "mqtt": [
+      "rate_ELEVATED",
+      "rate_HIGH",
+      "payload_SMALL",
+      "payload_LARGE",
+      "tiny_HIGH",
+      "msg_CONNECT_HEAVY"
+    ],
+    "tcp": [
+      "fanout_HIGH",
+      "probe_HIGH",
+      "data_HIGH",
+      "ports_FEW",
+      "ports_MANY",
+      "top_port_is_23",
+      "top_port_is_2323"
+    ]
+  },
+  "gb_grid": [
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 1,
+      "min_samples_leaf": 5,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 1,
+      "min_samples_leaf": 10,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 1,
+      "min_samples_leaf": 20,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_samples_leaf": 5,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_samples_leaf": 10,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_samples_leaf": 20,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_samples_leaf": 5,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_samples_leaf": 10,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_samples_leaf": 20,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_samples_leaf": 5,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_samples_leaf": 10,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_samples_leaf": 20,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 1,
+      "min_samples_leaf": 5,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 1,
+      "min_samples_leaf": 10,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 1,
+      "min_samples_leaf": 20,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_samples_leaf": 5,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_samples_leaf": 10,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 2,
+      "min_samples_leaf": 20,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_samples_leaf": 5,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_samples_leaf": 10,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_samples_leaf": 20,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_samples_leaf": 5,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_samples_leaf": 10,
+      "subsample": 1.0,
+      "random_state": 42
+    },
+    {
+      "n_estimators": 200,
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_samples_leaf": 20,
+      "subsample": 1.0,
+      "random_state": 42
+    }
+  ],
+  "training_partitions": [
+    "train",
+    "val"
+  ],
+  "forbidden_fit_partitions": [
+    "confirm",
+    "live",
+    "test"
+  ],
+  "test_labels_used_for_fit_or_selection": false,
+  "test_content_used_only_for_leakage_audit": true,
+  "live_windows_used_for_fit_or_selection": false,
+  "frozen_test_content_overlap": {
+    "mqtt": 0,
+    "tcp": 0
+  },
+  "sample_weight_policy": "inverse class frequency inside every fitting fold/final fit",
+  "corpus": {
+    "source_kind": "legacy_frozen_train_val",
+    "paths": [
+      "data/mqtt_{train,val}.jsonl",
+      "data/tcp_{train,val}.jsonl"
+    ],
+    "confirm_rows_withheld": 0,
+    "warning": "legacy rows have no immutable campaign_id"
+  },
+  "training": {
+    "mqtt": {
+      "n": 951,
+      "fingerprint": "1e590e1a11125edac698d002b18002cba76a50a9887fd4da8b829105b2087656",
+      "partitions": {
+        "train": 772,
+        "val": 179
+      },
+      "grouping": {
+        "strategy": "content_sha256",
+        "development_only": true,
+        "publishable": false,
+        "headline_eligible": false,
+        "reason": "legacy rows lack immutable campaign IDs; adjacent windows may cross folds",
+        "missing_campaign_rows": 951,
+        "n_groups": 951,
+        "folds": 5,
+        "class_group_counts": {
+          "Benign": 319,
+          "MQTT DoS": 314,
+          "MQTT Malformed Data": 318
+        }
+      }
+    },
+    "tcp": {
+      "n": 480,
+      "fingerprint": "b562c3cbe5aa3f5a180b7c3cfbff556d302d829e5fb3c7231446318d7cb5d3af",
+      "partitions": {
+        "train": 390,
+        "val": 90
+      },
+      "grouping": {
+        "strategy": "content_sha256",
+        "development_only": true,
+        "publishable": false,
+        "headline_eligible": false,
+        "reason": "legacy rows lack immutable campaign IDs; adjacent windows may cross folds",
+        "missing_campaign_rows": 480,
+        "n_groups": 480,
+        "folds": 5,
+        "class_group_counts": {
+          "TCP Scan": 240,
+          "Telnet Brute Force": 240
+        }
+      }
+    }
+  },
+  "coap": {
+    "mode": "inherited_byte_for_byte",
+    "source_arm": "gb",
+    "source_model_dir": "artifacts/gb/parity_v1",
+    "source_artifact": "artifacts/gb/parity_v1/coap_gb.joblib",
+    "sha256": "8bb9a1eabdc93e08ebd3afa6848f7c5c4afd19e4ca6123b0286a0dbb2124ac55",
+    "selection_policy": "unchanged parity_v1 Pearson+VIF",
+    "trained_by_robust_v2": false
+  },
+  "artifacts": {
+    "coap_gb": "artifacts/gb/robust_v2_dev/coap_gb.joblib",
+    "mqtt_gb": "artifacts/gb/robust_v2_dev/mqtt_gb.joblib",
+    "tcp_gb": "artifacts/gb/robust_v2_dev/tcp_gb.joblib"
+  },
+  "artifact_sha256": {
+    "coap_gb": "8bb9a1eabdc93e08ebd3afa6848f7c5c4afd19e4ca6123b0286a0dbb2124ac55",
+    "mqtt_gb": "43c161b6d18ba013215887545a810f1a9b1ec91c75d89ae285918fc68407d94f",
+    "tcp_gb": "a26b6e1a732912dfd395821ddfb87516c8148ad79ebea0be1670fd721884ede9"
+  },
+  "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+  "platform": "Linux-6.18.7-76061807-generic-x86_64-with-glibc2.39",
+  "numpy": "2.4.4",
+  "sklearn": "1.7.2",
+  "joblib": "1.5.3",
+  "created_unix": 1783708068.197216
+}
