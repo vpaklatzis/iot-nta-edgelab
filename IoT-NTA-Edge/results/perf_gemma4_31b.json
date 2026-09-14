@@ -1,0 +1,17 @@
+{
+  "livekey": "gemma4_31b",
+  "arm": "gemma4_31b_q4",
+  "ctx": 16384,
+  "parallel": 4,
+  "n_windows": 100,
+  "lat_p50_ms": 1633.3,
+  "lat_p95_ms": 3474.0,
+  "lat_p99_ms": 3847.1,
+  "lat_mean_ms": 1824.6,
+  "prefill_tok_per_s": 2349.4,
+  "decode_tok_per_s": 68.9,
+  "peak_vram_gb": 23.75,
+  "peak_vram_total_gb": 28.57,
+  "peak_rss_gb": 17.41,
+  "gguf_gib": 17.07
+}

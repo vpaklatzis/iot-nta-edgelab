@@ -1,0 +1,19 @@
+model,variant,prediction_scope,scenario,metric,attack,k,n,rate,ci95_low,ci95_high,source
+GB,robust_v2_dev,deployed_capture_predictions,coap_chaos,recall,CoAP Amplification,419,420,0.9976,0.9866,0.9996,IoT-NTA-Edge/results/aggregate_coap_chaos_gb_robust_v2_dev_inloop.json
+GB,robust_v2_dev,deployed_capture_predictions,coap_chaos,strict_coap_benign_far,Benign,0,328,0.0,0.0,0.0091,IoT-NTA-Edge/results/aggregate_coap_chaos_gb_robust_v2_dev_inloop.json
+RF,robust_v2_dev,frozen_window_replay,coap_chaos,recall,CoAP Amplification,419,420,0.9976,0.9866,0.9996,IoT-NTA-Edge/results/aggregate_coap_chaos_rf_robust_v2_dev_on_gb_robust_v2_live.json
+RF,robust_v2_dev,frozen_window_replay,coap_chaos,strict_coap_benign_far,Benign,0,328,0.0,0.0,0.0091,IoT-NTA-Edge/results/aggregate_coap_chaos_rf_robust_v2_dev_on_gb_robust_v2_live.json
+GaussianNB,robust_v2_dev,frozen_window_replay,coap_chaos,recall,CoAP Amplification,326,420,0.7762,0.7339,0.8134,IoT-NTA-Edge/results/aggregate_coap_chaos_nb_robust_v2_dev_on_gb_robust_v2_live.json
+GaussianNB,robust_v2_dev,frozen_window_replay,coap_chaos,strict_coap_benign_far,Benign,0,328,0.0,0.0,0.0091,IoT-NTA-Edge/results/aggregate_coap_chaos_nb_robust_v2_dev_on_gb_robust_v2_live.json
+GB,robust_v2_dev,deployed_capture_predictions,mqtt_dos,recall,MQTT DoS,225,225,1.0,0.9832,1.0,IoT-NTA-Edge/results/aggregate_mqtt_dos_gb_robust_v2_dev_inloop.json
+RF,robust_v2_dev,frozen_window_replay,mqtt_dos,recall,MQTT DoS,0,225,0.0,0.0,0.0168,IoT-NTA-Edge/results/aggregate_mqtt_dos_rf_robust_v2_dev_on_gb_robust_v2_live.json
+GaussianNB,robust_v2_dev,frozen_window_replay,mqtt_dos,recall,MQTT DoS,225,225,1.0,0.9832,1.0,IoT-NTA-Edge/results/aggregate_mqtt_dos_nb_robust_v2_dev_on_gb_robust_v2_live.json
+GB,robust_v2_dev,deployed_capture_predictions,mqtt_malformed,recall,MQTT Malformed Data,225,225,1.0,0.9832,1.0,IoT-NTA-Edge/results/aggregate_mqtt_malformed_gb_robust_v2_dev_inloop.json
+RF,robust_v2_dev,frozen_window_replay,mqtt_malformed,recall,MQTT Malformed Data,225,225,1.0,0.9832,1.0,IoT-NTA-Edge/results/aggregate_mqtt_malformed_rf_robust_v2_dev_on_gb_robust_v2_live.json
+GaussianNB,robust_v2_dev,frozen_window_replay,mqtt_malformed,recall,MQTT Malformed Data,225,225,1.0,0.9832,1.0,IoT-NTA-Edge/results/aggregate_mqtt_malformed_nb_robust_v2_dev_on_gb_robust_v2_live.json
+GB,robust_v2_dev,deployed_capture_predictions,tcp_scan,recall,TCP Scan,75,75,1.0,0.9513,1.0,IoT-NTA-Edge/results/aggregate_tcp_scan_gb_robust_v2_dev_inloop.json
+RF,robust_v2_dev,frozen_window_replay,tcp_scan,recall,TCP Scan,75,75,1.0,0.9513,1.0,IoT-NTA-Edge/results/aggregate_tcp_scan_rf_robust_v2_dev_on_gb_robust_v2_live.json
+GaussianNB,robust_v2_dev,frozen_window_replay,tcp_scan,recall,TCP Scan,75,75,1.0,0.9513,1.0,IoT-NTA-Edge/results/aggregate_tcp_scan_nb_robust_v2_dev_on_gb_robust_v2_live.json
+GB,robust_v2_dev,deployed_capture_predictions,telnet_bf,recall,Telnet Brute Force,75,75,1.0,0.9513,1.0,IoT-NTA-Edge/results/aggregate_telnet_bf_gb_robust_v2_dev_inloop.json
+RF,robust_v2_dev,frozen_window_replay,telnet_bf,recall,Telnet Brute Force,75,75,1.0,0.9513,1.0,IoT-NTA-Edge/results/aggregate_telnet_bf_rf_robust_v2_dev_on_gb_robust_v2_live.json
+GaussianNB,robust_v2_dev,frozen_window_replay,telnet_bf,recall,Telnet Brute Force,75,75,1.0,0.9513,1.0,IoT-NTA-Edge/results/aggregate_telnet_bf_nb_robust_v2_dev_on_gb_robust_v2_live.json

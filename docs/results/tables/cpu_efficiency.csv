@@ -1,0 +1,4 @@
+model,workload,n_windows,latency_scope,lat_p50_ms,lat_p95_ms,lat_p99_ms,artifact_kib,peak_rss_mib,source
+GB,separate_frozen_test_503,503,feature_extraction_plus_prediction,0.4,0.5,0.6,176.7001953125,,IoT-NTA-Edge/results/metrics_gb_robust_v2_dev.json
+RF,dedicated_held_out_coap_mqtt_100,100,feature_extraction_plus_prediction_excluding_bundle_load,5.7865,7.2732,8.5532,2891.2,202.7,IoT-NTA-Edge/results/perf_rf_robust_v2_dev.json
+GaussianNB,dedicated_held_out_coap_mqtt_100,100,feature_extraction_plus_prediction_excluding_bundle_load,0.2227,0.4781,0.6056,10.6,184.0,IoT-NTA-Edge/results/perf_nb_robust_v2_dev.json

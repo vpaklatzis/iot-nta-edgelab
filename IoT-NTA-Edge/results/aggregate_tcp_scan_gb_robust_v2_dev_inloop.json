@@ -1,0 +1,183 @@
+{
+  "benign_far": null,
+  "capture_alignment": {
+    "algorithm": "sha256",
+    "captures": [
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run01.jsonl",
+        "rows_scored": 15,
+        "run_index": 1,
+        "sha256": "08ca4dab6fe14e444d1bfb364b8a26a6ef500674b709fdf96eee0c624d3f4440"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run02.jsonl",
+        "rows_scored": 15,
+        "run_index": 2,
+        "sha256": "3924f1a596f93f369011fa1586bde2709ce1c2ad96b89cd98a9ca7659ba592ea"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run03.jsonl",
+        "rows_scored": 15,
+        "run_index": 3,
+        "sha256": "eb8bcb5025ac9a1e62ae85b8c81a87f0d1aa3ffdac50c0af42b28ac50d5c85cb"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run04.jsonl",
+        "rows_scored": 15,
+        "run_index": 4,
+        "sha256": "42b704a550abd0a3e6017a7cf6a97e8d294b22e4d8bea8fc9bee30096939c6ff"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run05.jsonl",
+        "rows_scored": 15,
+        "run_index": 5,
+        "sha256": "5ccf00eb8152ec5a42c52096331165559d37b43e558f90d7ee69f00f536ef6ea"
+      }
+    ],
+    "ordered_capture_sha256": [
+      "08ca4dab6fe14e444d1bfb364b8a26a6ef500674b709fdf96eee0c624d3f4440",
+      "3924f1a596f93f369011fa1586bde2709ce1c2ad96b89cd98a9ca7659ba592ea",
+      "eb8bcb5025ac9a1e62ae85b8c81a87f0d1aa3ffdac50c0af42b28ac50d5c85cb",
+      "42b704a550abd0a3e6017a7cf6a97e8d294b22e4d8bea8fc9bee30096939c6ff",
+      "5ccf00eb8152ec5a42c52096331165559d37b43e558f90d7ee69f00f536ef6ea"
+    ],
+    "runs": 5,
+    "sequence_sha256": "62314ae70da2b6904ccc7e0e225a9fc57000f1bb7066285ca6df321f29251677"
+  },
+  "capture_provenance": [
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run01.jsonl",
+      "rows": 15,
+      "sha256": "08ca4dab6fe14e444d1bfb364b8a26a6ef500674b709fdf96eee0c624d3f4440",
+      "source_line_range": [
+        1,
+        15
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run02.jsonl",
+      "rows": 15,
+      "sha256": "3924f1a596f93f369011fa1586bde2709ce1c2ad96b89cd98a9ca7659ba592ea",
+      "source_line_range": [
+        1,
+        15
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run03.jsonl",
+      "rows": 15,
+      "sha256": "eb8bcb5025ac9a1e62ae85b8c81a87f0d1aa3ffdac50c0af42b28ac50d5c85cb",
+      "source_line_range": [
+        1,
+        15
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run04.jsonl",
+      "rows": 15,
+      "sha256": "42b704a550abd0a3e6017a7cf6a97e8d294b22e4d8bea8fc9bee30096939c6ff",
+      "source_line_range": [
+        1,
+        15
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run05.jsonl",
+      "rows": 15,
+      "sha256": "5ccf00eb8152ec5a42c52096331165559d37b43e558f90d7ee69f00f536ef6ea",
+      "source_line_range": [
+        1,
+        15
+      ]
+    }
+  ],
+  "coap_amp_by_intensity": {},
+  "coap_benign_composition": {
+    "coap_amp_alert_rule": "pred == 'CoAP Amplification'",
+    "composition_unavailable_n": 0,
+    "headline_alert_rule": "pred != 'Benign'",
+    "headline_metric": "benign_far uses this complete strict scope",
+    "mixed_with_amp_coap_amp_fp_count": 0,
+    "mixed_with_amp_fp_count": 0,
+    "mixed_with_amp_n": 0,
+    "n": 0,
+    "pure_benign_coap_amp_fp_count": 0,
+    "pure_benign_fp_count": 0,
+    "pure_benign_n": 0,
+    "scope": "proto == 'coap' and gt == 'Benign'",
+    "strict_coap_amp_fp_count": 0,
+    "strict_fp_count": 0
+  },
+  "coap_binary": null,
+  "files": [
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run01.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run02.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run03.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run04.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/tcp_scan_run05.jsonl"
+  ],
+  "gt_noise_per_run": [
+    {
+      "available": true,
+      "labeled": 15,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 15,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 15,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 15,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 15,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    }
+  ],
+  "mode": "deployed_capture_predictions",
+  "model_key": "gb_robust_v2_dev_inloop",
+  "per_class": {
+    "TCP Scan": {
+      "between_run_mean": 1.0,
+      "between_run_sd": 0.0,
+      "binomial_sd": 0.0,
+      "ci95_run_bootstrap": [
+        1.0,
+        1.0
+      ],
+      "ci95_wilson_iid": [
+        0.9513,
+        1.0
+      ],
+      "k": 75,
+      "n": 75,
+      "recall": 1.0,
+      "reliable": true,
+      "runs_with_class": 5
+    }
+  },
+  "runs": 5,
+  "scenario": "tcp_scan",
+  "schema_version": "iot-nta-edge.live-aggregate/v3",
+  "windows_per_run": [
+    15,
+    15,
+    15,
+    15,
+    15
+  ]
+}

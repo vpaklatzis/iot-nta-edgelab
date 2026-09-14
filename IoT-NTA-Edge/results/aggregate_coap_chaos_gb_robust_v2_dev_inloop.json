@@ -1,0 +1,282 @@
+{
+  "benign_far": {
+    "ci95": [
+      0.0,
+      0.0091
+    ],
+    "far": 0.0,
+    "fp_count": 0,
+    "n": 328
+  },
+  "capture_alignment": {
+    "algorithm": "sha256",
+    "captures": [
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run01.jsonl",
+        "rows_scored": 150,
+        "run_index": 1,
+        "sha256": "22f670848ef9e5a7884ca9520762ad3986ac1acdd3a9acc25c46873e8beca20d"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run02.jsonl",
+        "rows_scored": 149,
+        "run_index": 2,
+        "sha256": "a6dd31ab814ee75064f164a94027c69bb965d119e7f4f57e43a66bf2ee1faa58"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run03.jsonl",
+        "rows_scored": 150,
+        "run_index": 3,
+        "sha256": "52aaea3722ef451979d3aeee278b2dbc72675cc60998e67d15c9f70ef0f6d6f3"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run04.jsonl",
+        "rows_scored": 150,
+        "run_index": 4,
+        "sha256": "fa106765d715bd32933a86364b32b2ad95c9d1c51d9279ce0dc24907e88f5d58"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run05.jsonl",
+        "rows_scored": 149,
+        "run_index": 5,
+        "sha256": "58eaa2119b781018da233729022df59ac9dffaadd5f048613b0817e72fb3cf6e"
+      }
+    ],
+    "ordered_capture_sha256": [
+      "22f670848ef9e5a7884ca9520762ad3986ac1acdd3a9acc25c46873e8beca20d",
+      "a6dd31ab814ee75064f164a94027c69bb965d119e7f4f57e43a66bf2ee1faa58",
+      "52aaea3722ef451979d3aeee278b2dbc72675cc60998e67d15c9f70ef0f6d6f3",
+      "fa106765d715bd32933a86364b32b2ad95c9d1c51d9279ce0dc24907e88f5d58",
+      "58eaa2119b781018da233729022df59ac9dffaadd5f048613b0817e72fb3cf6e"
+    ],
+    "runs": 5,
+    "sequence_sha256": "e99c1a1033473409133a450edce979d8d7440940392f2e25b8eeee2a554f1965"
+  },
+  "capture_provenance": [
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run01.jsonl",
+      "rows": 150,
+      "sha256": "22f670848ef9e5a7884ca9520762ad3986ac1acdd3a9acc25c46873e8beca20d",
+      "source_line_range": [
+        1,
+        150
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run02.jsonl",
+      "rows": 149,
+      "sha256": "a6dd31ab814ee75064f164a94027c69bb965d119e7f4f57e43a66bf2ee1faa58",
+      "source_line_range": [
+        1,
+        149
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run03.jsonl",
+      "rows": 150,
+      "sha256": "52aaea3722ef451979d3aeee278b2dbc72675cc60998e67d15c9f70ef0f6d6f3",
+      "source_line_range": [
+        1,
+        150
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run04.jsonl",
+      "rows": 150,
+      "sha256": "fa106765d715bd32933a86364b32b2ad95c9d1c51d9279ce0dc24907e88f5d58",
+      "source_line_range": [
+        1,
+        150
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run05.jsonl",
+      "rows": 149,
+      "sha256": "58eaa2119b781018da233729022df59ac9dffaadd5f048613b0817e72fb3cf6e",
+      "source_line_range": [
+        1,
+        149
+      ]
+    }
+  ],
+  "coap_amp_by_intensity": {
+    "benign": {
+      "ci95": [
+        0.0,
+        0.7935
+      ],
+      "k": 0,
+      "n": 1,
+      "recall": 0.0,
+      "reliable": false
+    },
+    "flood": {
+      "ci95": [
+        0.9619,
+        1.0
+      ],
+      "k": 97,
+      "n": 97,
+      "recall": 1.0,
+      "reliable": true
+    },
+    "low": {
+      "ci95": [
+        0.9647,
+        1.0
+      ],
+      "k": 105,
+      "n": 105,
+      "recall": 1.0,
+      "reliable": true
+    },
+    "mid": {
+      "ci95": [
+        0.9657,
+        1.0
+      ],
+      "k": 108,
+      "n": 108,
+      "recall": 1.0,
+      "reliable": true
+    },
+    "stealth": {
+      "ci95": [
+        0.966,
+        1.0
+      ],
+      "k": 109,
+      "n": 109,
+      "recall": 1.0,
+      "reliable": true
+    }
+  },
+  "coap_benign_composition": {
+    "coap_amp_alert_rule": "pred == 'CoAP Amplification'",
+    "composition_unavailable_n": 0,
+    "headline_alert_rule": "pred != 'Benign'",
+    "headline_metric": "benign_far uses this complete strict scope",
+    "mixed_with_amp_coap_amp_fp_count": 0,
+    "mixed_with_amp_fp_count": 0,
+    "mixed_with_amp_n": 0,
+    "n": 328,
+    "pure_benign_coap_amp_fp_count": 0,
+    "pure_benign_fp_count": 0,
+    "pure_benign_n": 328,
+    "scope": "proto == 'coap' and gt == 'Benign'",
+    "strict_coap_amp_fp_count": 0,
+    "strict_fp_count": 0
+  },
+  "coap_binary": {
+    "artifact": {
+      "capture_sequence_sha256": "e99c1a1033473409133a450edce979d8d7440940392f2e25b8eeee2a554f1965",
+      "kind": "exact_coap_classification_rows",
+      "prediction_source": "immutable_source_capture",
+      "row_count": 748,
+      "row_fingerprint_sha256": "79e1dcd147622df1045354b8230009e5e74deb85cb32202745cbddec36968dc0"
+    },
+    "excluded_other_coap_rows": 0,
+    "f1": 0.9988,
+    "fn": 1,
+    "fp": 0,
+    "mcc": 0.9973,
+    "n": 748,
+    "negative_label": "Benign",
+    "positive_label": "CoAP Amplification",
+    "precision": 1.0,
+    "prediction_positive_rule": "pred == 'CoAP Amplification'",
+    "recall": 0.9976,
+    "scope": "proto == 'coap' and gt in {'Benign', 'CoAP Amplification'}",
+    "tn": 328,
+    "tp": 419
+  },
+  "files": [
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run01.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run02.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run03.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run04.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/coap_chaos_run05.jsonl"
+  ],
+  "gt_noise_per_run": [
+    {
+      "available": true,
+      "labeled": 150,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 149,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 150,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 150,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 149,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    }
+  ],
+  "mode": "deployed_capture_predictions",
+  "model_key": "gb_robust_v2_dev_inloop",
+  "per_class": {
+    "Benign": {
+      "between_run_mean": 1.0,
+      "between_run_sd": 0.0,
+      "binomial_sd": 0.0,
+      "ci95_run_bootstrap": [
+        1.0,
+        1.0
+      ],
+      "ci95_wilson_iid": [
+        0.9884,
+        1.0
+      ],
+      "k": 328,
+      "n": 328,
+      "recall": 1.0,
+      "reliable": true,
+      "runs_with_class": 5
+    },
+    "CoAP Amplification": {
+      "between_run_mean": 0.9976,
+      "between_run_sd": 0.0053,
+      "binomial_sd": 0.0024,
+      "ci95_run_bootstrap": [
+        0.9929,
+        1.0
+      ],
+      "ci95_wilson_iid": [
+        0.9866,
+        0.9996
+      ],
+      "k": 419,
+      "n": 420,
+      "recall": 0.9976,
+      "reliable": true,
+      "runs_with_class": 5
+    }
+  },
+  "runs": 5,
+  "scenario": "coap_chaos",
+  "schema_version": "iot-nta-edge.live-aggregate/v3",
+  "windows_per_run": [
+    150,
+    149,
+    150,
+    150,
+    149
+  ]
+}

@@ -1,0 +1,8 @@
+livekey,arm,ctx,parallel,n_windows,lat_p50_ms,lat_p95_ms,lat_p99_ms,lat_mean_ms,prefill_tok_per_s,decode_tok_per_s,peak_vram_gb,peak_vram_total_gb,peak_rss_gb,gguf_gib,source
+base,e2b_base_q4,16384,4,100,320.5,710.9,794.8,372.8,23442.2,349.7,2.2,7.09,3.65,2.89,IoT-NTA-Edge/results/perf_base.json
+v4,e2b_distilled_v4,16384,4,100,260.3,554.0,705.5,308.4,22498.6,340.2,2.23,4.88,4.2,3.19,IoT-NTA-Edge/results/perf_v4.json
+v5,e2b_distilled_v5,16384,4,100,220.9,444.7,564.3,257.0,22584.1,338.7,2.22,5.0,4.19,3.19,IoT-NTA-Edge/results/perf_v5.json
+e4b,e4b_base_q4,16384,4,100,299.5,645.6,825.5,342.3,14992.8,247.4,4.07,8.97,7.03,4.64,IoT-NTA-Edge/results/perf_e4b.json
+gemma4_31b,gemma4_31b_q4,16384,4,100,1633.3,3474.0,3847.1,1824.6,2349.4,68.9,23.75,28.57,17.41,17.07,IoT-NTA-Edge/results/perf_gemma4_31b.json
+qwen36_27b,qwen36_27b_q4,16384,4,100,1549.2,3205.2,3860.4,1754.6,3322.0,77.0,17.41,22.22,15.66,15.66,IoT-NTA-Edge/results/perf_qwen36_27b.json
+nemotron30b,nemotron30b_a3b_q4,16384,2,100,381.8,816.2,955.5,432.9,9443.5,358.9,23.51,28.32,23.21,22.89,IoT-NTA-Edge/results/perf_nemotron30b.json

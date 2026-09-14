@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "hash_algorithm": "sha256",
+  "source_json_count": 26,
+  "files": [
+    {
+      "path": "IoT-NTA-Edge/CLASSICAL_ROBUST_V2_GO_RESULTS.md",
+      "kind": "documentation",
+      "bytes": 18172,
+      "sha256": "ab000aa5ae1b6079663a47e75d94b6668e2404b283ce01fc97a079816604f674"
+    },
+    {
+      "path": "IoT-NTA-Edge/CLASSICAL_ROBUST_V2_PER_CLASS_METRICS.md",
+      "kind": "documentation",
+      "bytes": 7129,
+      "sha256": "89f6ad694d4cb69721d591fe1fe6eb4b00ffb6434e1895a5d9a18113465d1065"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_coap_chaos_gb_robust_v2_dev_inloop.json",
+      "kind": "source",
+      "bytes": 7472,
+      "sha256": "cd29510cbcf078fc5793dd9d8abb73f060b8fcf8aa5235685ca7d698dd643440"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_coap_chaos_nb_robust_v2_dev_on_gb_robust_v2_live.json",
+      "kind": "source",
+      "bytes": 13507,
+      "sha256": "4f4e39ec4a56adb962cfe57006e2cd533f8843013dc025737ce2c6e1c42b587b"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_coap_chaos_rf_robust_v2_dev_on_gb_robust_v2_live.json",
+      "kind": "source",
+      "bytes": 13494,
+      "sha256": "8990ca91a9b502cb830f46ef766a832369d1e617ad39a22c56a44fc471982f9d"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_mqtt_dos_gb_robust_v2_dev_inloop.json",
+      "kind": "source",
+      "bytes": 5445,
+      "sha256": "9bf6dba15c52204e80def396071368bf4db92415a2b73b3507fc5ba53db46985"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_mqtt_dos_nb_robust_v2_dev_on_gb_robust_v2_live.json",
+      "kind": "source",
+      "bytes": 9931,
+      "sha256": "c7f18046f8234085bbedb12d3650872080cd6bcb508f1edbb04ed51dd52818ce"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_mqtt_dos_rf_robust_v2_dev_on_gb_robust_v2_live.json",
+      "kind": "source",
+      "bytes": 9936,
+      "sha256": "efa142d9481bc19ed8ed687abfec2ed5dffc7801d1bf79aaac48f14c4e38be79"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_mqtt_malformed_gb_robust_v2_dev_inloop.json",
+      "kind": "source",
+      "bytes": 5552,
+      "sha256": "cadeea61b3c087c6869676c757d64efc1216e14b00b2997ad8c62b80f0745348"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_mqtt_malformed_nb_robust_v2_dev_on_gb_robust_v2_live.json",
+      "kind": "source",
+      "bytes": 10194,
+      "sha256": "6cd55074d9b54072842ddd6ead326e0776bf0e83655b6bb62890f66794212b4c"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_mqtt_malformed_rf_robust_v2_dev_on_gb_robust_v2_live.json",
+      "kind": "source",
+      "bytes": 10201,
+      "sha256": "922f8083988fc798ed2ce71165d2609c60291018d165280e75c069549dee0a1b"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_tcp_scan_gb_robust_v2_dev_inloop.json",
+      "kind": "source",
+      "bytes": 5443,
+      "sha256": "17b3d95fbc5c9e3b1549119712910a7b802720d6109ff2c4e0fb3099cb2b1865"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_tcp_scan_nb_robust_v2_dev_on_gb_robust_v2_live.json",
+      "kind": "source",
+      "bytes": 9929,
+      "sha256": "9721bcb9ecea59efea6b22e70fa8e0f2a6a3c10a53bbfbbc3eb8b38300a76110"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_tcp_scan_rf_robust_v2_dev_on_gb_robust_v2_live.json",
+      "kind": "source",
+      "bytes": 9936,
+      "sha256": "6e9ed2308c229d1421d436856385d469c8983617b1ed408fdd80c445609e60ae"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_telnet_bf_gb_robust_v2_dev_inloop.json",
+      "kind": "source",
+      "bytes": 5469,
+      "sha256": "9daefed3f020cee61e5548621d0f830c46b4bff3296d2d15469ea7fa95f772d4"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_telnet_bf_nb_robust_v2_dev_on_gb_robust_v2_live.json",
+      "kind": "source",
+      "bytes": 9981,
+      "sha256": "22087eed5e8c6a7d794fcf39b169f3af473fb4555876cabb72e7d681397fc27c"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/aggregate_telnet_bf_rf_robust_v2_dev_on_gb_robust_v2_live.json",
+      "kind": "source",
+      "bytes": 9988,
+      "sha256": "1017321b421224b634ad17294d6fc9731ded252ac01a2d26f5767ae0139c587f"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/metrics_gb_robust_v2_dev.json",
+      "kind": "source",
+      "bytes": 21580,
+      "sha256": "ad089a1053cd5e67d3e4dfdfc88c2e9a755df898ee1f41ff5a2e1007aba0849c"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/perf_base.json",
+      "kind": "source",
+      "bytes": 350,
+      "sha256": "6c1ea785385a4a3a50849f3e2695e9cd55cab90dd606d1d6e24ab5decd20c4df"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/perf_e4b.json",
+      "kind": "source",
+      "bytes": 350,
+      "sha256": "ebdd56b4cf5c9a802c585b7bb1d57a310c1730919e7189f5eadf4f8557b21b5a"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/perf_gemma4_31b.json",
+      "kind": "source",
+      "bytes": 365,
+      "sha256": "336211838b83753b866d3a1f3ceffac3da3e0d04474f456ca970b8d99d09b105"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/perf_nb_robust_v2_dev.json",
+      "kind": "source",
+      "bytes": 600,
+      "sha256": "064fbcb8c03f1a1232b182851d80b6094d5528456aca5892b416e206d6ea08f2"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/perf_nemotron30b.json",
+      "kind": "source",
+      "bytes": 368,
+      "sha256": "88d3aba2ffbccb795b1d678a597c74b468b97a632921f2b1e43342a06e67a002"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/perf_qwen36_27b.json",
+      "kind": "source",
+      "bytes": 365,
+      "sha256": "6b11306df45dba4babc26c297d24fe36e2a61df91e8e3fe0bf085683073dfaf6"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/perf_rf_robust_v2_dev.json",
+      "kind": "source",
+      "bytes": 593,
+      "sha256": "35bfd613dfaa2f0e3d5da04abf9935a55c50e62a5fb3e49303aa43ae81415f30"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/perf_v4.json",
+      "kind": "source",
+      "bytes": 353,
+      "sha256": "63cd20cd2d8d6af648da56691ad949370299c42e1430179b825f50aa09e1817c"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/perf_v5.json",
+      "kind": "source",
+      "bytes": 353,
+      "sha256": "8a7de52cf376dc36c0a9701a194431aaa3d0f9178b85308e4d3f73be29a77537"
+    },
+    {
+      "path": "IoT-NTA-Edge/results/system_resources.json",
+      "kind": "source",
+      "bytes": 4222,
+      "sha256": "9df7662873beb37be623124799ac8da3179d870d7089f3faaf0a7a15cfc91ea7"
+    },
+    {
+      "path": "docs/results/README.md",
+      "kind": "documentation",
+      "bytes": 7947,
+      "sha256": "f73863c7e1683d905ba3f4d904f8038fd4e89715a0dc32dd515c2ca5da1769fe"
+    },
+    {
+      "path": "docs/results/tables/classical_recall.csv",
+      "kind": "export",
+      "bytes": 3342,
+      "sha256": "0e28b394c01eb0f0ca489a4ab66c5ea0efa1e9111afde340289142f5c24ed540"
+    },
+    {
+      "path": "docs/results/tables/classical_recall.tex",
+      "kind": "export",
+      "bytes": 1367,
+      "sha256": "657ae6b602cf5e9a1bb8ac8255e65fa017ef1ad5aa8fb20de308ab5b8d082401"
+    },
+    {
+      "path": "docs/results/tables/coap_intensity.csv",
+      "kind": "export",
+      "bytes": 3160,
+      "sha256": "be5b871d6a24a46311890031f2578cc28cbbcf98c5eaa12ad74293cab6998455"
+    },
+    {
+      "path": "docs/results/tables/coap_intensity.tex",
+      "kind": "export",
+      "bytes": 1296,
+      "sha256": "f7034b4ada043dd37a4b23397d7da1ab70cdaebf77e561238689026ea164ab39"
+    },
+    {
+      "path": "docs/results/tables/cpu_efficiency.csv",
+      "kind": "export",
+      "bytes": 615,
+      "sha256": "741f4dedf923b35e90eed6dbab7e30ad93f22b6c2edf476428a85f72032d6b6b"
+    },
+    {
+      "path": "docs/results/tables/cpu_efficiency.tex",
+      "kind": "export",
+      "bytes": 839,
+      "sha256": "b81bf4d316c59c9caee263803af43581ce261c327b927cb8e361ad5e2270867e"
+    },
+    {
+      "path": "docs/results/tables/llm_efficiency.csv",
+      "kind": "export",
+      "bytes": 1097,
+      "sha256": "61f9fc95095dd2907e2dc67bbd76ea9a8be5e12a7a5f0df02f88b17cb7a2d0ca"
+    },
+    {
+      "path": "docs/results/tables/llm_efficiency.tex",
+      "kind": "export",
+      "bytes": 1080,
+      "sha256": "ad82cf946223b706a98850a3122c0a9a9e997375bbba801632021f98ea599cc3"
+    },
+    {
+      "path": "docs/results/tables/system_resources.csv",
+      "kind": "export",
+      "bytes": 1739,
+      "sha256": "d4d5cba6d518ecd0fedf3ff0a45c048d91d02c6b1fbc220cac15c7900ece3d30"
+    },
+    {
+      "path": "docs/results/tables/system_resources.tex",
+      "kind": "export",
+      "bytes": 1298,
+      "sha256": "e97b0047c7edbc7df496c057fa951cd0a6b3a9feb06287429d61095bfe0a163e"
+    }
+  ]
+}

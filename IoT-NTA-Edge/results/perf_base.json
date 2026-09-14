@@ -1,0 +1,17 @@
+{
+  "livekey": "base",
+  "arm": "e2b_base_q4",
+  "ctx": 16384,
+  "parallel": 4,
+  "n_windows": 100,
+  "lat_p50_ms": 320.5,
+  "lat_p95_ms": 710.9,
+  "lat_p99_ms": 794.8,
+  "lat_mean_ms": 372.8,
+  "prefill_tok_per_s": 23442.2,
+  "decode_tok_per_s": 349.7,
+  "peak_vram_gb": 2.2,
+  "peak_vram_total_gb": 7.09,
+  "peak_rss_gb": 3.65,
+  "gguf_gib": 2.89
+}

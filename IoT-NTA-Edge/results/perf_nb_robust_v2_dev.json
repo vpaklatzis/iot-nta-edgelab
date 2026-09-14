@@ -1,0 +1,22 @@
+{
+  "livekey": "nb_robust_v2_dev",
+  "kind": "classical_tabular",
+  "execution": "cpu",
+  "feature_schema": "parity_v1",
+  "n_windows": 100,
+  "latency_scope": "feature_extraction_plus_prediction_excluding_bundle_load",
+  "lat_p50_ms": 0.2227,
+  "lat_p95_ms": 0.4781,
+  "lat_p99_ms": 0.6056,
+  "lat_mean_ms": 0.2861,
+  "artifact_kib": 10.6,
+  "peak_rss_mib": 184.0,
+  "peak_vram_gb": null,
+  "prefill_tok_per_s": null,
+  "decode_tok_per_s": null,
+  "arm": "nb_robust_v2_dev",
+  "model_name": "gaussian-nb-robust-v2-dev",
+  "algorithm": "nb",
+  "development_only": true,
+  "headline_eligible": false
+}

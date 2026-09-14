@@ -1,0 +1,270 @@
+{
+  "benign_far": null,
+  "capture_alignment": {
+    "algorithm": "sha256",
+    "captures": [
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run01.jsonl",
+        "rows_scored": 45,
+        "run_index": 1,
+        "sha256": "f3900690c89777ad607149d535fadf247d3176befc1ef0d886bf263fd49ad1f8"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run02.jsonl",
+        "rows_scored": 45,
+        "run_index": 2,
+        "sha256": "c1fd89909fc1c93283cec1659ff77f2ecc6759dcdb3deceac63cbc9d0c1a1a4e"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run03.jsonl",
+        "rows_scored": 45,
+        "run_index": 3,
+        "sha256": "87ca4770226541b7c7968dd188d1ba5c2088011386f77f19ea34abb69d8fb3f4"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run04.jsonl",
+        "rows_scored": 45,
+        "run_index": 4,
+        "sha256": "2f98ad4fbe69a6215563317436fcc2773115b297f8207a6ebaa4904e007b1d54"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run05.jsonl",
+        "rows_scored": 45,
+        "run_index": 5,
+        "sha256": "98f8ef976f00564bcfda529b58cad28e83472c649b2a15be9e62de8561b228ae"
+      }
+    ],
+    "ordered_capture_sha256": [
+      "f3900690c89777ad607149d535fadf247d3176befc1ef0d886bf263fd49ad1f8",
+      "c1fd89909fc1c93283cec1659ff77f2ecc6759dcdb3deceac63cbc9d0c1a1a4e",
+      "87ca4770226541b7c7968dd188d1ba5c2088011386f77f19ea34abb69d8fb3f4",
+      "2f98ad4fbe69a6215563317436fcc2773115b297f8207a6ebaa4904e007b1d54",
+      "98f8ef976f00564bcfda529b58cad28e83472c649b2a15be9e62de8561b228ae"
+    ],
+    "runs": 5,
+    "sequence_sha256": "3b5e3b56a3f9553e884cb33912be61168c08ecf676a857f8f14929ba9e5b2f15"
+  },
+  "capture_provenance": [
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run01.jsonl",
+      "rows": 45,
+      "sha256": "f3900690c89777ad607149d535fadf247d3176befc1ef0d886bf263fd49ad1f8",
+      "source_line_range": [
+        1,
+        45
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run02.jsonl",
+      "rows": 45,
+      "sha256": "c1fd89909fc1c93283cec1659ff77f2ecc6759dcdb3deceac63cbc9d0c1a1a4e",
+      "source_line_range": [
+        1,
+        45
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run03.jsonl",
+      "rows": 45,
+      "sha256": "87ca4770226541b7c7968dd188d1ba5c2088011386f77f19ea34abb69d8fb3f4",
+      "source_line_range": [
+        1,
+        45
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run04.jsonl",
+      "rows": 45,
+      "sha256": "2f98ad4fbe69a6215563317436fcc2773115b297f8207a6ebaa4904e007b1d54",
+      "source_line_range": [
+        1,
+        45
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run05.jsonl",
+      "rows": 45,
+      "sha256": "98f8ef976f00564bcfda529b58cad28e83472c649b2a15be9e62de8561b228ae",
+      "source_line_range": [
+        1,
+        45
+      ]
+    }
+  ],
+  "coap_amp_by_intensity": {},
+  "coap_benign_composition": {
+    "coap_amp_alert_rule": "pred == 'CoAP Amplification'",
+    "composition_unavailable_n": 0,
+    "headline_alert_rule": "pred != 'Benign'",
+    "headline_metric": "benign_far uses this complete strict scope",
+    "mixed_with_amp_coap_amp_fp_count": 0,
+    "mixed_with_amp_fp_count": 0,
+    "mixed_with_amp_n": 0,
+    "n": 0,
+    "pure_benign_coap_amp_fp_count": 0,
+    "pure_benign_fp_count": 0,
+    "pure_benign_n": 0,
+    "scope": "proto == 'coap' and gt == 'Benign'",
+    "strict_coap_amp_fp_count": 0,
+    "strict_fp_count": 0
+  },
+  "coap_binary": null,
+  "files": [
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run01.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run02.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run03.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run04.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run05.jsonl"
+  ],
+  "gt_noise_per_run": [
+    {
+      "available": true,
+      "labeled": 45,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 45,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 45,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 45,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 45,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    }
+  ],
+  "mode": "frozen_window_replay",
+  "model_key": "nb_robust_v2_dev_on_gb_robust_v2_live",
+  "per_class": {
+    "MQTT Malformed Data": {
+      "between_run_mean": 1.0,
+      "between_run_sd": 0.0,
+      "binomial_sd": 0.0,
+      "ci95_run_bootstrap": [
+        1.0,
+        1.0
+      ],
+      "ci95_wilson_iid": [
+        0.9832,
+        1.0
+      ],
+      "k": 225,
+      "n": 225,
+      "recall": 1.0,
+      "reliable": true,
+      "runs_with_class": 5
+    }
+  },
+  "replay": {
+    "algorithm": "nb",
+    "factory": "classical_robust:load_nb_predictor",
+    "kind": "non_gguf_predictor",
+    "mode": "frozen_window_replay",
+    "model_artifact": {
+      "exists": true,
+      "files": [
+        {
+          "bytes": 3729,
+          "path": "coap_nb.joblib",
+          "sha256": "e9f646c72150ded38bee03875697a79a2bdf6527e44220dd6c086d6171d1a24d"
+        },
+        {
+          "bytes": 123835,
+          "path": "cv.json",
+          "sha256": "34f9a3b7f761e3c63c871d178b624d8f9d0edad025f193aacec5acbf25378bc8"
+        },
+        {
+          "bytes": 28993,
+          "path": "feature_selection.json",
+          "sha256": "0067c3907a72819eef165679c3cf425d3449a3cef88fa04d0f6793b10ee4d5d9"
+        },
+        {
+          "bytes": 5474,
+          "path": "manifest.json",
+          "sha256": "6e325b17427b2b738ce81824f994ddd8b8a724878127759373cba8878ef31195"
+        },
+        {
+          "bytes": 4133,
+          "path": "mqtt_nb.joblib",
+          "sha256": "d01d08c0c19a27557b1fb8105b3f381841e3fa0f88112af2a57374288754a672"
+        },
+        {
+          "bytes": 2976,
+          "path": "tcp_nb.joblib",
+          "sha256": "329b9e3c1e42d96f00d8f362a15a9afefc1898dc6694f526acd8f02512ff0ea3"
+        }
+      ],
+      "kind": "directory",
+      "path": "artifacts/nb/robust_v2_dev",
+      "tree_sha256": "db3aae5a785f4469abb7feb17775555001808b4f95bcd9dad339cb5289110b93"
+    },
+    "model_key": "nb_robust_v2_dev_on_gb_robust_v2_live",
+    "module": "classical_robust",
+    "predictor_metadata": null,
+    "predictor_type": "gb_baseline.GBPredictor",
+    "replay_arm": "gb",
+    "scenario": "mqtt_malformed"
+  },
+  "replay_artifacts": [
+    {
+      "provenance_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/mqtt_malformed/001_mqtt_malformed_run01__nb_robust_v2_dev_on_gb_robust_v2_live.provenance.json",
+      "rows": 45,
+      "rows_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/mqtt_malformed/001_mqtt_malformed_run01__nb_robust_v2_dev_on_gb_robust_v2_live.jsonl",
+      "rows_sha256": "c6ef2a685e9dc7533ef3bf3632f38e4580e6d0e1351c24a709d65b355421cb4f",
+      "source_capture": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run01.jsonl"
+    },
+    {
+      "provenance_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/mqtt_malformed/002_mqtt_malformed_run02__nb_robust_v2_dev_on_gb_robust_v2_live.provenance.json",
+      "rows": 45,
+      "rows_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/mqtt_malformed/002_mqtt_malformed_run02__nb_robust_v2_dev_on_gb_robust_v2_live.jsonl",
+      "rows_sha256": "e6d4f64067c4c97a52caf0a43a151e46520caf127d8c6a475e610af4581c76ca",
+      "source_capture": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run02.jsonl"
+    },
+    {
+      "provenance_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/mqtt_malformed/003_mqtt_malformed_run03__nb_robust_v2_dev_on_gb_robust_v2_live.provenance.json",
+      "rows": 45,
+      "rows_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/mqtt_malformed/003_mqtt_malformed_run03__nb_robust_v2_dev_on_gb_robust_v2_live.jsonl",
+      "rows_sha256": "35bac3108d9cf48b8862949eb3b1adec74362e4d637932095fc88058e020aaae",
+      "source_capture": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run03.jsonl"
+    },
+    {
+      "provenance_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/mqtt_malformed/004_mqtt_malformed_run04__nb_robust_v2_dev_on_gb_robust_v2_live.provenance.json",
+      "rows": 45,
+      "rows_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/mqtt_malformed/004_mqtt_malformed_run04__nb_robust_v2_dev_on_gb_robust_v2_live.jsonl",
+      "rows_sha256": "f1e6a202a9b9e49ca9a29c680ba7af99d92bb52c06f34ed71a46b7bf2ef10e41",
+      "source_capture": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run04.jsonl"
+    },
+    {
+      "provenance_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/mqtt_malformed/005_mqtt_malformed_run05__nb_robust_v2_dev_on_gb_robust_v2_live.provenance.json",
+      "rows": 45,
+      "rows_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/mqtt_malformed/005_mqtt_malformed_run05__nb_robust_v2_dev_on_gb_robust_v2_live.jsonl",
+      "rows_sha256": "358e736abbc778fe5ce0d4868a70933d932a450c45bcebdc153dde55e2d80371",
+      "source_capture": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/mqtt_malformed_run05.jsonl"
+    }
+  ],
+  "runs": 5,
+  "scenario": "mqtt_malformed",
+  "schema_version": "iot-nta-edge.live-aggregate/v3",
+  "windows_per_run": [
+    45,
+    45,
+    45,
+    45,
+    45
+  ]
+}

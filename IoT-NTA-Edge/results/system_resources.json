@@ -1,0 +1,178 @@
+{
+  "host": {
+    "cpus": 16,
+    "ram_gib": 60.5
+  },
+  "baseline_gpu_mib": 3331,
+  "peak_gpu_load_mib": 5574,
+  "model_vram_gib": 2.19,
+  "phases": {
+    "idle_s": 40,
+    "low_s": 30,
+    "flood_s": 40,
+    "drain_s": 25,
+    "sample_s": 2.0,
+    "n_samples": 39
+  },
+  "deployed": {
+    "model": "NTA-Gemma4-E2B-PerProto-v5-q4_k_m",
+    "ctx": 16384,
+    "parallel": 4,
+    "jinja": true
+  },
+  "components": [
+    {
+      "container": "mosquitto",
+      "label": "MQTT broker (mosquitto)",
+      "is_core": true,
+      "idle": {
+        "cpu_pct_mean": 0.3,
+        "cpu_pct_peak": 1.3,
+        "cpu_cores_mean": 0.0,
+        "cpu_cores_peak": 0.01,
+        "ram_mib_mean": 2.2,
+        "ram_mib_peak": 2.2,
+        "pids_peak": 1,
+        "net_mib": 0.0,
+        "blk_mib": 3.2
+      },
+      "load": {
+        "cpu_pct_mean": 3.6,
+        "cpu_pct_peak": 11.7,
+        "cpu_cores_mean": 0.04,
+        "cpu_cores_peak": 0.12,
+        "ram_mib_mean": 2.3,
+        "ram_mib_peak": 2.3,
+        "pids_peak": 7,
+        "net_mib": 376.7,
+        "blk_mib": 3.4
+      }
+    },
+    {
+      "container": "timescaledb",
+      "label": "Time-series DB (TimescaleDB)",
+      "is_core": true,
+      "idle": {
+        "cpu_pct_mean": 0.5,
+        "cpu_pct_peak": 1.9,
+        "cpu_cores_mean": 0.01,
+        "cpu_cores_peak": 0.02,
+        "ram_mib_mean": 376.2,
+        "ram_mib_peak": 376.3,
+        "pids_peak": 13,
+        "net_mib": 0.1,
+        "blk_mib": 5.1
+      },
+      "load": {
+        "cpu_pct_mean": 11.9,
+        "cpu_pct_peak": 50.2,
+        "cpu_cores_mean": 0.12,
+        "cpu_cores_peak": 0.5,
+        "ram_mib_mean": 499.2,
+        "ram_mib_peak": 668.1,
+        "pids_peak": 19,
+        "net_mib": 213.6,
+        "blk_mib": 5.9
+      }
+    },
+    {
+      "container": "iot-gateway",
+      "label": "CoAP/UDP gateway",
+      "is_core": true,
+      "idle": {
+        "cpu_pct_mean": 0.0,
+        "cpu_pct_peak": 0.0,
+        "cpu_cores_mean": 0.0,
+        "cpu_cores_peak": 0.0,
+        "ram_mib_mean": 1.7,
+        "ram_mib_peak": 1.7,
+        "pids_peak": 8,
+        "net_mib": 0.0,
+        "blk_mib": 0.4
+      },
+      "load": {
+        "cpu_pct_mean": 10.6,
+        "cpu_pct_peak": 34.4,
+        "cpu_cores_mean": 0.11,
+        "cpu_cores_peak": 0.34,
+        "ram_mib_mean": 6.1,
+        "ram_mib_peak": 7.6,
+        "pids_peak": 22,
+        "net_mib": 140.2,
+        "blk_mib": 0.7
+      }
+    },
+    {
+      "container": "iot-dashboard",
+      "label": "Ingest + 5\\,s classifier loop",
+      "is_core": true,
+      "idle": {
+        "cpu_pct_mean": 0.2,
+        "cpu_pct_peak": 0.3,
+        "cpu_cores_mean": 0.0,
+        "cpu_cores_peak": 0.0,
+        "ram_mib_mean": 6.6,
+        "ram_mib_peak": 6.8,
+        "pids_peak": 15,
+        "net_mib": 0.1,
+        "blk_mib": 0.0
+      },
+      "load": {
+        "cpu_pct_mean": 10.8,
+        "cpu_pct_peak": 36.4,
+        "cpu_cores_mean": 0.11,
+        "cpu_cores_peak": 0.36,
+        "ram_mib_mean": 12.3,
+        "ram_mib_peak": 23.5,
+        "pids_peak": 22,
+        "net_mib": 407.2,
+        "blk_mib": 0.3
+      }
+    },
+    {
+      "container": "nta-llama-server",
+      "label": "LLM server (llama.cpp, v5)",
+      "is_core": true,
+      "idle": {
+        "cpu_pct_mean": 0.1,
+        "cpu_pct_peak": 0.1,
+        "cpu_cores_mean": 0.0,
+        "cpu_cores_peak": 0.0,
+        "ram_mib_mean": 328.8,
+        "ram_mib_peak": 328.8,
+        "pids_peak": 21,
+        "net_mib": 0.0,
+        "blk_mib": 47.2
+      },
+      "load": {
+        "cpu_pct_mean": 12.5,
+        "cpu_pct_peak": 80.5,
+        "cpu_cores_mean": 0.13,
+        "cpu_cores_peak": 0.8,
+        "ram_mib_mean": 1309.6,
+        "ram_mib_peak": 2270.6,
+        "pids_peak": 21,
+        "net_mib": 0.4,
+        "blk_mib": 48.9
+      },
+      "vram_gib": 2.19
+    },
+    {
+      "container": "coap-iot-simulator",
+      "label": "IoT simulator (workload)",
+      "is_core": false,
+      "idle": null,
+      "load": {
+        "cpu_pct_mean": 0.1,
+        "cpu_pct_peak": 0.2,
+        "cpu_cores_mean": 0.0,
+        "cpu_cores_peak": 0.0,
+        "ram_mib_mean": 2.4,
+        "ram_mib_peak": 3.3,
+        "pids_peak": 8,
+        "net_mib": 0.0,
+        "blk_mib": 0.4
+      }
+    }
+  ]
+}

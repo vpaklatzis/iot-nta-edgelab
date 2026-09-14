@@ -1,0 +1,17 @@
+{
+  "livekey": "qwen36_27b",
+  "arm": "qwen36_27b_q4",
+  "ctx": 16384,
+  "parallel": 4,
+  "n_windows": 100,
+  "lat_p50_ms": 1549.2,
+  "lat_p95_ms": 3205.2,
+  "lat_p99_ms": 3860.4,
+  "lat_mean_ms": 1754.6,
+  "prefill_tok_per_s": 3322.0,
+  "decode_tok_per_s": 77.0,
+  "peak_vram_gb": 17.41,
+  "peak_vram_total_gb": 22.22,
+  "peak_rss_gb": 15.66,
+  "gguf_gib": 15.66
+}

@@ -1,0 +1,270 @@
+{
+  "benign_far": null,
+  "capture_alignment": {
+    "algorithm": "sha256",
+    "captures": [
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run01.jsonl",
+        "rows_scored": 15,
+        "run_index": 1,
+        "sha256": "216fbf60802b04891890bdf6f268b3e20f33413a5ba01d234911d800d5fd3f54"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run02.jsonl",
+        "rows_scored": 15,
+        "run_index": 2,
+        "sha256": "cd34a8aecbfdb0b9365cc998b9c18b1f0999632ebdc18d0867017f8ae4abd1e2"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run03.jsonl",
+        "rows_scored": 15,
+        "run_index": 3,
+        "sha256": "19ba91b4971c12b3dc53f1f80fb2efc7817cc7e779106d51313b40906f743822"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run04.jsonl",
+        "rows_scored": 15,
+        "run_index": 4,
+        "sha256": "e31f15f195a8a40ba49ed2cbb76128d22f22d6206abf1b540f03c8d7bcd13049"
+      },
+      {
+        "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run05.jsonl",
+        "rows_scored": 15,
+        "run_index": 5,
+        "sha256": "7e80aaf5d5754053199a74b04f2e82be9bd7fde63f5d13ffb21c93c81d7013bb"
+      }
+    ],
+    "ordered_capture_sha256": [
+      "216fbf60802b04891890bdf6f268b3e20f33413a5ba01d234911d800d5fd3f54",
+      "cd34a8aecbfdb0b9365cc998b9c18b1f0999632ebdc18d0867017f8ae4abd1e2",
+      "19ba91b4971c12b3dc53f1f80fb2efc7817cc7e779106d51313b40906f743822",
+      "e31f15f195a8a40ba49ed2cbb76128d22f22d6206abf1b540f03c8d7bcd13049",
+      "7e80aaf5d5754053199a74b04f2e82be9bd7fde63f5d13ffb21c93c81d7013bb"
+    ],
+    "runs": 5,
+    "sequence_sha256": "9551bc7a2164a3ed271cee5c61d8e202eed5e3b925189ce0c3810ee0eba0601d"
+  },
+  "capture_provenance": [
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run01.jsonl",
+      "rows": 15,
+      "sha256": "216fbf60802b04891890bdf6f268b3e20f33413a5ba01d234911d800d5fd3f54",
+      "source_line_range": [
+        1,
+        15
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run02.jsonl",
+      "rows": 15,
+      "sha256": "cd34a8aecbfdb0b9365cc998b9c18b1f0999632ebdc18d0867017f8ae4abd1e2",
+      "source_line_range": [
+        1,
+        15
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run03.jsonl",
+      "rows": 15,
+      "sha256": "19ba91b4971c12b3dc53f1f80fb2efc7817cc7e779106d51313b40906f743822",
+      "source_line_range": [
+        1,
+        15
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run04.jsonl",
+      "rows": 15,
+      "sha256": "e31f15f195a8a40ba49ed2cbb76128d22f22d6206abf1b540f03c8d7bcd13049",
+      "source_line_range": [
+        1,
+        15
+      ]
+    },
+    {
+      "path": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run05.jsonl",
+      "rows": 15,
+      "sha256": "7e80aaf5d5754053199a74b04f2e82be9bd7fde63f5d13ffb21c93c81d7013bb",
+      "source_line_range": [
+        1,
+        15
+      ]
+    }
+  ],
+  "coap_amp_by_intensity": {},
+  "coap_benign_composition": {
+    "coap_amp_alert_rule": "pred == 'CoAP Amplification'",
+    "composition_unavailable_n": 0,
+    "headline_alert_rule": "pred != 'Benign'",
+    "headline_metric": "benign_far uses this complete strict scope",
+    "mixed_with_amp_coap_amp_fp_count": 0,
+    "mixed_with_amp_fp_count": 0,
+    "mixed_with_amp_n": 0,
+    "n": 0,
+    "pure_benign_coap_amp_fp_count": 0,
+    "pure_benign_fp_count": 0,
+    "pure_benign_n": 0,
+    "scope": "proto == 'coap' and gt == 'Benign'",
+    "strict_coap_amp_fp_count": 0,
+    "strict_fp_count": 0
+  },
+  "coap_binary": null,
+  "files": [
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run01.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run02.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run03.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run04.jsonl",
+    "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run05.jsonl"
+  ],
+  "gt_noise_per_run": [
+    {
+      "available": true,
+      "labeled": 15,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 15,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 15,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 15,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    },
+    {
+      "available": true,
+      "labeled": 15,
+      "mismatch": 0,
+      "unlabeled_rows": 0
+    }
+  ],
+  "mode": "frozen_window_replay",
+  "model_key": "nb_robust_v2_dev_on_gb_robust_v2_live",
+  "per_class": {
+    "Telnet Brute Force": {
+      "between_run_mean": 1.0,
+      "between_run_sd": 0.0,
+      "binomial_sd": 0.0,
+      "ci95_run_bootstrap": [
+        1.0,
+        1.0
+      ],
+      "ci95_wilson_iid": [
+        0.9513,
+        1.0
+      ],
+      "k": 75,
+      "n": 75,
+      "recall": 1.0,
+      "reliable": true,
+      "runs_with_class": 5
+    }
+  },
+  "replay": {
+    "algorithm": "nb",
+    "factory": "classical_robust:load_nb_predictor",
+    "kind": "non_gguf_predictor",
+    "mode": "frozen_window_replay",
+    "model_artifact": {
+      "exists": true,
+      "files": [
+        {
+          "bytes": 3729,
+          "path": "coap_nb.joblib",
+          "sha256": "e9f646c72150ded38bee03875697a79a2bdf6527e44220dd6c086d6171d1a24d"
+        },
+        {
+          "bytes": 123835,
+          "path": "cv.json",
+          "sha256": "34f9a3b7f761e3c63c871d178b624d8f9d0edad025f193aacec5acbf25378bc8"
+        },
+        {
+          "bytes": 28993,
+          "path": "feature_selection.json",
+          "sha256": "0067c3907a72819eef165679c3cf425d3449a3cef88fa04d0f6793b10ee4d5d9"
+        },
+        {
+          "bytes": 5474,
+          "path": "manifest.json",
+          "sha256": "6e325b17427b2b738ce81824f994ddd8b8a724878127759373cba8878ef31195"
+        },
+        {
+          "bytes": 4133,
+          "path": "mqtt_nb.joblib",
+          "sha256": "d01d08c0c19a27557b1fb8105b3f381841e3fa0f88112af2a57374288754a672"
+        },
+        {
+          "bytes": 2976,
+          "path": "tcp_nb.joblib",
+          "sha256": "329b9e3c1e42d96f00d8f362a15a9afefc1898dc6694f526acd8f02512ff0ea3"
+        }
+      ],
+      "kind": "directory",
+      "path": "artifacts/nb/robust_v2_dev",
+      "tree_sha256": "db3aae5a785f4469abb7feb17775555001808b4f95bcd9dad339cb5289110b93"
+    },
+    "model_key": "nb_robust_v2_dev_on_gb_robust_v2_live",
+    "module": "classical_robust",
+    "predictor_metadata": null,
+    "predictor_type": "gb_baseline.GBPredictor",
+    "replay_arm": "gb",
+    "scenario": "telnet_bf"
+  },
+  "replay_artifacts": [
+    {
+      "provenance_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/telnet_bf/001_telnet_bf_run01__nb_robust_v2_dev_on_gb_robust_v2_live.provenance.json",
+      "rows": 15,
+      "rows_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/telnet_bf/001_telnet_bf_run01__nb_robust_v2_dev_on_gb_robust_v2_live.jsonl",
+      "rows_sha256": "68344336388c4bd67c6a7b8e5dfec8c8d1eab99d32a78cfeeb1b5f142c0b5745",
+      "source_capture": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run01.jsonl"
+    },
+    {
+      "provenance_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/telnet_bf/002_telnet_bf_run02__nb_robust_v2_dev_on_gb_robust_v2_live.provenance.json",
+      "rows": 15,
+      "rows_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/telnet_bf/002_telnet_bf_run02__nb_robust_v2_dev_on_gb_robust_v2_live.jsonl",
+      "rows_sha256": "4a085cdd19dc0acd18bbc9b1efab62897874dd671917cbcbeb5e2fcd7610df01",
+      "source_capture": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run02.jsonl"
+    },
+    {
+      "provenance_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/telnet_bf/003_telnet_bf_run03__nb_robust_v2_dev_on_gb_robust_v2_live.provenance.json",
+      "rows": 15,
+      "rows_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/telnet_bf/003_telnet_bf_run03__nb_robust_v2_dev_on_gb_robust_v2_live.jsonl",
+      "rows_sha256": "6f4132779d44aaf61329aaf74a9af305217706dd2c511f6aa3b1a117a45b209a",
+      "source_capture": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run03.jsonl"
+    },
+    {
+      "provenance_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/telnet_bf/004_telnet_bf_run04__nb_robust_v2_dev_on_gb_robust_v2_live.provenance.json",
+      "rows": 15,
+      "rows_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/telnet_bf/004_telnet_bf_run04__nb_robust_v2_dev_on_gb_robust_v2_live.jsonl",
+      "rows_sha256": "5480afcb516379c836ddf61ab970168fa2bf7ef6988b70ab8da85a55f6a19aad",
+      "source_capture": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run04.jsonl"
+    },
+    {
+      "provenance_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/telnet_bf/005_telnet_bf_run05__nb_robust_v2_dev_on_gb_robust_v2_live.provenance.json",
+      "rows": 15,
+      "rows_path": "IoT-NTA-Edge/results/replays/nb_robust_v2_dev_on_gb_robust_v2_live/telnet_bf/005_telnet_bf_run05__nb_robust_v2_dev_on_gb_robust_v2_live.jsonl",
+      "rows_sha256": "510892e02ce5572528d35f63ba4ae6c2dddc5aba94460ce4970ecba4c9f1d780",
+      "source_capture": "IoT-NTA-Edge/results/live_gb_inloop/robust-v2-dev-5run/telnet_bf_run05.jsonl"
+    }
+  ],
+  "runs": 5,
+  "scenario": "telnet_bf",
+  "schema_version": "iot-nta-edge.live-aggregate/v3",
+  "windows_per_run": [
+    15,
+    15,
+    15,
+    15,
+    15
+  ]
+}

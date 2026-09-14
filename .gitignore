@@ -98,7 +98,35 @@
 /IoT-NTA-Edge/NTA-E2B-Adapter_*/
 /IoT-NTA-Edge/NTA-E2B-Merged*/
 /IoT-NTA-Edge/data/
-/IoT-NTA-Edge/results/
+# Publish only the reviewed compact evidence for the paper.
+# Raw captures, predictions, later experiments, and other generated results stay local.
+/IoT-NTA-Edge/results/*
+!/IoT-NTA-Edge/results/aggregate_coap_chaos_gb_robust_v2_dev_inloop.json
+!/IoT-NTA-Edge/results/aggregate_coap_chaos_nb_robust_v2_dev_on_gb_robust_v2_live.json
+!/IoT-NTA-Edge/results/aggregate_coap_chaos_rf_robust_v2_dev_on_gb_robust_v2_live.json
+!/IoT-NTA-Edge/results/aggregate_mqtt_dos_gb_robust_v2_dev_inloop.json
+!/IoT-NTA-Edge/results/aggregate_mqtt_dos_nb_robust_v2_dev_on_gb_robust_v2_live.json
+!/IoT-NTA-Edge/results/aggregate_mqtt_dos_rf_robust_v2_dev_on_gb_robust_v2_live.json
+!/IoT-NTA-Edge/results/aggregate_mqtt_malformed_gb_robust_v2_dev_inloop.json
+!/IoT-NTA-Edge/results/aggregate_mqtt_malformed_nb_robust_v2_dev_on_gb_robust_v2_live.json
+!/IoT-NTA-Edge/results/aggregate_mqtt_malformed_rf_robust_v2_dev_on_gb_robust_v2_live.json
+!/IoT-NTA-Edge/results/aggregate_tcp_scan_gb_robust_v2_dev_inloop.json
+!/IoT-NTA-Edge/results/aggregate_tcp_scan_nb_robust_v2_dev_on_gb_robust_v2_live.json
+!/IoT-NTA-Edge/results/aggregate_tcp_scan_rf_robust_v2_dev_on_gb_robust_v2_live.json
+!/IoT-NTA-Edge/results/aggregate_telnet_bf_gb_robust_v2_dev_inloop.json
+!/IoT-NTA-Edge/results/aggregate_telnet_bf_nb_robust_v2_dev_on_gb_robust_v2_live.json
+!/IoT-NTA-Edge/results/aggregate_telnet_bf_rf_robust_v2_dev_on_gb_robust_v2_live.json
+!/IoT-NTA-Edge/results/metrics_gb_robust_v2_dev.json
+!/IoT-NTA-Edge/results/perf_base.json
+!/IoT-NTA-Edge/results/perf_e4b.json
+!/IoT-NTA-Edge/results/perf_gemma4_31b.json
+!/IoT-NTA-Edge/results/perf_nb_robust_v2_dev.json
+!/IoT-NTA-Edge/results/perf_nemotron30b.json
+!/IoT-NTA-Edge/results/perf_qwen36_27b.json
+!/IoT-NTA-Edge/results/perf_rf_robust_v2_dev.json
+!/IoT-NTA-Edge/results/perf_v4.json
+!/IoT-NTA-Edge/results/perf_v5.json
+!/IoT-NTA-Edge/results/system_resources.json
 /IoT-NTA-Edge/paper/
 /IoT-NTA-Edge/paper.zip
 /IoT-NTA-Edge/config/

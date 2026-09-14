@@ -1,0 +1,13 @@
+component,label,is_core,phase,cpu_pct_mean,cpu_pct_peak,cpu_cores_mean,cpu_cores_peak,ram_mib_mean,ram_mib_peak,pids_peak,net_mib,blk_mib,model_vram_load_delta_gib,source
+mosquitto,MQTT broker (mosquitto),True,idle,0.3,1.3,0.0,0.01,2.2,2.2,1,0.0,3.2,,IoT-NTA-Edge/results/system_resources.json
+mosquitto,MQTT broker (mosquitto),True,load,3.6,11.7,0.04,0.12,2.3,2.3,7,376.7,3.4,,IoT-NTA-Edge/results/system_resources.json
+timescaledb,Time-series DB (TimescaleDB),True,idle,0.5,1.9,0.01,0.02,376.2,376.3,13,0.1,5.1,,IoT-NTA-Edge/results/system_resources.json
+timescaledb,Time-series DB (TimescaleDB),True,load,11.9,50.2,0.12,0.5,499.2,668.1,19,213.6,5.9,,IoT-NTA-Edge/results/system_resources.json
+iot-gateway,CoAP/UDP gateway,True,idle,0.0,0.0,0.0,0.0,1.7,1.7,8,0.0,0.4,,IoT-NTA-Edge/results/system_resources.json
+iot-gateway,CoAP/UDP gateway,True,load,10.6,34.4,0.11,0.34,6.1,7.6,22,140.2,0.7,,IoT-NTA-Edge/results/system_resources.json
+iot-dashboard,Ingest + 5 s classifier loop,True,idle,0.2,0.3,0.0,0.0,6.6,6.8,15,0.1,0.0,,IoT-NTA-Edge/results/system_resources.json
+iot-dashboard,Ingest + 5 s classifier loop,True,load,10.8,36.4,0.11,0.36,12.3,23.5,22,407.2,0.3,,IoT-NTA-Edge/results/system_resources.json
+nta-llama-server,"LLM server (llama.cpp, v5)",True,idle,0.1,0.1,0.0,0.0,328.8,328.8,21,0.0,47.2,,IoT-NTA-Edge/results/system_resources.json
+nta-llama-server,"LLM server (llama.cpp, v5)",True,load,12.5,80.5,0.13,0.8,1309.6,2270.6,21,0.4,48.9,2.19,IoT-NTA-Edge/results/system_resources.json
+coap-iot-simulator,IoT simulator (workload),False,idle,,,,,,,,,,,IoT-NTA-Edge/results/system_resources.json
+coap-iot-simulator,IoT simulator (workload),False,load,0.1,0.2,0.0,0.0,2.4,3.3,8,0.0,0.4,,IoT-NTA-Edge/results/system_resources.json
