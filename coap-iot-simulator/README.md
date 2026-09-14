@@ -11,22 +11,33 @@ A Go application that simulates IoT network traffic on a single host. The CoAP m
 - **TCP scan mode** (`tcp-scan`) — One source SYN-sweeping many hosts on ports 23/2323 (masscan / Mirai telnet sweep). Synthetic TCP envelopes published to `iot/coap/traffic/scan`, labelled `TCP Scan`.
 - **Telnet brute force mode** (`telnet-bf`) — One attacker hammering one victim on TCP/23 with repeated login sessions (handshake + PSH-ACK credential pushes + teardown). Published to `iot/coap/traffic/telnet`, labelled `Telnet Brute Force`.
 
-Output is a CSV file whose column schema matches the [GothamDataset2025](../GothamDataset2025/) processed CoAP captures (`iotsim-combined-cycle-1.csv`), so it can be fed directly into the IoT-NTA-Trainer pipeline for LLM fine-tuning.
+CoAP modes write CSV packet records using the processed CoAP schema described in
+the [dataset guide](../docs/DATASETS.md). MQTT/TCP/Telnet modes publish JSON
+envelopes to MQTT instead of writing that CSV. The
+[Edge pipeline](../IoT-NTA-Edge/PIPELINE.md) documents capture, window formatting,
+and training inputs.
 
-## combined8 detector — live class coverage
+## Generated classes and deployment
 
-The deployed `combined8` detector predicts five classes: **{Benign, CoAP Amplification, MQTT DoS, MQTT Malformed Data, Other}**. This simulator exercises **four** of them live:
+The simulator emits these labels. The current dashboard has separate CoAP,
+MQTT, and TCP prompts; actual predictions depend on the selected
+[model](../docs/MODELS.md).
 
-| combined8 class | how it's produced |
+| Generated label | How it is produced |
 |---|---|
-| Benign | `normal`/`sensors` CoAP + `mqtt-benign` mode (both default-on in Compose) |
+| Benign | `normal`/`sensors` CoAP; optional `mqtt-benign` mode |
 | CoAP Amplification | `attack` / `chaos` modes (`--profile attack` / `chaos`) |
 | MQTT DoS | `mqtt-flood -mqtt-attack-type=dos` |
 | MQTT Malformed Data | `mqtt-flood -mqtt-attack-type=malformed` |
+| TCP Scan | `tcp-scan` mode |
+| Telnet Brute Force | `telnet-bf` mode |
 
-**TCP Scan and Telnet Brute Force are now produced live** via the `tcp-scan` and `telnet-bf` modes (synthetic TCP envelopes published directly to MQTT — see [TCP scan mode](#tcp-scan-mode-network-scan) / [Telnet brute force mode](#telnet-brute-force-mode) below). the deployed model has no TCP class, so it labels their windows **"Other"** — but the dashboard renders the discriminating TCP `<FLOW_SUMMARY>` (fan-out / SYN-probe / data / port-spread) and routes them to a dedicated **TCP prompt**, so a TCP-aware model (a future retrain) can classify them as first-class. Other `"Other"` anomalies (Mirai-style floods) still come only from the offline GothamDataset2025.
+Only benign CoAP sensors run in the default Compose stack. Attack services and
+MQTT benign traffic require their respective profiles; see the
+[root quickstart](../README.md). The dashboard also accepts `Other` as a
+classification output; it is not a separate generator mode.
 
-The MQTT flood generator's former `slowite` / `bruteforce` / `flood` scenarios were **retired** — they emitted labels outside the combined8 set (the model was never trained to output them), so only `dos` and `malformed` remain valid `-mqtt-attack-type` values.
+The only supported `-mqtt-attack-type` values are `dos` and `malformed`.
 
 ## Project structure
 
@@ -60,16 +71,33 @@ coap-iot-simulator/
 
 - Go 1.25.5 or later
 
-No external dependencies — the project uses only the Go standard library.
+Go downloads the dependencies pinned by `go.mod` and `go.sum`, including the
+Paho MQTT client. MQTT/TCP modes also require a reachable MQTT broker.
 
 ## Build
 
 ```bash
 cd coap-iot-simulator
 go build -o simulator ./cmd/simulator
+go test ./...
 ```
 
 ## Usage
+
+Use `./simulator -h` for the complete flag list. A positive `-seed` selects
+reproducible per-client random streams; `0` selects and logs a time-based seed.
+Reusing a seed does not guarantee identical wall-clock scheduling or captures.
+The finite `-sensor-duration` option is available in `sensors` mode:
+
+```bash
+./simulator -mode sensors -server-ip 127.0.0.1 -server-port 5683 \
+  -seed 42 -sensors 4 -interval 2s -sensor-duration 30s -log sensors.csv
+```
+
+Other campaign controls include sensor/attack jitter, source-pool size,
+CoAP payload profiles, and MQTT message/payload/tiny-packet overrides. Refer to
+the CLI and [reproduction pipeline](../IoT-NTA-Edge/PIPELINE.md) when matching a
+specific experiment.
 
 ### Normal mode (benign IoT traffic)
 
@@ -154,8 +182,27 @@ The chaos runner randomly picks from these predefined attack patterns:
 | **ramp-up** | 1k → 4k → 8k → 15k | 15s total | 2 → 10 | Gradual onset, escalating severity |
 | **micro-pulses** | 15000 pkt/s | 3 x 2s bursts, 3s gaps | 10 | Intermittent pattern, mixed/borderline windows |
 | **slow-drain** | 2000 pkt/s | 45s | 3 | Sustained low-intensity over many classification windows |
+| **single-reflector** | 40 pkt/s | 20s | 1 | Low source cardinality |
+| **low-slow-probe** | 8 pkt/s | 30s | 4 | Packet counts overlapping benign traffic |
+| **stealth-drain** | 20 pkt/s | 45s | 8 | Low rate, two-source metadata pool |
+| **trickle** | 12 pkt/s | 30s | 3 | Low-rate trickle |
 
 Multi-step scenarios (ramp-up, micro-pulses) execute their steps sequentially within a single round before the inter-scenario pause.
+
+### MQTT envelope modes
+
+These modes send synthetic packet envelopes to the lab broker's ingestion topic;
+the envelopes represent MQTT behavior rather than launching raw malformed MQTT
+connections against a separate victim broker. For finite example campaigns:
+
+```bash
+./simulator -mode mqtt-benign -mqtt-broker tcp://localhost:1883 \
+  -seed 42 -mqtt-rate 35 -mqtt-duration 30s
+./simulator -mode mqtt-flood -mqtt-broker tcp://localhost:1883 \
+  -seed 42 -mqtt-attack-type dos -mqtt-rate 2000 -mqtt-duration 30s
+./simulator -mode mqtt-flood -mqtt-broker tcp://localhost:1883 \
+  -seed 42 -mqtt-attack-type malformed -mqtt-malformed-rate 35 -mqtt-duration 30s
+```
 
 ### TCP scan mode (network scan)
 

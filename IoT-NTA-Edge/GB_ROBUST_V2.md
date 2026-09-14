@@ -1,5 +1,17 @@
 # GB robust-v2 development record
 
+This is a historical development report. Numerical tables and artifact hashes
+retain their original experiment scope. The public checkout includes the
+classical bundles, the five GB deployed aggregates, and the aligned RF/NB
+control aggregates listed in the [results index](../docs/results/README.md).
+Canonical replays, one-run diagnostic captures, parity-v1 replay controls, and
+raw run records referenced here are external historical evidence. Their paths
+are provenance identifiers rather than available reproduction inputs.
+
+Use [model acquisition](../docs/MODELS.md) for the current included bundles and
+external language models, [data sources](../docs/DATASETS.md) for corpus
+boundaries, and the [pipeline guide](PIPELINE.md) for current commands.
+
 ## Status and scientific scope
 
 `gb_robust_v2_dev` is a deployment-robustness ablation, not a replacement for the
@@ -48,7 +60,7 @@ TCP 390+90). Those legacy rows have no immutable campaign IDs, so training requi
 explicit `--allow-legacy-groups` development fallback. No frozen-test label, live capture,
 or confirmation row was used for fitting, feature selection, or hyperparameter selection.
 
-For the final model, `gb_v2_corpus.py` defines and audits campaign-identified
+For a future promotion-eligible model, `gb_v2_corpus.py` defines and audits campaign-identified
 `train`/`val`/`confirm` JSONL. It rejects campaign, exact-content, bare-flow, raw-source,
 window-ID, configuration-policy, hash, protocol-label-space, and deployed-threshold
 violations. It deliberately accepts hard negatives and representation-confounded attacks:
@@ -150,34 +162,42 @@ The development/post-hoc status and fresh-campaign promotion gate therefore rema
 
 ## Versioned serving and deployment
 
-The sidecar accepts only these exact manifest identities:
+The public bundles and benchmark runner support these exact manifest identities:
 
 - `gb` / `gb-parity-v1`
 - `gb_robust_v2_dev` / `gb-robust-v2-dev`
-- `gb_robust_v2` / `gb-robust-v2`
 - `rf_robust_v2_dev` / `rf-robust-v2-dev` with algorithm `rf`
 - `nb_robust_v2_dev` / `gaussian-nb-robust-v2-dev` with algorithm `nb`
 
+The sidecar also recognizes the reserved promoted identity `gb_robust_v2` /
+`gb-robust-v2`, but no such bundle is published or accepted by the current live
+runner. This development bundle must not be renamed to claim promotion.
+
 Robust identities may not omit or alias `model_name`. Docker Compose keeps parity-v1 as
-the default, while `GB_BUNDLE_DIR` and `CLASSICAL_ALGORITHM` select a reviewed exact
+the default classical bundle (the default dashboard backend is the LLM), while
+`GB_BUNDLE_DIR` and `CLASSICAL_ALGORITHM` select a reviewed exact
 bundle/algorithm pair that is copied into a stable container path. The live suite validates
 the source path, algorithm, manifest identity and schema, required artifacts, source
 manifest digest, and the identity actually loaded by the running sidecar before any
 database reset or traffic starts. RF/NB training and live results are documented separately
 in `RF_NB_ROBUST_V2.md`.
 
-Development dry-run:
+Development dry-run from the repository root, using a new aggregate key:
 
 ```bash
+cd IoT-NTA-Edge
 GB_BUNDLE_DIR=artifacts/gb/robust_v2_dev \
-GB_LIVE_MODEL_KEY=gb_robust_v2_dev_inloop \
+GB_LIVE_MODEL_KEY=gb_robust_v2_dev_local \
 GB_LIVE_EXPECTED_ARM=gb_robust_v2_dev \
 GB_LIVE_EXPECTED_MODEL_NAME=gb-robust-v2-dev \
 ./run_gb_live_suite.sh --dry-run
 ```
 
 An actual live run still requires `--yes-reset`; it must use a distinct model key so it
-cannot overwrite parity-v1 or canonical replay aggregates.
+does not overwrite the published or historical aggregates. The reset clears
+`coap_packets` and `llm_classifications` in the configured benchmark database;
+it does not require an operator-mitigation table. The current dashboard provides
+monitoring without a classifier-triggered mitigation hook.
 
 ## Promotion gate
 

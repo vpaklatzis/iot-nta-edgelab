@@ -1,5 +1,15 @@
 # Random Forest and GaussianNB robust-v2 development record
 
+This is a historical development report. Its frozen-test, aligned replay, and
+independent Go deployments are distinct experiments; their numerical tables
+remain unchanged. The public checkout includes the RF/NB bundles and their
+replays on the GB capture cohort, plus the dedicated CPU performance records.
+The independent RF/NB capture sets and frozen-test prediction files referenced
+below remain external historical evidence. The
+[results index](../docs/results/README.md) specifies the published source set;
+[model acquisition](../docs/MODELS.md), [data sources](../docs/DATASETS.md), and
+the [pipeline guide](PIPELINE.md) describe current reproduction requirements.
+
 ## Status and scientific scope
 
 `rf_robust_v2_dev` and `nb_robust_v2_dev` are algorithm-matched development
@@ -98,9 +108,10 @@ mid, low, or stealth failure.
 
 On 2026-07-10/11, each versioned bundle was independently deployed through
 Docker Compose, the Python classical sidecar, and the actual Go dashboard
-classification path. Before each of 25 runs per algorithm, the suite truncated
-`coap_packets`, `llm_classifications`, and `pending_mitigations`, then recreated
-the dashboard. Each arm captured 1,349 classified windows. Ground truth agreed
+classification path. Before each of 25 runs per algorithm, the historical suite
+reset its benchmark tables and recreated the dashboard. The current public
+runner resets only `coap_packets` and `llm_classifications`; no operator
+mitigation table is required. Each arm captured 1,349 classified windows. Ground truth agreed
 with the audit heuristic in all 1,349 windows for each arm.
 
 | Scenario / class | RF robust-v2-dev | GaussianNB robust-v2-dev |
@@ -185,22 +196,28 @@ one-time bundle loading.
 | NB `tcp_nb.joblib` | `329b9e3c1e42d96f00d8f362a15a9afefc1898dc6694f526acd8f02512ff0ea3` |
 | NB deployed bundle | `9a1996227e3887874f8baff1c77388239984532a405b3452fed5de5db30b3681` |
 
-Docker keeps GB parity-v1 as the default. RF/NB require an exact reviewed
-bundle/algorithm pair; cross-pairing fails closed. Example RF dry run:
+Docker keeps GB parity-v1 as the default classical bundle; the dashboard's
+default backend is the LLM. RF/NB require an exact reviewed bundle/algorithm
+pair; cross-pairing fails closed. Example RF dry run from the repository root,
+using a new aggregate key:
 
 ```bash
+cd IoT-NTA-Edge
 CLASSICAL_ALGORITHM=rf \
 GB_BUNDLE_DIR=artifacts/rf/robust_v2_dev \
-GB_LIVE_MODEL_KEY=rf_robust_v2_dev_inloop \
+GB_LIVE_MODEL_KEY=rf_robust_v2_dev_local \
 GB_LIVE_EXPECTED_ALGORITHM=rf \
 GB_LIVE_EXPECTED_ARM=rf_robust_v2_dev \
 GB_LIVE_EXPECTED_MODEL_NAME=rf-robust-v2-dev \
 ./run_gb_live_suite.sh --dry-run
 ```
 
-Use `nb`, `artifacts/nb/robust_v2_dev`, `nb_robust_v2_dev_inloop`,
+Use `nb`, `artifacts/nb/robust_v2_dev`, `nb_robust_v2_dev_local`,
 `nb_robust_v2_dev`, and `gaussian-nb-robust-v2-dev` for GaussianNB. Actual runs
-still require `--yes-reset`.
+still require `--yes-reset`, which clears the configured benchmark database's
+packet and classification tables. Use a fresh model key for each new series
+and keep published evidence unchanged. Gateway MQTT control is separate from
+the current dashboard's monitoring interface.
 
 ## Next version and promotion gate
 

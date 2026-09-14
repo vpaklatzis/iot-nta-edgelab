@@ -2,7 +2,10 @@
 
 A Go server that bridges CoAP (RFC 7252) UDP traffic to MQTT. It receives CoAP packets from IoT devices (or the `coap-iot-simulator`), wraps each packet's full metadata in a JSON envelope, and publishes it to an MQTT broker. The gateway also responds to CoAP GET requests with simulated sensor data, acting as a functional IoT endpoint.
 
-In addition to forwarding traffic, the gateway participates in a **real-time filtering control loop**: it subscribes to an MQTT control topic where the `iot-dashboard` publishes mitigation commands, and applies in-memory filtering rules (block, rate-limit, resource restriction) to incoming CoAP packets without restarting.
+The gateway also subscribes to an MQTT control topic and applies in-memory
+filtering rules (block, rate-limit, resource restriction) to incoming CoAP
+packets without restarting. Commands can be supplied by an MQTT client; the
+current dashboard provides monitoring and does not publish operator commands.
 
 ## Architecture
 
@@ -14,8 +17,8 @@ coap-iot-simulator (sensors / attack)
 | coap-mqtt-gateway | ──── MQTT QoS 1 ─────────► | MQTT Broker    |
 | (UDP :5683)       |  iot/coap/traffic/{type}    | (Mosquitto)    |
 |                   |  iot/coap/dropped           +----------------+
-|  FilterManager    | ◄─── MQTT QoS 1 ──────────── iot-dashboard
-|  (in-memory rules)|  iot/coap/control/mitigate  (mitigation publisher)
+|  FilterManager    | ◄─── MQTT QoS 1 ──────────── MQTT command client
+|  (in-memory rules)|  iot/coap/control/mitigate
 |                   | ────────────────────────────►
 |                   |  iot/coap/control/ack        (enforcement ACK)
 +-------------------+
@@ -23,13 +26,17 @@ coap-iot-simulator (sensors / attack)
 
 ### Filtering control loop
 
-1. The `iot-dashboard` LLM classifier detects a `CoAP Amplification` window and publishes a `MitigateCommand` JSON to `iot/coap/control/mitigate`.
-2. The gateway's control subscriber receives the command, validates the confidence threshold (≥ 0.60), and applies the rule to the `FilterManager`.
+1. An MQTT client publishes a `MitigateCommand` JSON to `iot/coap/control/mitigate`.
+2. The gateway validates the action, required target/rate fields, and finite confidence in `[0.60, 1.00]`, then applies the rule to the `FilterManager`.
 3. Every subsequent incoming CoAP packet passes through `FilterManager.ShouldAllow()` before processing. Blocked packets are silently dropped (no CoAP response) and their metadata is published to `iot/coap/dropped` for dashboard visibility.
-4. The gateway publishes an acknowledgment to `iot/coap/control/ack`; the dashboard marks the mitigation as enforced.
+4. The gateway publishes an acknowledgment to `iot/coap/control/ack`. The current dashboard does not persist or display acknowledgment state.
 5. Rules expire automatically after their TTL (default 5 minutes). A `clear` command lifts a rule immediately.
 
-> **Scope — CoAP UDP only.** The gateway listens on UDP and processes **CoAP** packets exclusively, so its `FilterManager` can only enforce on CoAP traffic. The non-CoAP attack classes — **TCP Scan** and **Telnet Brute Force** — never traverse the gateway: the `coap-iot-simulator` publishes them as synthetic TCP envelopes **directly to the dashboard's MQTT ingest topics** (`iot/coap/traffic/scan`, `iot/coap/traffic/telnet`), the same way the MQTT attacks are injected. The dashboard may still propose a `block` for their source IP, but enforcement here is **advisory** — the gateway cannot drop TCP traffic it never sees. Real enforcement would need a separate TCP control point, which is out of scope for this UDP gateway.
+> **Scope — CoAP UDP only.** The gateway only filters traffic traversing its UDP
+> listener. The simulator publishes MQTT, TCP Scan, and Telnet Brute Force as
+> synthetic envelopes directly to MQTT, so those modes are outside gateway
+> enforcement. There is no automatic detection-to-mitigation loop in the current
+> dashboard. See the [root architecture](../README.md).
 
 ## Project structure
 
@@ -61,6 +68,7 @@ coap-mqtt-gateway/
 ```bash
 cd coap-mqtt-gateway
 go build -o gateway ./cmd/gateway
+go test ./...
 ```
 
 ## Usage
@@ -95,7 +103,7 @@ mosquitto_sub -t 'iot/coap/traffic/#' -v
 
 # Terminal 4: run the simulator against the gateway
 cd ../coap-iot-simulator
-go run ./cmd/simulator -mode normal -server-ip 127.0.0.1 -server-port 5684 -sensors 2
+go run ./cmd/simulator -mode sensors -server-ip 127.0.0.1 -server-port 5684 -sensors 2
 ```
 
 ### Example: CoAP amplification attack
@@ -120,8 +128,8 @@ iot/coap/traffic/motion           # /sensors/motion
 iot/coap/traffic/unknown          # Attack traffic or unrecognized paths
 iot/coap/dropped                  # Packets silently dropped by an active filter rule
 
-iot/coap/control/mitigate         # Inbound: mitigation commands from iot-dashboard
-iot/coap/control/ack              # Outbound: enforcement acknowledgments to iot-dashboard
+iot/coap/control/mitigate         # Inbound: mitigation commands from an MQTT client
+iot/coap/control/ack              # Outbound: enforcement acknowledgments
 ```
 
 ## Mitigation command wire format
@@ -144,11 +152,11 @@ Commands received on `iot/coap/control/mitigate`:
 | Field | Description |
 |-------|-------------|
 | `action` | `block`, `rate_limit`, `restrict_resource`, or `clear` |
-| `source_ip` | Target IP for `block` / `rate_limit` rules |
+| `source_ip` | Actual UDP peer IP for `block` / `rate_limit` rules |
 | `resource` | Target CoAP URI path for `restrict_resource` rules |
-| `max_rps` | Max requests per second for `rate_limit` |
-| `ttl_seconds` | Rule lifetime; defaults to 300s if 0 |
-| `confidence` | LLM confidence (gateway rejects < 0.60) |
+| `max_rps` | Max incoming CoAP packets per second for `rate_limit` |
+| `ttl_seconds` | Rule lifetime; defaults to 300s if non-positive |
+| `confidence` | Client-supplied finite value in `[0.60, 1.00]`, including for `clear` |
 
 Acknowledgment published to `iot/coap/control/ack`:
 
@@ -167,9 +175,13 @@ Acknowledgment published to `iot/coap/control/ack`:
 ### Rule evaluation order (`ShouldAllow`)
 
 1. IP `block` — deny immediately, no response
-2. IP `rate_limit` — deny if request rate exceeds `max_rps` over a 1-second sliding window
+2. IP `rate_limit` — deny if incoming packet rate exceeds `max_rps` over a 1-second sliding window
 3. Resource `restrict_resource` — deny all requests to a specific CoAP URI path
 4. Default — allow
+
+Filtering covers received CoAP requests and responses, including amplification
+responses. IP rules match the real UDP peer; synthetic reflector addresses in
+the simulator CSV do not create separately filterable network peers.
 
 ### Dropped packet handling
 
@@ -180,7 +192,7 @@ When a packet is denied, the gateway:
 
 ### TTL and expiry
 
-Every rule carries an `ExpiresAt` timestamp. A background goroutine sweeps expired rules every 30 seconds. A `clear` command removes the rule immediately regardless of TTL.
+Every rule carries an `ExpiresAt` timestamp. A background goroutine sweeps expired rules every 30 seconds. A `clear` command removes the selected IP/resource rule immediately regardless of TTL. Rules are held in memory and do not survive a gateway restart.
 
 ## JSON envelope schema
 

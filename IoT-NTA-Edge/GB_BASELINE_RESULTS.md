@@ -1,5 +1,21 @@
 # Gradient Boosting baseline: final evidence record
 
+## Historical record and public checkout
+
+This document preserves the parity-v1 experiments and their original numerical
+results. Its uses of "headline" and "paper-facing" describe that experiment's
+baseline policy, not the later aligned robust-v2 comparison. The
+[published results index](../docs/results/README.md) identifies the available
+aggregate sources and the cohorts they support; the canonical replay, raw
+predictions, and most `results/gb_*` records named below are historical external
+evidence, not files included in the public checkout.
+
+The parity-v1 classical bundles and manifests are included under
+[`artifacts/gb/parity_v1`](artifacts/gb/parity_v1/). For current setup and model
+availability, use [model acquisition](../docs/MODELS.md) and the
+[pipeline guide](PIPELINE.md). Dataset lineage and the limits of the historical
+split audit are documented in [data sources](../docs/DATASETS.md).
+
 This record reports the parity-safe Gradient Boosting (GB) arm added for the classical-ML
 comparison. Its headline input is the same rendered two-second window text supplied to an LLM:
 the concrete flow summary and flow block only. It does not read database-only columns, raw IP
@@ -129,11 +145,16 @@ not retrained on the capture corpus. LLM arms classify all 47 of these same rend
 Phase 4 was subsequently approved and implemented without changing the paper-facing canonical replay
 comparison. Docker Compose now provides a profile-gated `gb-classifier` CPU sidecar. The Go dashboard
 still owns the two-second windowing, `MQTT > TCP > CoAP` routing, byte-identical prompt construction,
-database persistence, high-water mark, and mitigation hook; only inference is delegated to the
+database persistence, and high-water mark; only inference is delegated to the
 sidecar's strict `POST /predict` contract. The sidecar loads the same immutable
 `artifacts/gb/parity_v1` sklearn bundles and exact `gb_features.py` parser used offline. It fails
 closed on invalid protocol labels, probabilities, schema versions, malformed windows, and model
 integrity failures.
+
+The current public dashboard exposes monitoring and classification, without an
+operator mitigation API or an automatic classifier-to-gateway enforcement hook.
+Gateway control is a separate MQTT interface; see the
+[gateway guide](../coap-mqtt-gateway/README.md).
 
 `run_gb_live_suite.sh` deploys the core services plus the `gb` profile without llama.cpp, stops and
 recreates the dashboard around every acknowledged table reset, runs any subset of all five traffic
