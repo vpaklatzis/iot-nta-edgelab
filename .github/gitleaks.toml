@@ -1,0 +1,16 @@
+title = "IoT NTA public repository secret scanning"
+
+[extend]
+useDefault = true
+
+# A public Transformers class name is misidentified as a generic API key.
+# Keep every default rule and limit this exception to that exact name and file.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Public model class imported by the adapter merge script"
+condition = "AND"
+regexTarget = "secret"
+paths = ['''^IoT-NTA-Edge/src/merge\.py$''']
+regexes = ['''^Gemma4ForConditionalGeneration$''']

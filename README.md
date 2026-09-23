@@ -155,5 +155,6 @@ or `NTA_DASHBOARD_URL` for a customized dashboard endpoint.
 
 Local source development uses Go 1.25.5+, Node.js 22, and the Python environments
 described in the Edge documentation. Use `npm ci` for the frontend. Component
-READMEs provide build/test commands; automated repository checks are documented
-when their workflow is added.
+READMEs provide build/test commands. [Paper-core CI](docs/CI.md) runs Go race
+tests, the frontend build, offline Python tests, results verification, and
+repository/security checks without starting the lab or acquiring datasets.

@@ -1,0 +1,128 @@
+name: Paper-core CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  go:
+    name: Go (${{ matrix.module }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [coap-iot-simulator, coap-mqtt-gateway, iot-dashboard]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: ${{ matrix.module }}/go.mod
+          cache-dependency-path: ${{ matrix.module }}/go.sum
+      - name: Check Go formatting
+        working-directory: ${{ matrix.module }}
+        run: |
+          mapfile -d '' files < <(git ls-files -z -- '*.go')
+          unformatted=$(gofmt -l "${files[@]}")
+          if [[ -n "$unformatted" ]]; then
+            printf 'Run gofmt on:\n%s\n' "$unformatted"
+            exit 1
+          fi
+      - name: Test with the race detector
+        working-directory: ${{ matrix.module }}
+        run: go test -mod=readonly -race -count=1 ./...
+
+  frontend:
+    name: Frontend production build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: iot-dashboard/frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: iot-dashboard/frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+
+  offline:
+    name: Python offline contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            IoT-NTA-Edge/requirements.gb-sidecar.txt
+            IoT-NTA-Edge/requirements-dev.txt
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install -r IoT-NTA-Edge/requirements.gb-sidecar.txt -r IoT-NTA-Edge/requirements-dev.txt
+          python -m pip check
+      - name: Test without datasets, GPU, or live services
+        working-directory: IoT-NTA-Edge
+        run: python -m pytest -m offline -p no:cacheprovider -q
+
+  repository:
+    name: Repository and results checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned verification tools
+        run: bash scripts/install_ci_tools.sh "$RUNNER_TEMP/ci-tools"
+      - name: Check public boundaries and file sizes
+        run: python scripts/check_repository.py
+      - name: Test repository helpers and verify published tables
+        env:
+          GITLEAKS_BIN: ${{ runner.temp }}/ci-tools/gitleaks
+        run: |
+          python -m unittest discover -s scripts/tests -v
+          python scripts/export_paper_results.py --check
+      - name: Check whitespace and shell syntax
+        run: |
+          empty_tree=$(git hash-object -w -t tree /dev/null)
+          git diff-tree --check "$empty_tree" HEAD
+          while IFS= read -r -d '' file; do
+            bash -n "$file"
+          done < <(git ls-files -z -- '*.sh')
+      - name: Lint GitHub Actions workflows
+        run: '"$RUNNER_TEMP/ci-tools/actionlint" -color -shellcheck=""'
+      - name: Validate every Compose profile without starting services
+        run: docker compose --env-file .env.example --profile '*' config --quiet
+      - name: Scan fetched history for secrets
+        run: '"$RUNNER_TEMP/ci-tools/gitleaks" git --config .github/gitleaks.toml --redact --no-banner --ignore-gitleaks-allow --log-opts="--all" .'
