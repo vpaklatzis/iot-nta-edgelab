@@ -127,6 +127,9 @@
 !/IoT-NTA-Edge/results/perf_v4.json
 !/IoT-NTA-Edge/results/perf_v5.json
 !/IoT-NTA-Edge/results/system_resources.json
+!/IoT-NTA-Edge/results/paper_table5_gb.json
+!/IoT-NTA-Edge/results/paper_table5_nb.json
+!/IoT-NTA-Edge/results/paper_table5_rf.json
 /IoT-NTA-Edge/paper/
 /IoT-NTA-Edge/paper.zip
 /IoT-NTA-Edge/config/

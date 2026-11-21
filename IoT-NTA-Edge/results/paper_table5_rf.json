@@ -1,0 +1,20 @@
+{
+  "arm": "rf",
+  "metrics": {
+    "coap_amplification_recall_by_intensity": {
+      "flood": 100,
+      "low": 100,
+      "mid": 100,
+      "stealth": 100
+    },
+    "coap_amplification_recall_overall": 99.43,
+    "coap_benign_far": 0.3,
+    "mqtt_dos_recall": 0,
+    "mqtt_malformed_precision_note": "100% recall with only 50% precision (all DoS windows predicted as Malformed)",
+    "mqtt_malformed_recall": 100,
+    "tcp_scan_recall": 100,
+    "telnet_bf_recall": 99.57
+  },
+  "model": "RandomForest",
+  "units": "recall and FAR in percent, as printed in Table 5"
+}

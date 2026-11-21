@@ -1,0 +1,19 @@
+{
+  "arm": "nb",
+  "metrics": {
+    "coap_amplification_recall_by_intensity": {
+      "flood": 6.19,
+      "low": 100,
+      "mid": 98.15,
+      "stealth": 98.78
+    },
+    "coap_amplification_recall_overall": 77.32,
+    "coap_benign_far": 0,
+    "mqtt_dos_recall": 100,
+    "mqtt_malformed_recall": 100,
+    "tcp_scan_recall": 100,
+    "telnet_bf_recall": 99.57
+  },
+  "model": "GaussianNB",
+  "units": "recall and FAR in percent, as printed in Table 5"
+}

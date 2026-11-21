@@ -102,7 +102,7 @@ workload generator outside the core stack and has no recorded idle statistics.
 The current 35 LLM scenario aggregates contain two-run frozen replays, and the
 original live source records were not recovered. For example, the current v5
 CoAP replay reports 97.1% recall, 10.87% FAR, and 60% stealth recall, whereas
-paper Table 5 reports 95%, 1.2%, and 28%. Those replay aggregates are excluded
+paper Table 5 reports 94.5%, 0.7%, and 27.3%. Those replay aggregates are excluded
 from this package rather than substituted for the paper's live series.
 
 The existing significance output compares v8 and older classical controls; it
@@ -115,6 +115,15 @@ Raw predictions, captures, server logs, replay directories, pilots, incomplete
 runs, training snapshots, model weights, and `FineTuning_RLVF` are outside this
 publication. Dataset redistribution and model acquisition belong to the
 separately deferred reproducibility work.
+
+## Paper-reported classical values
+
+`paper_table5_nb.json`, `paper_table5_rf.json`, and `paper_table5_gb.json` under
+`IoT-NTA-Edge/results` transcribe the GaussianNB, RF, and GB columns of paper
+Table 5 (recall and CoAP benign FAR, in percent). They come from an older run
+whose captures, predictions, and window counts were not recovered, so they carry
+no denominators, intervals, or hashes. They are not among the 26 source records
+above, are not exporter inputs, and are not hashed in the manifest.
 
 ## Paths, provenance, and verification
 
