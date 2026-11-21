@@ -100,10 +100,7 @@ workload generator outside the core stack and has no recorded idle statistics.
 ## Excluded and deferred evidence
 
 The current 35 LLM scenario aggregates contain two-run frozen replays, and the
-original live source records were not recovered. For example, the current v5
-CoAP replay reports 97.1% recall, 10.87% FAR, and 60% stealth recall, whereas
-paper Table 5 reports 94.5%, 0.7%, and 27.3%. Those replay aggregates are excluded
-from this package rather than substituted for the paper's live series.
+original live source records were not recovered.
 
 The existing significance output compares v8 and older classical controls; it
 does not establish v4/v5 or robust-v2 significance. Existing exported tables mix
