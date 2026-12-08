@@ -36,7 +36,7 @@ LORA_DROPOUT = 0.1
 TURN_END = "<turn|>\n"
 # Up-weight the two historically weak positive classes; everything else remains neutral.
 CLASS_WEIGHT = {"CoAP Amplification": 2.5,   # iterate v2: stronger push on amp (1.5 still collapsed to benign)
-                "Telnet Brute Force": 2.0}   # v5: the class v3 confused with TCP Scan (9/15 live) — push the boundary
+                "Telnet Brute Force": 2.0}   # v5: the class v3 confused with TCP Scan (9/15 live) — push the boundary (v4/v5)
 DEFAULT_SEED = 3407
 
 # Compatibility for older callers; the implementation now lives in the lightweight shared module.
@@ -82,8 +82,8 @@ def build_examples(tok, datasets):
 
 
 def _default_train_protocols(version):
-    # v3/v4 were CoAP+MQTT models. v5 introduced the third, TCP protocol arm.
-    return ("coap", "mqtt") if version in {"_v3", "_v4"} else PROTOCOLS
+    # v3 was a CoAP+MQTT model. v5 and v4 introduced the TCP arm
+    return ("coap", "mqtt") if version == "_v3" else PROTOCOLS
 
 
 def optimizer_step_count(num_examples, epochs=EPOCHS, grad_accum=GRAD_ACCUM):

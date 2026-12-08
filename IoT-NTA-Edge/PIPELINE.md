@@ -123,8 +123,11 @@ that source population.
 ## v4: 31B-to-E2B distillation
 
 Provision the HF student checkpoint and the `gemma4_31b_q4` teacher GGUF listed
-in [models](../docs/MODELS.md). Distillation reads unversioned protocol training
-files and writes versioned targets, raw copies, and provenance reports:
+in [models](../docs/MODELS.md). v4 is distilled from the 31B teacher on all three
+protocols.
+
+Distillation reads unversioned protocol training files and writes versioned
+targets, raw copies, and provenance reports. CoAP/MQTT:
 
 ```sh
 NTA_VER=_v4 NTA_PROTOS=coap,mqtt NTA_TEACHER=gemma4_31b_q4 \
@@ -138,16 +141,54 @@ historical filename, `fix_v3_targets.py` supports the reviewed v4 repairs.
 Those repairs include positional exceptions tied to the audited source order;
 they are not a generic correction recipe for newly generated datasets.
 
+TCP uses the same 135 training windows as v5. The current `data/tcp_*.jsonl`
+are a later, larger split. The original v5 TCP split (207 windows: 135 train,
+31 val, 41 test) is rebuilt deterministically from the retained `.v5orig`
+simulator captures. Distill it in its own directory: there the unversioned
+`tcp_train.jsonl` is the v5 split, and the report does not overwrite the
+CoAP/MQTT report.
+
 ```sh
-NTA_VER=_v4 NTA_PROTOS=coap,mqtt venv-train/bin/python src/train.py
+mkdir -p data/v4_tcp/cap
+cp data/sim_captures/tcp_scan.jsonl.v5orig data/v4_tcp/cap/tcp_scan.jsonl
+cp data/sim_captures/tcp_telnet.jsonl.v5orig data/v4_tcp/cap/tcp_telnet.jsonl
+venv/bin/python src/prepare_data.py --protocols tcp \
+  --capture-dir data/v4_tcp/cap --output-dir data/v4_tcp
+NTA_DATA_DIR=./data/v4_tcp NTA_VER=_v4 NTA_PROTOS=tcp NTA_TEACHER=gemma4_31b_q4 \
+  venv-train/bin/python src/distill_traces.py --ctx 16384
+cp data/v4_tcp/tcp_train_v4.jsonl data/
+```
+
+`--ctx 16384` (4 slots × 4,096 tokens) lets the 31B teacher fit on a 32 GB GPU
+that also drives a desktop session. That is enough for the pre-truncated
+windows (at most 2,176 tokens) plus the 256-token answer. After pre-truncation,
+the TCP windows are identical to the user content of `tcp_train_v5.jsonl`.
+Parallel llama.cpp decoding is not bit-deterministic: a repeat of this run
+reproduced all 135 labels, but 26 explanations were worded differently.
+
+```sh
+NTA_VER=_v4 NTA_PROTOS=coap,mqtt,tcp venv-train/bin/python src/train.py
 NTA_VER=_v4 venv-train/bin/python src/merge.py
 NTA_VER=_v4 venv-train/bin/python src/export_gguf.py
 ```
 
-Default outputs are `NTA-E2B-Adapter_v4/`, `NTA-E2B-Merged_v4/`, and
+Training applies the CoAP-amplification and Telnet class weights. Default
+outputs are `NTA-E2B-Adapter_v4/`, `NTA-E2B-Merged_v4/`, and
 `NTA-Final-GGUF/NTA-Gemma4-E2B-PerProto-v4-q4_k_m.gguf`. Configure
 `NTA_LLAMA_CPP` before export if conversion tools are outside the searched
 locations.
+
+With the CoAP/MQTT test files added, `data/v4_tcp` reproduces the 424-window
+snapshot of the cached v5 evaluation. The copied v5 cache is paired
+automatically; every arm named on the command line is re-run.
+
+```sh
+cp data/coap_test.jsonl data/mqtt_test.jsonl data/v4_tcp/
+mkdir -p results/v4_tcp
+cp results/e2b_distilled_v5__test.jsonl results/v4_tcp/
+NTA_DATA_DIR=./data/v4_tcp NTA_RESULTS_DIR=./results/v4_tcp \
+  venv/bin/python src/eval.py e2b_distilled_v4
+```
 
 ## v5: add the TCP arm
 
@@ -177,8 +218,8 @@ NTA_RESULTS_DIR=./results/local-evaluation venv/bin/python src/eval.py e2b_disti
 NTA_RESULTS_DIR=./results/local-evaluation venv/bin/python src/eval.py e2b_distilled_v5
 ```
 
-The committed evaluator requires CoAP/MQTT rows and additionally TCP for v5. It
-sends prepared user content verbatim, serves one model at a time, and writes
+The committed evaluator requires CoAP/MQTT rows, and TCP rows for v4 and v5.
+It sends prepared user content verbatim, serves one model at a time, and writes
 predictions, metrics, a Markdown report, and significance output. Paired
 comparisons require identical ordered protocol/content/ground-truth rows;
 misaligned caches are ignored. A missing GGUF is skipped, and an invocation with
