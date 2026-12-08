@@ -82,8 +82,7 @@ def build_examples(tok, datasets):
 
 
 def _default_train_protocols(version):
-    # v3 was a CoAP+MQTT model. v5 introduced the TCP arm; v4 was retrained (Dec 2026) with the
-    # same TCP windows, distilled from its own 31B teacher, so both train on all three.
+    # v3 was a CoAP+MQTT model. v5 and v4 introduced the TCP arm
     return ("coap", "mqtt") if version == "_v3" else PROTOCOLS
 
 
