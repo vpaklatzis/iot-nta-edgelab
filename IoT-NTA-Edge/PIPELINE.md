@@ -124,9 +124,7 @@ that source population.
 
 Provision the HF student checkpoint and the `gemma4_31b_q4` teacher GGUF listed
 in [models](../docs/MODELS.md). v4 is distilled from the 31B teacher on all three
-protocols. The first v4 (June 2026) was trained on CoAP/MQTT only. It was
-retrained in December 2026 with the TCP windows of v5 added; its CoAP/MQTT
-targets are unchanged.
+protocols.
 
 Distillation reads unversioned protocol training files and writes versioned
 targets, raw copies, and provenance reports. CoAP/MQTT:
