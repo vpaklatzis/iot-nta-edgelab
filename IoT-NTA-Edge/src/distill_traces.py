@@ -131,6 +131,8 @@ def main(argv=None):
                     help="drop never-correct windows instead of falling back to template targets")
     ap.add_argument("--k", type=int, default=4, help="max sampled attempts per needed trace")
     ap.add_argument("--temp", type=float, default=0.7)
+    ap.add_argument("--ctx", type=int,
+                    help="teacher server context, total over slots (default: the arm's, 32768)")
     args = ap.parse_args(argv)
 
     try:
@@ -148,6 +150,8 @@ def main(argv=None):
         raise FileNotFoundError(f"student tokenizer/base model not found: {BASE_MODEL}")
     teacher_name = teacher_path.stem
     teacher_opts = dict(ARM_OPTS.get(args.teacher, {}))
+    if args.ctx:  # e.g. 16384 when a desktop session holds part of a 32 GB GPU
+        teacher_opts["ctx"] = args.ctx
     concurrency = int(teacher_opts.get("parallel", CONC))
     datasets = {proto: DATA_DIR / f"{proto}_train.jsonl" for proto in protocols}
     missing = [str(path) for path in datasets.values()

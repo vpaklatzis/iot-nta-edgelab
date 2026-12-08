@@ -81,8 +81,10 @@ Stop if the checksum differs. Compose mounts `IoT-NTA-Edge/NTA-Final-GGUF/`
 and selects this filename by default. `EDGE_MODEL_FILE` changes the
 filename within that mount; it does not download or convert weights.
 
-The retained local v4 file is
+The retained local v4 file (retrained in December 2026 with TCP) is
 `NTA-Gemma4-E2B-PerProto-v4-q4_k_m.gguf`, SHA-256
+`47dc85ea36bf8f6b35f3e1bb460d3cf999a6a974bb2fdfdaa48629a08095c88c`.
+It supersedes the June 2026 CoAP/MQTT-only v4, SHA-256
 `55cca9e5db55f77e2e5362c6a938480319253447e4b0a5ba8d12c76a6e71dca5`.
 No public download location for that exact file is verified here. Obtain the
 matching artifact separately, or train/export a new v4 arm using the

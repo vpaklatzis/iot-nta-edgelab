@@ -13,8 +13,9 @@ paper's trained models or reproduce its original live campaigns.
 
 ## Experiments and scope
 
-- **v4:** Gemma 4 31B teacher traces distilled into the E2B student for CoAP and
-  MQTT.
+- **v4:** Gemma 4 31B teacher traces distilled into the E2B student for CoAP,
+  MQTT, and TCP. The TCP windows are those of v5; the first v4 (June 2026) was
+  trained on CoAP/MQTT only.
 - **v5:** audited CoAP/MQTT targets plus an E4B-distilled TCP arm for TCP Scan and
   Telnet Brute Force.
 - **Classical controls:** per-protocol Gradient Boosting, Random Forest, and

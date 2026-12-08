@@ -279,7 +279,7 @@ def main():
     try:
         test = require_test_rows(load_test())
         required_protocols = {"coap", "mqtt"}
-        if "e2b_distilled_v5" in arms:
+        if {"e2b_distilled_v4", "e2b_distilled_v5"} & set(arms):  # the TCP-trained students
             required_protocols.add("tcp")
         require_protocol_rows(test, required_protocols)
     except EvaluationError as exc:

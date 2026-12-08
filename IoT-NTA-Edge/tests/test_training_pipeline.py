@@ -124,7 +124,7 @@ def test_distillation_acceptance_normalizes_exact_target():
 
 
 def test_v4_v5_protocol_defaults_and_remainder_steps():
-    assert T._default_train_protocols("_v4") == ("coap", "mqtt")
+    assert T._default_train_protocols("_v4") == ("coap", "mqtt", "tcp")
     assert T._default_train_protocols("_v5") == ("coap", "mqtt", "tcp")
     assert T.optimizer_step_count(1) == 2
     assert T.optimizer_step_count(16) == 2
